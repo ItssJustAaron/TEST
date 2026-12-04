@@ -118,7 +118,8 @@
 
     .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
     .card-make { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--accent); letter-spacing: 0.5px; }
-    .card-title { font-size: 16px; font-weight: 800; color: var(--navy); margin: 3px 0 10px; line-height: 1.25; }
+    .card-title { font-size: 16px; font-weight: 800; color: var(--navy); margin: 3px 0 8px; line-height: 1.25; }
+    .card-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .spec-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: #f5f8fb; border: 1px solid var(--border); border-radius: 6px; padding: 8px; margin-bottom: 12px; text-align: center; }
     .spec-strip div span { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; }
     .spec-strip div strong { font-size: 12px; color: var(--navy); }
@@ -147,6 +148,7 @@
     .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
     .close-btn { background: #eef2f6; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; font-weight: 700; cursor: pointer; color: var(--navy); }
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .modal-desc { font-size: 13px; color: var(--text); background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin: 10px 0; white-space: pre-line; }
     .finance-box { background: #f4f7fa; border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-top: 12px; }
     .finance-result { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
 
@@ -441,6 +443,7 @@
         <div>
           <div id="m-media" style="background:#eef3f7; border-radius:8px; height:210px; display:flex; align-items:center; justify-content:center; overflow:hidden; margin-bottom:12px;"></div>
           <div class="spec-strip" id="m-specs"></div>
+          <div id="m-desc" class="modal-desc hidden"></div>
           <div id="m-extras" class="extras-list"></div>
         </div>
 
@@ -523,18 +526,18 @@
 
   <script>
     const CARAVANS = [
-      { id: 1, status: "Available", make: "Swift", title: "Swift Kudos 6 Berth Caravan", year: 2015, berth: 6, layout: "Bunk Beds", price: 15950, miro: "1265 kg", mtplm: "1435 kg", length: "7.48 m", accent: "#d96b27", extras: ["Motor Movers", "Fixed Bunk Beds", "Truma Heating", "Habitation Report"], image: "" },
-      { id: 2, status: "Available", make: "Compass", title: "Compass Casita 554 Island Bed", year: 2018, berth: 4, layout: "Island Bed", price: 18950, miro: "1315 kg", mtplm: "1470 kg", length: "7.38 m", accent: "#1d4ed8", extras: ["Retractable Island Bed", "Whale Heating", "Solar Panel", "ATC Braking"], image: "" },
-      { id: 3, status: "Available", make: "Elddis", title: "Elddis Magnum 4 Berth Fixed Bed", year: 2016, berth: 4, layout: "Fixed Bed", price: 13950, miro: "1240 kg", mtplm: "1395 kg", length: "7.22 m", accent: "#0f766e", extras: ["Motor Movers", "End Washroom", "Alloy Wheels", "CRIS Checked"], image: "" },
-      { id: 4, status: "Available", make: "Adria", title: "Adria Altea 552 UP Trend 8ft Wide", year: 2019, berth: 4, layout: "Island Bed", price: 16950, miro: "1280 kg", mtplm: "1500 kg", length: "7.60 m", accent: "#b45309", extras: ["8ft Wide Body", "Panoramic Sky Roof", "Island Bed", "LED Mood Lighting"], image: "" },
-      { id: 5, status: "Available", make: "Swift", title: "Swift Freestyle SE 4 Berth", year: 2018, berth: 4, layout: "Fixed Bed", price: 17950, miro: "1290 kg", mtplm: "1450 kg", length: "7.35 m", accent: "#dc2626", extras: ["Solar Panel", "Motor Movers", "SMART Construction", "External BBQ Point"], image: "" },
-      { id: 6, status: "Available", make: "Coachman", title: "Coachman Vision 462 2 Berth", year: 2015, berth: 2, layout: "End Bathroom", price: 11950, miro: "1155 kg", mtplm: "1285 kg", length: "6.32 m", accent: "#1e3a8a", extras: ["Lightweight Tow", "Large End Washroom", "Motor Movers", "Full Oven & Grill"], image: "" },
-      { id: 7, status: "Available", make: "Elddis", title: "Elddis Avante 554 Osprey", year: 2021, berth: 4, layout: "Island Bed", price: 23750, miro: "1320 kg", mtplm: "1475 kg", length: "7.42 m", accent: "#047857", extras: ["Transverse Island Bed", "SoLiD Construction", "Solar Panel", "ATC Stability"], image: "" },
-      { id: 8, status: "Available", make: "Bailey", title: "Bailey Pegasus GT70 Genoa 2 Berth", year: 2017, berth: 2, layout: "End Bathroom", price: 14950, miro: "1185 kg", mtplm: "1310 kg", length: "6.48 m", accent: "#7c2d12", extras: ["Alu-Tech Body", "Vertical Skylight", "Motor Movers", "Full Habitation Check"], image: "" },
-      { id: 9, status: "Available", make: "Bailey", title: "Bailey Pegasus Brindisi 4 Berth", year: 2018, berth: 4, layout: "Island Bed", price: 16950, miro: "1295 kg", mtplm: "1450 kg", length: "7.37 m", accent: "#0369a1", extras: ["Transverse Island Bed", "Truma Combi", "Alloy Wheels", "Tracker Fitted"], image: "" },
-      { id: 10, status: "Available", make: "Coachman", title: "Coachman VIP 575/4 Luxury", year: 2017, berth: 4, layout: "Island Bed", price: 16495, miro: "1410 kg", mtplm: "1565 kg", length: "7.45 m", accent: "#3730a3", extras: ["Alde Wet Heating", "Retractable Island Bed", "Heavy-Duty Corner Steadies", "Solar Panel"], image: "" },
-      { id: 11, status: "Available", make: "Swift", title: "Swift Sprite Major 6 Berth", year: 2020, berth: 6, layout: "Bunk Beds", price: 22250, miro: "1305 kg", mtplm: "1485 kg", length: "7.54 m", accent: "#c2410c", extras: ["Rear Fixed Bunks", "Side Dinette", "Panoramic Sunroof", "SMART Timberless Frame"], image: "" },
-      { id: 12, status: "Available", make: "Swift", title: "Swift Challenger 6 Berth 8ft Wide Twin Axle", year: 2022, berth: 6, layout: "Island Bed", price: 34950, miro: "1645 kg", mtplm: "1840 kg", length: "7.98 m", accent: "#0f2537", extras: ["8ft Wide Twin Axle", "Alde Heating", "All-Wheel Motor Movers", "Flagship Spec"], image: "" }
+      { id: 1, status: "Available", make: "Swift", title: "Swift Kudos 6 Berth Caravan", year: 2015, berth: 6, layout: "Bunk Beds", price: 15950, miro: "1265 kg", mtplm: "1435 kg", length: "7.48 m", accent: "#d96b27", description: "Spacious 6 berth family tourer with rear fixed bunk beds, side dinette, and full habitation report.", extras: ["Motor Movers", "Fixed Bunk Beds", "Truma Heating", "Habitation Report"], image: "" },
+      { id: 2, status: "Available", make: "Compass", title: "Compass Casita 554 Island Bed", year: 2018, berth: 4, layout: "Island Bed", price: 18950, miro: "1315 kg", mtplm: "1470 kg", length: "7.38 m", accent: "#1d4ed8", description: "Popular retractable island bed layout with mid washroom, Whale heating, and solar panel.", extras: ["Retractable Island Bed", "Whale Heating", "Solar Panel", "ATC Braking"], image: "" },
+      { id: 3, status: "Available", make: "Elddis", title: "Elddis Magnum 4 Berth Fixed Bed", year: 2016, berth: 4, layout: "Fixed Bed", price: 13950, miro: "1240 kg", mtplm: "1395 kg", length: "7.22 m", accent: "#0f766e", description: "Well-maintained 4 berth fixed bed with full end washroom, motor movers, and CRIS history verification.", extras: ["Motor Movers", "End Washroom", "Alloy Wheels", "CRIS Checked"], image: "" },
+      { id: 4, status: "Available", make: "Adria", title: "Adria Altea 552 UP Trend 8ft Wide", year: 2019, berth: 4, layout: "Island Bed", price: 16950, miro: "1280 kg", mtplm: "1500 kg", length: "7.60 m", accent: "#b45309", description: "Modern 8ft wide continental tourer featuring panoramic sky roof and generous living space.", extras: ["8ft Wide Body", "Panoramic Sky Roof", "Island Bed", "LED Mood Lighting"], image: "" },
+      { id: 5, status: "Available", make: "Swift", title: "Swift Freestyle SE 4 Berth", year: 2018, berth: 4, layout: "Fixed Bed", price: 17950, miro: "1290 kg", mtplm: "1450 kg", length: "7.35 m", accent: "#dc2626", description: "Dealer special edition with SMART timberless construction, solar panel, and motor movers.", extras: ["Solar Panel", "Motor Movers", "SMART Construction", "External BBQ Point"], image: "" },
+      { id: 6, status: "Available", make: "Coachman", title: "Coachman Vision 462 2 Berth", year: 2015, berth: 2, layout: "End Bathroom", price: 11950, miro: "1155 kg", mtplm: "1285 kg", length: "6.32 m", accent: "#1e3a8a", description: "Lightweight 2 berth tourer with large rear washroom and motor movers—easy to tow with most family cars.", extras: ["Lightweight Tow", "Large End Washroom", "Motor Movers", "Full Oven & Grill"], image: "" },
+      { id: 7, status: "Available", make: "Elddis", title: "Elddis Avante 554 Osprey", year: 2021, berth: 4, layout: "Island Bed", price: 23750, miro: "1320 kg", mtplm: "1475 kg", length: "7.42 m", accent: "#047857", description: "Late-model transverse island bed caravan with SoLiD construction and ATC trailer stability.", extras: ["Transverse Island Bed", "SoLiD Construction", "Solar Panel", "ATC Stability"], image: "" },
+      { id: 8, status: "Available", make: "Bailey", title: "Bailey Pegasus GT70 Genoa 2 Berth", year: 2017, berth: 2, layout: "End Bathroom", price: 14950, miro: "1185 kg", mtplm: "1310 kg", length: "6.48 m", accent: "#7c2d12", description: "Alu-Tech bodyshell 2 berth with signature front vertical skylight and full habitation check.", extras: ["Alu-Tech Body", "Vertical Skylight", "Motor Movers", "Full Habitation Check"], image: "" },
+      { id: 9, status: "Available", make: "Bailey", title: "Bailey Pegasus Brindisi 4 Berth", year: 2018, berth: 4, layout: "Island Bed", price: 16950, miro: "1295 kg", mtplm: "1450 kg", length: "7.37 m", accent: "#0369a1", description: "Transverse island bed 4 berth with rear washroom and Truma Combi heating.", extras: ["Transverse Island Bed", "Truma Combi", "Alloy Wheels", "Tracker Fitted"], image: "" },
+      { id: 10, status: "Available", make: "Coachman", title: "Coachman VIP 575/4 Luxury", year: 2017, berth: 4, layout: "Island Bed", price: 16495, miro: "1410 kg", mtplm: "1565 kg", length: "7.45 m", accent: "#3730a3", description: "Flagship Coachman VIP specification featuring Alde wet central heating and luxury soft furnishings.", extras: ["Alde Wet Heating", "Retractable Island Bed", "Heavy-Duty Corner Steadies", "Solar Panel"], image: "" },
+      { id: 11, status: "Available", make: "Swift", title: "Swift Sprite Major 6 Berth", year: 2020, berth: 6, layout: "Bunk Beds", price: 22250, miro: "1305 kg", mtplm: "1485 kg", length: "7.54 m", accent: "#c2410c", description: "2020 6 berth family favourite with rear fixed bunks, side dinette, and panoramic front sunroof.", extras: ["Rear Fixed Bunks", "Side Dinette", "Panoramic Sunroof", "SMART Timberless Frame"], image: "" },
+      { id: 12, status: "Available", make: "Swift", title: "Swift Challenger 6 Berth 8ft Wide Twin Axle", year: 2022, berth: 6, layout: "Island Bed", price: 34950, miro: "1645 kg", mtplm: "1840 kg", length: "7.98 m", accent: "#0f2537", description: "Flagship 8ft wide twin-axle tourer with Alde heating and all-wheel motor movers.", extras: ["8ft Wide Twin Axle", "Alde Heating", "All-Wheel Motor Movers", "Flagship Spec"], image: "" }
     ];
 
     function renderCaravanGraphic(item) {
@@ -606,6 +609,8 @@
         const statusOverlay = item.status && item.status !== "Available"
           ? `<div class="badge-sold-overlay">${item.status}</div>` : "";
 
+        const descHtml = item.description ? `<p class="card-desc">${item.description}</p>` : "";
+
         return `<article class="card">
           <div class="card-media">
             <span class="badge-top-left">${item.year} • ${item.berth} Berth</span>
@@ -616,6 +621,7 @@
           <div class="card-body">
             <span class="card-make">${item.make}</span>
             <h4 class="card-title">${item.title}</h4>
+            ${descHtml}
             <div class="spec-strip">
               <div><span>MIRO</span><strong>${item.miro || "On Request"}</strong></div>
               <div><span>MTPLM</span><strong>${item.mtplm || "On Request"}</strong></div>
@@ -652,6 +658,15 @@
         <div><span>Berth</span><strong>${item.berth} Berth</strong></div>
         <div><span>MIRO / MTPLM</span><strong>${item.miro || "-"} / ${item.mtplm || "-"}</strong></div>
         <div><span>Length</span><strong>${item.length || "-"}</strong></div>`;
+
+      const descEl = document.getElementById("m-desc");
+      if (item.description) {
+        descEl.textContent = item.description;
+        descEl.classList.remove("hidden");
+      } else {
+        descEl.textContent = "";
+        descEl.classList.add("hidden");
+      }
 
       document.getElementById("m-extras").innerHTML = (item.extras || [])
         .map((e) => `<span class="extra-tag">✓ ${e}</span>`).join("");
