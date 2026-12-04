@@ -45,6 +45,11 @@
     .thumb { width: 64px; height: 46px; border-radius: 6px; object-fit: cover; background: #e8eee9; border: 1px solid var(--border); display: block; }
     .hidden { display: none !important; }
 
+    /* Category Pills in Admin */
+    .cat-pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .cat-pill-item { display: inline-flex; align-items: center; gap: 6px; background: #ebf2ee; border: 1px solid var(--border); color: var(--navy); font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+    .cat-pill-item button { background: none; border: none; color: #dc2626; font-weight: 900; cursor: pointer; font-size: 13px; line-height: 1; }
+
     /* Slideshow Manager Cards */
     .slides-admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
     .slide-admin-card { background: #f8faf8; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
@@ -88,7 +93,10 @@
           <rect x="12" y="52" width="40" height="3.5" rx="1.75" fill="#c86428"/>
         </svg>
       </div>
-      <h1>James Delaney Caravans — Dealer Admin</h1>
+      <div>
+        <h1>James Delaney Caravans — Dealer Admin</h1>
+        <span id="signed-in-badge" style="font-size:11px; color:var(--sandstone);"></span>
+      </div>
     </div>
     <div id="topbar-actions" class="topbar-actions hidden">
       <a id="btn-live-site" href="index.html" target="_blank" rel="noopener" class="btn btn-sand">View Live Site</a>
@@ -99,7 +107,7 @@
   <!-- Login Screen -->
   <div id="login-view" class="login-wrap">
     <h2 style="font-size:20px; color:var(--navy); margin-bottom:6px;">Dealer Sign In</h2>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">Manage DoneDeal synced stock, touring blogs, homepage slideshow & customer enquiries.</p>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">Manage DoneDeal synced stock, touring blogs, homepage slideshow, staff accounts & customer enquiries.</p>
     <div class="field">
       <label>Email :</label>
       <input type="email" id="login-email" autocomplete="username" />
@@ -116,9 +124,10 @@
   <div id="app-view" class="container hidden">
     <div class="tabs">
       <button class="tab active" data-tab="inventory">Inventory Manager (<span id="count-inv">0</span>)</button>
-      <button class="tab" data-tab="blogs">Blogs Manager (<span id="count-blogs">3</span>)</button>
+      <button class="tab" data-tab="blogs">Blogs & Categories (<span id="count-blogs">3</span>)</button>
       <button class="tab" data-tab="slideshow">Homepage Slideshow (<span id="count-slides">3</span>)</button>
       <button class="tab" data-tab="enquiries">Customer Enquiries (<span id="count-enq">0</span>)</button>
+      <button class="tab" data-tab="staff">Staff Accounts (<span id="count-staff">0</span>)</button>
       <button class="tab" data-tab="settings">Logo, GitHub & Sync Settings</button>
     </div>
 
@@ -150,18 +159,28 @@
       </table>
     </div>
 
-    <!-- Tab 2: Blogs Manager -->
+    <!-- Tab 2: Blogs & Categories Manager -->
     <div id="tab-blogs" class="panel hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
         <div>
           <h3 style="font-size:16px; color:var(--navy);">Touring Blogs & Buyer Guides (blogs.html)</h3>
-          <p style="font-size:12px; color:var(--muted);">Create, edit, or delete articles shown on the dedicated Touring Blogs page.</p>
+          <p style="font-size:12px; color:var(--muted);">Manage blog categories and create, edit, or delete articles shown on the Touring Blogs page.</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a href="./blogs.html" target="_blank" class="btn btn-outline">Preview Blogs Page</a>
+          <a href="blogs.html" target="_blank" class="btn btn-outline">Preview Blogs Page</a>
           <button id="btn-add-blog" class="btn btn-primary">+ New Blog Post</button>
           <button id="btn-publish-blogs" class="btn btn-green">Save & Publish Blogs</button>
         </div>
+      </div>
+
+      <!-- Editable Blog Categories Bar -->
+      <div style="background:#f8faf8; border:1px solid var(--border); border-radius:8px; padding:12px 14px; margin-bottom:16px;">
+        <strong style="font-size:12.5px; color:var(--navy); display:block; margin-bottom:6px;">Manage Blog Categories</strong>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="new-blog-cat" placeholder="New category name (e.g. Campsite Reviews, Winter Storage)" style="flex:1; min-width:220px; height:36px; padding:0 10px; border:1px solid var(--border); border-radius:6px; font-size:13px;" />
+          <button type="button" id="btn-add-blog-cat" class="btn btn-navy" style="height:36px;">+ Add Category</button>
+        </div>
+        <div class="cat-pill-list" id="admin-cat-pills"></div>
       </div>
 
       <table>
@@ -169,7 +188,7 @@
           <tr>
             <th>Cover</th>
             <th>Article Title & Summary</th>
-            <th>Category</th>
+            <th>Category (Quick Change)</th>
             <th>Date / Subtitle</th>
             <th>Actions</th>
           </tr>
@@ -222,7 +241,57 @@
       </table>
     </div>
 
-    <!-- Tab 5: Logo & GitHub Direct Publish Settings -->
+    <!-- Tab 5: Staff Accounts -->
+    <div id="tab-staff" class="panel hidden">
+      <div style="margin-bottom:14px;">
+        <h3 style="font-size:16px; color:var(--navy);">Showroom Staff Login Accounts</h3>
+        <p style="font-size:12.5px; color:var(--muted);">Create email & password logins for team members so they can sign in to <code>admin.html</code> to update stock, enquiries, and blogs without sharing your personal password.</p>
+      </div>
+
+      <div style="background:#f8faf8; border:1px solid var(--border); border-radius:8px; padding:14px; margin-bottom:18px;">
+        <strong style="font-size:13px; color:var(--navy); display:block; margin-bottom:10px;">Add New Staff Member</strong>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px; align-items:end;">
+          <div class="field" style="margin-bottom:0;">
+            <label>Staff Name *</label>
+            <input type="text" id="st-name" placeholder="e.g. James Delaney" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Role</label>
+            <select id="st-role">
+              <option>Showroom Manager</option>
+              <option>Sales & Forecourt</option>
+              <option>Admin & Enquiries</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Login Email *</label>
+            <input type="email" id="st-email" placeholder="staff@jamesdelaneycaravans.ie" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Temporary Password (min 6 chars) *</label>
+            <input type="password" id="st-pass" placeholder="Min 6 characters" />
+          </div>
+          <button type="button" id="btn-create-staff" class="btn btn-green" style="height:40px;">+ Create Staff Login</button>
+        </div>
+        <p id="staff-status" style="font-size:12px; font-weight:700; margin-top:8px;"></p>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Staff Name</th>
+            <th>Role</th>
+            <th>Login Email</th>
+            <th>Status</th>
+            <th>Added On</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="staff-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Tab 6: Logo & GitHub Direct Publish Settings -->
     <div id="tab-settings" class="panel hidden">
       <h3 style="font-size:16px; color:var(--navy); margin-bottom:8px;">Showroom Logo</h3>
       <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
@@ -245,7 +314,7 @@
 
       <h3 style="font-size:16px; color:var(--navy); margin-bottom:8px;">GitHub Repository Connection</h3>
       <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
-        Enter your GitHub details once so edits, blogs, slideshow banners, photos, logos, and descriptions saved here commit directly to <code>stock.json</code>.
+        Enter your GitHub details once so edits, blogs, categories, slideshow banners, photos, logos, and descriptions saved here commit directly to <code>stock.json</code>.
       </p>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px;">
         <div class="field">
@@ -410,12 +479,7 @@
         </div>
         <div class="field">
           <label>Category</label>
-          <select id="bl-tag">
-            <option>Irish Touring Routes</option>
-            <option>Towing & Licences</option>
-            <option>Buyer Checklist</option>
-            <option>Caravan Care</option>
-          </select>
+          <select id="bl-tag"></select>
         </div>
       </div>
 
@@ -443,8 +507,8 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, addDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDUsq-iteFL_D8EV_To12efuo20XP1Ja4o",
@@ -459,6 +523,10 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+
+    // Secondary Firebase app instance so creating staff logins does NOT sign out the current admin
+    const staffCreatorApp = initializeApp(firebaseConfig, "StaffCreator");
+    const staffCreatorAuth = getAuth(staffCreatorApp);
 
     const DEFAULT_LOGO_SVG = `
       <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -482,6 +550,13 @@
         image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=80",
         caption: "Full Habitation Check, CRIS Verified & 32-County Delivery"
       }
+    ];
+
+    const DEFAULT_BLOG_CATEGORIES = [
+      "Irish Touring Routes",
+      "Towing & Licences",
+      "Buyer Checklist",
+      "Caravan Care"
     ];
 
     const DEFAULT_BLOGS = [
@@ -514,7 +589,15 @@
       }
     ];
 
-    let stockPayload = { updatedAt: "", logo: "", slides: [...DEFAULT_SLIDES], blogs: [...DEFAULT_BLOGS], count: 0, caravans: [] };
+    let stockPayload = {
+      updatedAt: "",
+      logo: "",
+      slides: [...DEFAULT_SLIDES],
+      blogCategories: [...DEFAULT_BLOG_CATEGORIES],
+      blogs: [...DEFAULT_BLOGS],
+      count: 0,
+      caravans: []
+    };
     let editingIndex = null;
     let currentPhotoList = [];
     let editingBlogIndex = null;
@@ -537,12 +620,15 @@
         document.getElementById("login-view").classList.add("hidden");
         document.getElementById("app-view").classList.remove("hidden");
         document.getElementById("topbar-actions").classList.remove("hidden");
+        document.getElementById("signed-in-badge").textContent = `Signed in as ${user.email}`;
         loadStock();
         listenEnquiries();
+        listenStaff();
       } else {
         document.getElementById("login-view").classList.remove("hidden");
         document.getElementById("app-view").classList.add("hidden");
         document.getElementById("topbar-actions").classList.add("hidden");
+        document.getElementById("signed-in-badge").textContent = "";
       }
     });
 
@@ -567,7 +653,7 @@
       t.addEventListener("click", () => {
         document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
         t.classList.add("active");
-        ["inventory", "blogs", "slideshow", "enquiries", "settings"].forEach((name) => {
+        ["inventory", "blogs", "slideshow", "enquiries", "staff", "settings"].forEach((name) => {
           document.getElementById(`tab-${name}`).classList.toggle("hidden", t.dataset.tab !== name);
         });
       });
@@ -581,6 +667,7 @@
           updatedAt: data.updatedAt || "",
           logo: data.logo || "",
           slides: Array.isArray(data.slides) && data.slides.length ? data.slides : [...DEFAULT_SLIDES],
+          blogCategories: Array.isArray(data.blogCategories) && data.blogCategories.length ? data.blogCategories : [...DEFAULT_BLOG_CATEGORIES],
           blogs: Array.isArray(data.blogs) && data.blogs.length ? data.blogs : [...DEFAULT_BLOGS],
           count: data.count || 0,
           caravans: Array.isArray(data.caravans) ? data.caravans : []
@@ -588,32 +675,86 @@
         document.getElementById("sync-meta").textContent = `Last DoneDeal Sync: ${stockPayload.updatedAt || "Just now"}`;
       }
       renderLogoPreviews();
+      renderBlogCategories();
       renderBlogsManager();
       renderSlidesManager();
       renderInventory();
     }
 
-    /* Blogs Admin Functions */
-    function renderBlogsManager() {
-      const blogs = stockPayload.blogs || [];
-      document.getElementById("count-blogs").textContent = blogs.length;
-      const tbody = document.getElementById("blogs-tbody");
-      tbody.innerHTML = blogs.map((b, i) => `
-        <tr>
-          <td>${b.image ? `<img src="${b.image}" class="thumb" alt="" />` : `<div class="thumb"></div>`}</td>
-          <td>
-            <strong>${b.title}</strong>
-            <div style="font-size:11.5px; color:var(--muted); max-width:380px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${b.excerpt || (b.body || "").slice(0, 90)}</div>
-          </td>
-          <td><span style="font-size:11px; background:#ebf2ee; padding:3px 8px; border-radius:4px; font-weight:700;">${b.tag || "Guide"}</span></td>
-          <td style="font-size:12px; color:var(--muted);">${b.date || ""}</td>
-          <td style="white-space:nowrap;">
-            <button class="btn btn-navy" style="padding:6px 10px; font-size:12px;" onclick="openBlogEditor(${i})">Edit</button>
-            <button class="btn btn-danger" style="padding:6px 10px; font-size:12px;" onclick="deleteBlog(${i})">Delete</button>
-          </td>
-        </tr>
+    /* Blog Categories & Blogs Admin Functions */
+    function getMergedBlogCategories() {
+      return Array.from(new Set([
+        ...(stockPayload.blogCategories || []),
+        ...(stockPayload.blogs || []).map((b) => b.tag).filter(Boolean)
+      ]));
+    }
+
+    function renderBlogCategories() {
+      const cats = getMergedBlogCategories();
+      const wrap = document.getElementById("admin-cat-pills");
+      wrap.innerHTML = cats.map((cat, idx) => `
+        <span class="cat-pill-item">
+          ${cat}
+          <button type="button" title="Remove category" onclick="removeBlogCategory(${idx})">×</button>
+        </span>
       `).join("");
     }
+
+    window.removeBlogCategory = (idx) => {
+      const cats = getMergedBlogCategories();
+      const target = cats[idx];
+      if (!target) return;
+      if (!confirm(`Remove "${target}" from the category list?`)) return;
+      stockPayload.blogCategories = cats.filter((c) => c !== target);
+      renderBlogCategories();
+      renderBlogsManager();
+    };
+
+    document.getElementById("btn-add-blog-cat").addEventListener("click", () => {
+      const input = document.getElementById("new-blog-cat");
+      const name = input.value.trim();
+      if (!name) return;
+      const cats = getMergedBlogCategories();
+      if (!cats.some((c) => c.toLowerCase() === name.toLowerCase())) {
+        stockPayload.blogCategories = [...cats, name];
+      }
+      input.value = "";
+      renderBlogCategories();
+      renderBlogsManager();
+    });
+
+    function renderBlogsManager() {
+      const blogs = stockPayload.blogs || [];
+      const cats = getMergedBlogCategories();
+      document.getElementById("count-blogs").textContent = blogs.length;
+      const tbody = document.getElementById("blogs-tbody");
+      tbody.innerHTML = blogs.map((b, i) => {
+        const optionsHtml = cats.map((c) => `<option value="${c.replace(/"/g, "&quot;")}" ${c === b.tag ? "selected" : ""}>${c}</option>`).join("");
+        return `
+          <tr>
+            <td>${b.image ? `<img src="${b.image}" class="thumb" alt="" />` : `<div class="thumb"></div>`}</td>
+            <td>
+              <strong>${b.title}</strong>
+              <div style="font-size:11.5px; color:var(--muted); max-width:360px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${b.excerpt || (b.body || "").slice(0, 90)}</div>
+            </td>
+            <td>
+              <select onchange="changeBlogRowCategory(${i}, this.value)" style="padding:5px 8px; border-radius:6px; border:1px solid var(--border); font-size:12px; font-weight:700;">
+                ${optionsHtml}
+              </select>
+            </td>
+            <td style="font-size:12px; color:var(--muted);">${b.date || ""}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-navy" style="padding:6px 10px; font-size:12px;" onclick="openBlogEditor(${i})">Edit</button>
+              <button class="btn btn-danger" style="padding:6px 10px; font-size:12px;" onclick="deleteBlog(${i})">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.changeBlogRowCategory = (idx, newCat) => {
+      stockPayload.blogs[idx].tag = newCat;
+    };
 
     function updateBlogCoverPreview() {
       const img = document.getElementById("bl-cover-preview");
@@ -628,11 +769,12 @@
     window.openBlogEditor = (idx) => {
       editingBlogIndex = idx;
       const isNew = idx === null;
+      const cats = getMergedBlogCategories();
       const item = isNew
         ? {
             id: Date.now(),
             title: "",
-            tag: "Irish Touring Routes",
+            tag: cats[0] || "Irish Touring Routes",
             date: new Date().toLocaleDateString("en-IE", { month: "long", year: "numeric" }) + " • Ireland Guide",
             excerpt: "",
             image: "",
@@ -640,10 +782,14 @@
           }
         : stockPayload.blogs[idx];
 
+      const tagSelect = document.getElementById("bl-tag");
+      const allOptions = Array.from(new Set([...cats, item.tag].filter(Boolean)));
+      tagSelect.innerHTML = allOptions.map((c) => `<option value="${c.replace(/"/g, "&quot;")}">${c}</option>`).join("");
+      tagSelect.value = item.tag || allOptions[0];
+
       currentBlogCover = item.image || "";
       document.getElementById("blog-modal-heading").textContent = isNew ? "Write New Blog Post" : `Edit Blog: ${item.title}`;
       document.getElementById("bl-title").value = item.title || "";
-      document.getElementById("bl-tag").value = item.tag || "Irish Touring Routes";
       document.getElementById("bl-date").value = item.date || "";
       document.getElementById("bl-excerpt").value = item.excerpt || "";
       document.getElementById("bl-body").value = item.body || "";
@@ -705,8 +851,94 @@
         stockPayload.blogs[editingBlogIndex] = post;
       }
       document.getElementById("blog-edit-modal").classList.remove("open");
+      renderBlogCategories();
       renderBlogsManager();
     });
+
+    /* Staff Accounts Management */
+    function listenStaff() {
+      const q = query(collection(db, "staff_users"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snap) => {
+        document.getElementById("count-staff").textContent = snap.size;
+        const tbody = document.getElementById("staff-tbody");
+        if (snap.empty) {
+          tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted); text-align:center; padding:18px;">No additional staff accounts created yet.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = snap.docs.map((d) => {
+          const s = d.data();
+          const active = s.active !== false;
+          return `
+            <tr>
+              <td><strong>${s.name || "Staff Member"}</strong></td>
+              <td>${s.role || "Sales & Forecourt"}</td>
+              <td>${s.email || "-"}</td>
+              <td>
+                <span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; background:${active ? "#dcfce7" : "#fee2e2"}; color:${active ? "#166534" : "#991b1b"};">
+                  ${active ? "Active" : "Disabled"}
+                </span>
+              </td>
+              <td style="font-size:12px; color:var(--muted);">${s.createdAt || "-"}</td>
+              <td style="white-space:nowrap;">
+                <button class="btn btn-outline" style="padding:5px 9px; font-size:11.5px;" onclick="toggleStaffActive('${d.id}', ${!active})">
+                  ${active ? "Disable" : "Enable"}
+                </button>
+                <button class="btn btn-danger" style="padding:5px 9px; font-size:11.5px;" onclick="deleteStaffRecord('${d.id}')">Remove</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      });
+    }
+
+    document.getElementById("btn-create-staff").addEventListener("click", async () => {
+      const name = document.getElementById("st-name").value.trim();
+      const role = document.getElementById("st-role").value;
+      const email = document.getElementById("st-email").value.trim();
+      const pass = document.getElementById("st-pass").value;
+      const statusEl = document.getElementById("staff-status");
+
+      if (!name || !email || pass.length < 6) {
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = "Enter staff name, valid email, and a password of at least 6 characters.";
+        return;
+      }
+
+      statusEl.style.color = "var(--navy)";
+      statusEl.textContent = "Creating staff login...";
+
+      try {
+        const cred = await createUserWithEmailAndPassword(staffCreatorAuth, email, pass);
+        await signOut(staffCreatorAuth);
+
+        await addDoc(collection(db, "staff_users"), {
+          uid: cred.user.uid,
+          name,
+          role,
+          email,
+          active: true,
+          createdAt: new Date().toLocaleString("en-IE")
+        });
+
+        document.getElementById("st-name").value = "";
+        document.getElementById("st-email").value = "";
+        document.getElementById("st-pass").value = "";
+        statusEl.style.color = "var(--green)";
+        statusEl.textContent = `Staff account created! ${name} can now sign in at admin.html using ${email}.`;
+      } catch (err) {
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = err.message || "Could not create staff account.";
+      }
+    });
+
+    window.toggleStaffActive = async (id, nextState) => {
+      await updateDoc(doc(db, "staff_users", id), { active: nextState });
+    };
+
+    window.deleteStaffRecord = async (id) => {
+      if (!confirm("Remove this staff member from the list?")) return;
+      await deleteDoc(doc(db, "staff_users", id));
+    };
 
     /* Slideshow Admin Functions */
     function renderSlidesManager() {
@@ -1074,6 +1306,7 @@
         alert("Please enter your GitHub Owner, Repo, and Token in the Settings tab first.");
         return;
       }
+      stockPayload.blogCategories = getMergedBlogCategories();
       stockPayload.count = stockPayload.caravans.length;
       stockPayload.updatedAt = new Date().toISOString();
 
