@@ -1,181 +1,256 @@
 import json
+import os
 import re
 import time
-from pathlib import Path
+from datetime import datetime, timezone
 from playwright.sync_api import sync_playwright
 
 DEALER_URL = "https://www.donedeal.ie/dealer/james-delaney-caravans-ltd"
-STOCK_FILE = Path("stock.json")
+STOCK_FILE = "stock.json"
+
+KNOWN_MAKES = ["Swift", "Bailey", "Elddis", "Coachman", "Adria", "Compass", "Lunar", "Sprite", "Abbey", "Sterling", "Buccaneer"]
 
 
-def load_existing():
-    if STOCK_FILE.exists():
-        try:
-            return json.loads(STOCK_FILE.read_text(encoding="utf-8"))
-        except Exception:
-            pass
-    return {"updatedAt": "", "count": 0, "caravans": []}
-
-
-def parse_price(text: str) -> int:
-    digits = re.sub(r"[^\d]", "", text or "")
-    return int(digits) if digits else 0
-
-
-def parse_berth(text: str) -> int:
-    m = re.search(r"\b([2-6])\s*[- ]?berth\b", text, re.I)
-    return int(m.group(1)) if m else 4
-
-
-def parse_year(text: str) -> int:
-    m = re.search(r"\b(20[0-2]\d)\b", text)
-    return int(m.group(1)) if m else 2018
-
-
-def parse_layout(text: str) -> str:
-    t = text.lower()
-    if "island bed" in t:
-        return "Island Bed"
-    if "fixed bed" in t or "fixed double" in t:
-        return "Fixed Bed"
-    if "bunk" in t:
-        return "Bunk Beds"
-    if "twin axle" in t:
-        return "Twin Axle"
-    return "End Bathroom"
-
-
-def parse_spec(pattern: str, text: str, default: str = "On Request") -> str:
-    m = re.search(pattern, text, re.I)
-    return m.group(1).strip() if m else default
+def load_existing_stock():
+    if not os.path.exists(STOCK_FILE):
+        return []
+    try:
+        with open(STOCK_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data.get("caravans", [])
+    except Exception:
+        return []
 
 
 def detect_make(title: str) -> str:
-    for brand in ["Swift", "Bailey", "Elddis", "Coachman", "Adria", "Compass", "Lunar", "Sprite"]:
-        if brand.lower() in title.lower():
-            return brand
-    return title.split()[0] if title else "Touring"
+    for make in KNOWN_MAKES:
+        if re.search(rf"\b{re.escape(make)}\b", title, re.IGNORECASE):
+            return make
+    return "Swift"
 
 
-def scrape():
-    existing_data = load_existing()
-    existing_by_url = {
-        c["donedealUrl"]: c for c in existing_data.get("caravans", []) if c.get("donedealUrl")
-    }
-    manual_items = [
-        c for c in existing_data.get("caravans", []) if c.get("source") == "manual"
-    ]
+def detect_year(title: str, text: str) -> int:
+    match = re.search(r"\b(200[5-9]|201\d|202[0-6])\b", f"{title} {text}")
+    return int(match.group(1)) if match else 2018
 
-    scraped_list = []
-    seen_urls = set()
+
+def detect_berth(title: str, text: str) -> int:
+    match = re.search(r"\b([2-6])\s*berth\b", f"{title} {text}", re.IGNORECASE)
+    return int(match.group(1)) if match else 4
+
+
+def detect_layout(title: str, text: str) -> str:
+    combined = f"{title} {text}".lower()
+    if "island" in combined:
+        return "Island Bed"
+    if "bunk" in combined:
+        return "Bunk Beds"
+    if "end washroom" in combined or "end bathroom" in combined:
+        return "End Bathroom"
+    if "fixed bed" in combined:
+        return "Fixed Bed"
+    return "Island Bed"
+
+
+def clean_price(raw: str) -> int:
+    digits = re.sub(r"[^\d]", "", raw or "")
+    return int(digits) if digits else 0
+
+
+def extract_gallery_images(page) -> list[str]:
+    """Collects all high-resolution DoneDeal gallery images for the open advert."""
+    urls = page.evaluate("""() => {
+        const found = new Set();
+        // 1. Check all img tags and srcsets
+        document.querySelectorAll('img').forEach(img => {
+            const candidates = [img.currentSrc, img.src, img.getAttribute('data-src')];
+            const srcset = img.getAttribute('srcset');
+            if (srcset) {
+                srcset.split(',').forEach(part => {
+                    const u = part.trim().split(' ')[0];
+                    if (u) candidates.push(u);
+                });
+            }
+            candidates.forEach(u => {
+                if (!u || !u.startsWith('http')) return;
+                if (u.includes('donedeal') || u.includes('dd-cdn') || u.includes('cloudfront') || u.includes('s3')) {
+                    if (!/avatar|logo|icon|badge|sprite|placeholder/i.test(u)) {
+                        // Upgrade thumbnail sizes to full resolution if present
+                        const hiRes = u.replace(/\/(thumb|small|medium|card)\//gi, '/large/')
+                                       .replace(/(_thumb|_small|_medium)(\.[a-z]+)$/i, '$2');
+                        found.add(hiRes);
+                    }
+                }
+            });
+        });
+
+        // 2. Check embedded JSON / Next.js state for full photo arrays
+        document.querySelectorAll('script').forEach(s => {
+            const txt = s.textContent || '';
+            const matches = txt.match(/https?:\\/\\/[^"'\\s<>]+\\.(?:jpg|jpeg|png|webp)(?:\\?[^"'\\s<>]*)?/gi);
+            if (matches) {
+                matches.forEach(m => {
+                    if (!/avatar|logo|icon|badge|sprite|placeholder/i.test(m)) {
+                        found.add(m);
+                    }
+                });
+            }
+        });
+        return Array.from(found);
+    }""")
+
+    # Deduplicate while preserving order
+    unique = []
+    seen_base = set()
+    for u in urls:
+        base = u.split("?")[0]
+        if base not in seen_base:
+            seen_base.add(base)
+            unique.append(u)
+    return unique[:25]
+
+
+def scrape_donedeal():
+    existing = load_existing_stock()
+    manual_items = [c for c in existing if c.get("source") == "manual"]
+    locked_by_url = {c.get("donedealUrl"): c for c in existing if c.get("lockedByAdmin") and c.get("donedealUrl")}
+    locked_by_id = {str(c.get("id")): c for c in existing if c.get("lockedByAdmin")}
+
+    synced_items = []
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
-            viewport={"width": 1440, "height": 900},
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            viewport={"width": 1366, "height": 900}
         )
         page = context.new_page()
+        page.goto(DEALER_URL, wait_until="networkidle", timeout=60000)
+        time.sleep(3)
 
-        page_num = 1
-        while page_num <= 8:
-            url = f"{DEALER_URL}?start={(page_num - 1) * 10}" if page_num > 1 else DEALER_URL
-            page.goto(url, wait_until="domcontentloaded", timeout=45000)
-            page.wait_for_timeout(2500)
-
+        # Accept cookie banner if present
+        for btn_text in ["Accept All", "Accept", "Agree"]:
             try:
-                btn = page.locator("button:has-text('Accept'), button:has-text('AGREE')").first
-                if btn.is_visible(timeout=1500):
-                    btn.click()
+                page.get_by_role("button", name=re.compile(btn_text, re.I)).first.click(timeout=2000)
+                break
             except Exception:
                 pass
 
-            anchors = page.locator("a[href*='/caravans-for-sale/']").all()
-            found = 0
-            for a in anchors:
-                href = a.get_attribute("href") or ""
-                if not href.startswith("http"):
-                    href = f"https://www.donedeal.ie{href}"
-                clean = href.split("?")[0]
-                if clean.endswith("/43375132") or clean in seen_urls:
-                    continue
-                if re.search(r"/\d{7,}$", clean):
-                    seen_urls.add(clean)
-                    found += 1
+        # Scroll down to load all dealer listings
+        for _ in range(6):
+            page.mouse.wheel(0, 1800)
+            time.sleep(0.8)
 
-            if found == 0:
-                break
-            page_num += 1
+        # Collect all advert links from dealer storefront
+        ad_links = page.evaluate("""() => {
+            const links = new Set();
+            document.querySelectorAll('a[href]').forEach(a => {
+                const href = a.href;
+                if (/donedeal\\.ie\\/(caravans|campers|trailers|motors).*\\/\\d+/.test(href)) {
+                    links.add(href.split('?')[0]);
+                }
+            });
+            return Array.from(links);
+        }""")
 
-        for idx, ad_url in enumerate(sorted(seen_urls), start=1):
-            if ad_url in existing_by_url and existing_by_url[ad_url].get("lockedByAdmin"):
-                scraped_list.append(existing_by_url[ad_url])
+        print(f"Found {len(ad_links)} DoneDeal adverts.")
+
+        for idx, ad_url in enumerate(ad_links):
+            ad_id_match = re.search(r"/(\d+)$", ad_url)
+            ad_id = int(ad_id_match.group(1)) if ad_id_match else (100000 + idx)
+
+            # Respect admin-locked items if already saved
+            if ad_url in locked_by_url:
+                synced_items.append(locked_by_url[ad_url])
+                continue
+            if str(ad_id) in locked_by_id:
+                synced_items.append(locked_by_id[str(ad_id)])
                 continue
 
             try:
-                page.goto(ad_url, wait_until="domcontentloaded", timeout=45000)
-                page.wait_for_timeout(1600)
+                detail_page = context.new_page()
+                detail_page.goto(ad_url, wait_until="domcontentloaded", timeout=45000)
+                time.sleep(2.2)
 
-                title = page.locator("h1").first.inner_text().strip()
-                body_text = page.locator("body").inner_text()
+                # Click gallery / next photo button a few times to trigger lazy-loaded images
+                try:
+                    next_btn = detail_page.locator("button[aria-label*='Next'], button[class*='next']").first
+                    for _ in range(6):
+                        if next_btn.is_visible(timeout=500):
+                            next_btn.click(timeout=500)
+                            time.sleep(0.3)
+                except Exception:
+                    pass
 
-                price_el = page.locator("[data-testid='price'], span:has-text('€')").first
-                price = parse_price(price_el.inner_text() if price_el.count() else "")
-                if price <= 100:
-                    continue
+                title = (detail_page.locator("h1").first.inner_text(timeout=3000) or "").strip()
+                body_text = detail_page.locator("body").inner_text(timeout=3000) or ""
 
-                desc_el = page.locator("[data-testid='description'], div:has-text('Specifications:')").first
-                desc = desc_el.inner_text().strip() if desc_el.count() else body_text
+                # Extract price
+                price_match = re.search(r"€\s*([\d,]+)", body_text)
+                price = clean_price(price_match.group(1)) if price_match else 0
 
-                imgs = page.locator("img[src*='donedeal.ie'], img[src*='dd-media']").all()
-                photos = []
-                for img in imgs:
-                    src = img.get_attribute("src") or ""
-                    if src and "logo" not in src.lower() and "avatar" not in src.lower():
-                        hi_res = re.sub(r"_(small|medium|thumb)\.", "_large.", src)
-                        if hi_res not in photos:
-                            photos.append(hi_res)
+                # Extract description block
+                desc = ""
+                for sel in ["[data-testid='description']", "[class*='Description']", "section p"]:
+                    try:
+                        txt = detail_page.locator(sel).first.inner_text(timeout=1000).strip()
+                        if len(txt) > 30:
+                            desc = txt
+                            break
+                    except Exception:
+                        pass
 
-                extras = re.findall(r"[●•\-]\s*([^\n\r●•]+)", desc)
-                extras = [e.strip() for e in extras if 2 < len(e.strip()) < 45][:10]
-                if not extras:
-                    extras = ["Habitation Report", "CRIS Checked", "32-County Delivery"]
+                images = extract_gallery_images(detail_page)
+                cover_image = images[0] if images else ""
 
-                prev = existing_by_url.get(ad_url, {})
-                scraped_list.append({
-                    "id": prev.get("id", int(time.time() * 1000) + idx),
+                # Extract weights / length if mentioned in description
+                miro_m = re.search(r"miro[:\s]*(\d{3,4}\s*kg)", body_text, re.I)
+                mtplm_m = re.search(r"mtplm[:\s]*(\d{3,4}\s*kg)", body_text, re.I)
+                len_m = re.search(r"(\d\.\d{1,2}\s*m)\b", body_text, re.I)
+
+                item = {
+                    "id": ad_id,
                     "source": "donedeal",
-                    "status": prev.get("status", "Available"),
-                    "featured": prev.get("featured", False),
-                    "make": detect_make(title),
-                    "title": title,
-                    "year": parse_year(f"{title} {desc}"),
-                    "berth": parse_berth(f"{title} {desc}"),
-                    "layout": parse_layout(f"{title} {desc}"),
-                    "price": price,
-                    "miro": parse_spec(r"MIRO[:\s]+([0-9]+\s*(?:kg)?)", desc),
-                    "mtplm": parse_spec(r"MTPLM[:\s]+([0-9]+\s*(?:kg)?)", desc),
-                    "length": parse_spec(r"Shipping Length[:\s]+([0-9.]+\s*m?)", desc),
-                    "extras": extras,
-                    "image": photos[0] if photos else "",
-                    "gallery": photos[:10],
                     "donedealUrl": ad_url,
-                })
-                time.sleep(0.5)
-            except Exception as e:
-                print(f"[WARN] Failed {ad_url}: {e}")
+                    "status": "Available",
+                    "make": detect_make(title),
+                    "title": title or f"Touring Caravan #{ad_id}",
+                    "year": detect_year(title, desc),
+                    "berth": detect_berth(title, desc),
+                    "layout": detect_layout(title, desc),
+                    "price": price,
+                    "miro": miro_m.group(1) if miro_m else "On Request",
+                    "mtplm": mtplm_m.group(1) if mtplm_m else "On Request",
+                    "length": len_m.group(1) if len_m else "On Request",
+                    "description": desc,
+                    "extras": ["Habitation Report", "CRIS Checked", "32-County Delivery"],
+                    "image": cover_image,
+                    "images": images
+                }
+                synced_items.append(item)
+                print(f"[{idx + 1}/{len(ad_links)}] Synced '{item['title']}' ({len(images)} photos)")
+                detail_page.close()
+            except Exception as err:
+                print(f"Skipping {ad_url}: {err}")
 
         browser.close()
 
-    combined = manual_items + scraped_list
+    # Keep existing fallback/synced stock if DoneDeal blocked headless request
+    if not synced_items and existing:
+        print("No new DoneDeal ads fetched; retaining existing stock.json.")
+        return
+
+    combined = manual_items + synced_items
     payload = {
-        "updatedAt": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
+        "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "count": len(combined),
-        "caravans": combined,
+        "caravans": combined
     }
-    STOCK_FILE.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"[DONE] Synced {len(combined)} total caravans.")
+
+    with open(STOCK_FILE, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, ensure_ascii=False)
+    print(f"Saved {len(combined)} caravans to {STOCK_FILE}.")
 
 
 if __name__ == "__main__":
-    scrape()
+    scrape_donedeal()
