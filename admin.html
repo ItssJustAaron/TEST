@@ -34,7 +34,7 @@
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     .field input, .field select, .field textarea { width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; font-family: inherit; }
-    .field textarea { height: 95px; padding: 10px 12px; resize: vertical; }
+    .field textarea { height: 110px; padding: 10px 12px; resize: vertical; }
     .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
     .tab { padding: 10px 16px; border-radius: 6px; background: #fff; border: 1px solid var(--border); font-weight: 700; cursor: pointer; color: var(--navy); }
     .tab.active { background: var(--navy); color: var(--sandstone); border-color: var(--navy); }
@@ -56,7 +56,7 @@
     .slide-admin-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .slide-admin-actions button { padding: 6px 9px; font-size: 11px; }
 
-    /* Edit / Add Caravan Modal */
+    /* Modals */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(12,33,25,0.74); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
     .modal-backdrop.open { display: flex; }
     .modal { background: #fff; width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto; border-radius: 12px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
@@ -99,7 +99,7 @@
   <!-- Login Screen -->
   <div id="login-view" class="login-wrap">
     <h2 style="font-size:20px; color:var(--navy); margin-bottom:6px;">Dealer Sign In</h2>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">Manage DoneDeal synced stock, homepage slideshow, logo & customer enquiries.</p>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">Manage DoneDeal synced stock, touring blogs, homepage slideshow & customer enquiries.</p>
     <div class="field">
       <label>Email :</label>
       <input type="email" id="login-email" autocomplete="username" />
@@ -116,6 +116,7 @@
   <div id="app-view" class="container hidden">
     <div class="tabs">
       <button class="tab active" data-tab="inventory">Inventory Manager (<span id="count-inv">0</span>)</button>
+      <button class="tab" data-tab="blogs">Blogs Manager (<span id="count-blogs">3</span>)</button>
       <button class="tab" data-tab="slideshow">Homepage Slideshow (<span id="count-slides">3</span>)</button>
       <button class="tab" data-tab="enquiries">Customer Enquiries (<span id="count-enq">0</span>)</button>
       <button class="tab" data-tab="settings">Logo, GitHub & Sync Settings</button>
@@ -149,7 +150,35 @@
       </table>
     </div>
 
-    <!-- Tab 2: Homepage Slideshow Manager -->
+    <!-- Tab 2: Blogs Manager -->
+    <div id="tab-blogs" class="panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h3 style="font-size:16px; color:var(--navy);">Touring Blogs & Buyer Guides (blogs.html)</h3>
+          <p style="font-size:12px; color:var(--muted);">Create, edit, or delete articles shown on the dedicated Touring Blogs page.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="./blogs.html" target="_blank" class="btn btn-outline">Preview Blogs Page</a>
+          <button id="btn-add-blog" class="btn btn-primary">+ New Blog Post</button>
+          <button id="btn-publish-blogs" class="btn btn-green">Save & Publish Blogs</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Cover</th>
+            <th>Article Title & Summary</th>
+            <th>Category</th>
+            <th>Date / Subtitle</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="blogs-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Tab 3: Homepage Slideshow Manager -->
     <div id="tab-slideshow" class="panel hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
         <div>
@@ -175,7 +204,7 @@
       <div class="slides-admin-grid" id="slides-admin-grid"></div>
     </div>
 
-    <!-- Tab 3: Enquiries -->
+    <!-- Tab 4: Enquiries -->
     <div id="tab-enquiries" class="panel hidden">
       <h3 style="font-size:16px; color:var(--navy); margin-bottom:12px;">Website Enquiries & Part-Exchange Leads</h3>
       <table>
@@ -193,7 +222,7 @@
       </table>
     </div>
 
-    <!-- Tab 4: Logo & GitHub Direct Publish Settings -->
+    <!-- Tab 5: Logo & GitHub Direct Publish Settings -->
     <div id="tab-settings" class="panel hidden">
       <h3 style="font-size:16px; color:var(--navy); margin-bottom:8px;">Showroom Logo</h3>
       <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
@@ -216,7 +245,7 @@
 
       <h3 style="font-size:16px; color:var(--navy); margin-bottom:8px;">GitHub Repository Connection</h3>
       <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
-        Enter your GitHub details once so edits, slideshow banners, photos, logos, and descriptions saved here commit directly to <code>stock.json</code>.
+        Enter your GitHub details once so edits, blogs, slideshow banners, photos, logos, and descriptions saved here commit directly to <code>stock.json</code>.
       </p>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px;">
         <div class="field">
@@ -354,6 +383,64 @@
     </div>
   </div>
 
+  <!-- Add / Edit Blog Post Modal -->
+  <div class="modal-backdrop" id="blog-edit-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="blog-modal-heading" style="font-size:18px; color:var(--navy);">New Blog Post</h3>
+        <button id="btn-close-blog-modal" class="btn btn-outline" style="padding:5px 11px;">×</button>
+      </div>
+
+      <div class="img-preview-box" style="text-align:center;">
+        <img id="bl-cover-preview" src="" alt="" style="max-height:170px; border-radius:8px; margin:0 auto 10px; display:none;" />
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:8px;">
+          <label class="btn btn-navy" style="cursor:pointer;">
+            🖼️ Upload Cover Photo
+            <input type="file" id="bl-cover-file" accept="image/*" style="display:none;" />
+          </label>
+          <button type="button" id="bl-cover-clear" class="btn btn-outline">Remove Cover</button>
+        </div>
+        <input type="text" id="bl-cover-url" placeholder="Or paste cover image URL (https://...)" style="width:100%; height:36px; padding:0 10px; border:1px solid var(--border); border-radius:6px; font-size:12.5px;" />
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Blog Title *</label>
+          <input type="text" id="bl-title" placeholder="e.g. Best Caravan Sites on the Wild Atlantic Way" />
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select id="bl-tag">
+            <option>Irish Touring Routes</option>
+            <option>Towing & Licences</option>
+            <option>Buyer Checklist</option>
+            <option>Caravan Care</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Date / Subtitle</label>
+        <input type="text" id="bl-date" placeholder="e.g. December 2026 • Ireland Guide" />
+      </div>
+
+      <div class="field">
+        <label>Short Summary (Shown on Blog Card)</label>
+        <input type="text" id="bl-excerpt" placeholder="1-2 sentence preview shown before clicking Read Full Guide..." />
+      </div>
+
+      <div class="field">
+        <label>Full Article Content *</label>
+        <textarea id="bl-body" style="height:210px;" placeholder="Write your full touring guide, tips, or buyer advice here..."></textarea>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button id="btn-cancel-blog" class="btn btn-outline">Cancel</button>
+        <button id="btn-save-blog" class="btn btn-green">Save Blog Post</button>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
@@ -397,9 +484,41 @@
       }
     ];
 
-    let stockPayload = { updatedAt: "", logo: "", slides: [...DEFAULT_SLIDES], count: 0, caravans: [] };
+    const DEFAULT_BLOGS = [
+      {
+        id: 101,
+        tag: "Irish Touring Routes",
+        date: "December 2026 • Ireland Guide",
+        title: "Top 5 Scenic Touring Caravan Routes Across Ireland",
+        excerpt: "From the Ring of Kerry and Dingle Peninsula to the Donegal coastline and Shannon Lakelands—plan your next weekend getaway.",
+        image: "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1000&q=80",
+        body: "Ireland offers some of the finest coastal and lakeland touring roads in Europe, with full-service caravan parks within easy driving distance of Co. Offaly.\n\n1. The Ring of Kerry & Killarney Lakes: Base yourself near Killarney for wide access roads, lakeside pitches, and easy day trips around the Iveragh Peninsula.\n\n2. Connemara & Westport (Co. Mayo): Westport House and Clifden Eco Beach offer spacious hardstanding pitches with electric hook-up right along the Wild Atlantic Way.\n\n3. Copper Coast & Dungarvan (Co. Waterford): Ideal for a shorter 2-hour tow from the Midlands, featuring sheltered seaside parks and the Waterford Greenway.\n\n4. Lough Derg & Tipperary/Clare Lakelands: Peaceful inland touring just 60 minutes from our Rhode showroom—perfect for first-time towers.\n\n5. Inishowen Peninsula (Co. Donegal): Quiet beaches, dramatic headlands, and welcoming family-run touring sites."
+      },
+      {
+        id: 102,
+        tag: "Towing & Licences",
+        date: "December 2026 • Buyer Advice",
+        title: "Irish Driving Licences & Caravan Weights (MIRO vs MTPLM) Explained",
+        excerpt: "Not sure what your car can legally tow on a standard Irish Category B licence? Here is a clear breakdown before you buy.",
+        image: "https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1000&q=80",
+        body: "Understanding caravan weights makes choosing the right tourer simple and keeps you safe on Irish roads:\n\n• MIRO (Mass in Running Order): The empty weight of the caravan as it leaves the factory.\n• MTPLM (Maximum Technically Permissible Laden Mass): The maximum loaded weight including gas bottles, leisure battery, awning, and luggage.\n\nCategory B (Standard Car Licence) in Ireland:\nYou can tow a caravan where the combined Maximum Authorised Mass (MAM) of your car and the caravan's MTPLM does not exceed 3,500 kg. Many single-axle 2-berth and 4-berth Swift, Bailey, and Elddis models sit between 1,250 kg and 1,480 kg MTPLM, making them towable by standard family SUVs and estates.\n\nDon't have a tow vehicle yet? James Delaney Caravans offers 32-county home and seasonal-pitch delivery across Ireland."
+      },
+      {
+        id: 103,
+        tag: "Buyer Checklist",
+        date: "December 2026 • Showroom Tips",
+        title: "Island Bed vs Fixed Bunk Beds: Choosing Your Ideal Layout",
+        excerpt: "Comparing couples' island-bed tourers against 6-berth family bunk layouts—plus what we check during our pre-sale habitation test.",
+        image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80",
+        body: "Picking the right floorplan makes all the difference on wet Irish evenings:\n\n• Transverse & Rear Island Beds (4 Berth): Walk-around double bed with bedside wardrobes and a separate mid or end washroom—ideal for couples who want home-from-home comfort without making up beds every night.\n\n• Fixed Bunk Beds & Side Dinette (5–6 Berth): Dedicated rear kids' zone with fixed bunks so the front lounge stays free in the evenings.\n\nEvery caravan on our Rhode, Co. Offaly forecourt completes a multi-point habitation check covering damp readings, Truma/Alde heating, gas safety, brakes, and CRIS chassis verification before handover."
+      }
+    ];
+
+    let stockPayload = { updatedAt: "", logo: "", slides: [...DEFAULT_SLIDES], blogs: [...DEFAULT_BLOGS], count: 0, caravans: [] };
     let editingIndex = null;
     let currentPhotoList = [];
+    let editingBlogIndex = null;
+    let currentBlogCover = "";
 
     const baseDir = window.location.pathname.replace(/\/[^\/]*$/, "/");
     document.getElementById("btn-live-site").href = `${window.location.origin}${baseDir}index.html`;
@@ -448,7 +567,7 @@
       t.addEventListener("click", () => {
         document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
         t.classList.add("active");
-        ["inventory", "slideshow", "enquiries", "settings"].forEach((name) => {
+        ["inventory", "blogs", "slideshow", "enquiries", "settings"].forEach((name) => {
           document.getElementById(`tab-${name}`).classList.toggle("hidden", t.dataset.tab !== name);
         });
       });
@@ -462,15 +581,132 @@
           updatedAt: data.updatedAt || "",
           logo: data.logo || "",
           slides: Array.isArray(data.slides) && data.slides.length ? data.slides : [...DEFAULT_SLIDES],
+          blogs: Array.isArray(data.blogs) && data.blogs.length ? data.blogs : [...DEFAULT_BLOGS],
           count: data.count || 0,
           caravans: Array.isArray(data.caravans) ? data.caravans : []
         };
         document.getElementById("sync-meta").textContent = `Last DoneDeal Sync: ${stockPayload.updatedAt || "Just now"}`;
       }
       renderLogoPreviews();
+      renderBlogsManager();
       renderSlidesManager();
       renderInventory();
     }
+
+    /* Blogs Admin Functions */
+    function renderBlogsManager() {
+      const blogs = stockPayload.blogs || [];
+      document.getElementById("count-blogs").textContent = blogs.length;
+      const tbody = document.getElementById("blogs-tbody");
+      tbody.innerHTML = blogs.map((b, i) => `
+        <tr>
+          <td>${b.image ? `<img src="${b.image}" class="thumb" alt="" />` : `<div class="thumb"></div>`}</td>
+          <td>
+            <strong>${b.title}</strong>
+            <div style="font-size:11.5px; color:var(--muted); max-width:380px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${b.excerpt || (b.body || "").slice(0, 90)}</div>
+          </td>
+          <td><span style="font-size:11px; background:#ebf2ee; padding:3px 8px; border-radius:4px; font-weight:700;">${b.tag || "Guide"}</span></td>
+          <td style="font-size:12px; color:var(--muted);">${b.date || ""}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-navy" style="padding:6px 10px; font-size:12px;" onclick="openBlogEditor(${i})">Edit</button>
+            <button class="btn btn-danger" style="padding:6px 10px; font-size:12px;" onclick="deleteBlog(${i})">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function updateBlogCoverPreview() {
+      const img = document.getElementById("bl-cover-preview");
+      if (currentBlogCover) {
+        img.src = currentBlogCover;
+        img.style.display = "block";
+      } else {
+        img.style.display = "none";
+      }
+    }
+
+    window.openBlogEditor = (idx) => {
+      editingBlogIndex = idx;
+      const isNew = idx === null;
+      const item = isNew
+        ? {
+            id: Date.now(),
+            title: "",
+            tag: "Irish Touring Routes",
+            date: new Date().toLocaleDateString("en-IE", { month: "long", year: "numeric" }) + " • Ireland Guide",
+            excerpt: "",
+            image: "",
+            body: ""
+          }
+        : stockPayload.blogs[idx];
+
+      currentBlogCover = item.image || "";
+      document.getElementById("blog-modal-heading").textContent = isNew ? "Write New Blog Post" : `Edit Blog: ${item.title}`;
+      document.getElementById("bl-title").value = item.title || "";
+      document.getElementById("bl-tag").value = item.tag || "Irish Touring Routes";
+      document.getElementById("bl-date").value = item.date || "";
+      document.getElementById("bl-excerpt").value = item.excerpt || "";
+      document.getElementById("bl-body").value = item.body || "";
+      document.getElementById("bl-cover-url").value = currentBlogCover.startsWith("http") ? currentBlogCover : "";
+      updateBlogCoverPreview();
+      document.getElementById("blog-edit-modal").classList.add("open");
+    };
+
+    window.deleteBlog = (idx) => {
+      if (!confirm("Delete this blog post?")) return;
+      stockPayload.blogs.splice(idx, 1);
+      renderBlogsManager();
+    };
+
+    document.getElementById("btn-add-blog").addEventListener("click", () => openBlogEditor(null));
+    document.getElementById("btn-close-blog-modal").addEventListener("click", () => document.getElementById("blog-edit-modal").classList.remove("open"));
+    document.getElementById("btn-cancel-blog").addEventListener("click", () => document.getElementById("blog-edit-modal").classList.remove("open"));
+
+    document.getElementById("bl-cover-file").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      currentBlogCover = await compressFile(file);
+      document.getElementById("bl-cover-url").value = "";
+      updateBlogCoverPreview();
+    });
+
+    document.getElementById("bl-cover-url").addEventListener("input", (e) => {
+      currentBlogCover = e.target.value.trim();
+      updateBlogCoverPreview();
+    });
+
+    document.getElementById("bl-cover-clear").addEventListener("click", () => {
+      currentBlogCover = "";
+      document.getElementById("bl-cover-url").value = "";
+      updateBlogCoverPreview();
+    });
+
+    document.getElementById("btn-save-blog").addEventListener("click", () => {
+      const title = document.getElementById("bl-title").value.trim();
+      const body = document.getElementById("bl-body").value.trim();
+      if (!title || !body) {
+        alert("Please enter both a Blog Title and Full Article Content.");
+        return;
+      }
+      const excerptRaw = document.getElementById("bl-excerpt").value.trim();
+      const post = {
+        id: editingBlogIndex !== null ? stockPayload.blogs[editingBlogIndex].id : Date.now(),
+        title,
+        tag: document.getElementById("bl-tag").value,
+        date: document.getElementById("bl-date").value.trim() || "Showroom Guide",
+        excerpt: excerptRaw || body.slice(0, 145) + "...",
+        image: currentBlogCover,
+        body
+      };
+
+      if (editingBlogIndex === null) {
+        stockPayload.blogs.unshift(post);
+      } else {
+        stockPayload.blogs[editingBlogIndex] = post;
+      }
+      document.getElementById("blog-edit-modal").classList.remove("open");
+      renderBlogsManager();
+    });
 
     /* Slideshow Admin Functions */
     function renderSlidesManager() {
@@ -852,15 +1088,16 @@
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          message: "Admin panel stock, slideshow & logo update",
+          message: "Admin panel stock, blogs, slideshow & logo update",
           content: contentB64,
           sha: existing.sha
         })
       });
-      alert(res.ok ? "Published! Live site will update in ~30 seconds." : "Publish failed—check GitHub token permissions.");
+      alert(res.ok ? "Published! Live site & blogs page will update in ~30 seconds." : "Publish failed—check GitHub token permissions.");
     }
 
     document.getElementById("btn-publish-github").addEventListener("click", publishToGitHub);
+    document.getElementById("btn-publish-blogs").addEventListener("click", publishToGitHub);
     document.getElementById("btn-publish-slides").addEventListener("click", publishToGitHub);
     document.getElementById("btn-publish-logo").addEventListener("click", publishToGitHub);
 
