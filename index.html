@@ -142,6 +142,7 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(180deg, rgba(19,49,38,0.18) 0%, rgba(19,49,38,0.12) 55%, rgba(19,49,38,0.96) 100%);
+      pointer-events: none;
     }
     .slide-caption-tag {
       position: absolute;
@@ -202,6 +203,8 @@
       padding: 26px 16px 24px;
       max-width: 780px;
       margin: 0 auto;
+      position: relative;
+      z-index: 10;
     }
     .hero-kicker {
       display: block;
@@ -306,18 +309,6 @@
     .price-block span { display: block; font-size: 11px; color: var(--muted); }
     .price-block strong { font-size: 20px; font-weight: 800; color: var(--emerald-deep); }
 
-    /* Irish Touring Blogs & Guides Section */
-    .blogs-section { background: #eceae1; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .blog-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
-    .blog-cover { height: 175px; background: var(--emerald-deep); position: relative; overflow: hidden; }
-    .blog-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .blog-tag { position: absolute; top: 10px; left: 10px; background: var(--emerald-deep); color: var(--sandstone); font-size: 10.5px; font-weight: 700; text-transform: uppercase; padding: 4px 9px; border-radius: 4px; letter-spacing: 0.5px; }
-    .blog-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-    .blog-meta { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
-    .blog-body h4 { font-size: 16.5px; font-weight: 800; color: var(--emerald-deep); margin-bottom: 8px; line-height: 1.3; }
-    .blog-body p { font-size: 13px; color: var(--muted); margin-bottom: 14px; flex: 1; }
-
     /* Showroom Standards Pillars */
     .pillars { background: var(--emerald-deep); color: #fff; padding: 44px 0; }
     .pillars-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
@@ -331,7 +322,7 @@
     .panel p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
 
-    /* Zero-Overflow Modals */
+    /* Zero-Overflow Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -434,13 +425,13 @@
     @media (max-width: 900px) {
       .split-banner, .modal-grid { grid-template-columns: minmax(0, 1fr); }
       .finder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stock-grid, .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .berth-tiles, .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 680px) {
       .nav-links, .header-ctas { display: none; }
       .menu-toggle { display: flex; }
-      .finder-grid, .stock-grid, .blog-grid, .berth-tiles, .pillars-grid, .footer-grid, .form-row, .enquiry-inputs { grid-template-columns: minmax(0, 1fr); }
+      .finder-grid, .stock-grid, .berth-tiles, .pillars-grid, .footer-grid, .form-row, .enquiry-inputs { grid-template-columns: minmax(0, 1fr); }
       .hero-cta-pair .btn { width: 100%; }
       .modal-backdrop { padding: 0; align-items: flex-end; }
       .modal { max-height: 95vh; border-radius: 16px 16px 0 0; }
@@ -467,7 +458,7 @@
 
   <header>
     <div class="container header-inner">
-      <a href="#" class="brand">
+      <a href="index.html" class="brand">
         <div class="brand-mark" id="site-logo-slot">
           <svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
             <rect width="64" height="64" rx="12" fill="#1d4a39" stroke="#e5cfa8" stroke-width="2"/>
@@ -485,10 +476,10 @@
 
       <nav class="nav-links">
         <a href="#stock">Caravans For Sale</a>
-        <a href="#blogs">Touring Blogs</a>
+        <a href="blogs.html">Touring Blogs</a>
         <a href="#assurance">Our Promise</a>
         <a href="#part-exchange">Enquiry & Trade-In</a>
-        <a href="./admin.html" style="color:var(--sandstone);">Dealer Login</a>
+        <a href="admin.html" style="color:var(--sandstone);">Dealer Login</a>
       </nav>
 
       <div class="header-ctas">
@@ -501,11 +492,11 @@
 
     <div class="mobile-drawer" id="mobile-drawer">
       <a href="#stock" onclick="closeMobileMenu()">Browse Caravans For Sale</a>
-      <a href="#blogs" onclick="closeMobileMenu()">Irish Touring Blogs & Guides</a>
+      <a href="blogs.html">Irish Touring Blogs & Guides</a>
       <a href="#assurance" onclick="closeMobileMenu()">Showroom Promise</a>
       <a href="#part-exchange" onclick="closeMobileMenu()">Part-Exchange & Contact</a>
       <a href="tel:0851105010">Call 085 110 5010</a>
-      <a href="./admin.html" style="color:var(--sandstone);">Dealer Admin Login</a>
+      <a href="admin.html" style="color:var(--sandstone);">Dealer Admin Login</a>
     </div>
   </header>
 
@@ -524,7 +515,7 @@
       <p>Find your perfect home away from home with James Delaney Caravans — hand-picked UK & European touring caravans in Co. Offaly with nationwide delivery.</p>
       <div class="hero-cta-pair">
         <a href="#stock" class="btn btn-sand">Explore Our Caravans →</a>
-        <a href="#blogs" class="btn btn-hero-outline">Touring Blogs & Guides</a>
+        <a href="blogs.html" class="btn btn-hero-outline">Touring Blogs & Guides</a>
       </div>
     </div>
   </section>
@@ -638,20 +629,6 @@
     </div>
   </section>
 
-  <!-- Irish Touring Blogs & Buyer Guides -->
-  <section class="section blogs-section" id="blogs">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h3>Irish Touring Blogs & Buyer Guides</h3>
-          <p>Practical advice on towing licences in Ireland, best coastal campsites, and choosing the right berth layout</p>
-        </div>
-      </div>
-
-      <div class="blog-grid" id="blog-grid"></div>
-    </div>
-  </section>
-
   <!-- Showroom Standards -->
   <section class="pillars" id="assurance">
     <div class="container">
@@ -709,7 +686,7 @@
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <a href="tel:0851105010" class="btn btn-emerald">Call 085 110 5010</a>
           <button id="btn-copy-eircode" class="btn btn-outline">Copy Eircode: R35 RX27</button>
-          <a href="./admin.html" class="btn btn-outline">Dealer Admin Portal</a>
+          <a href="admin.html" class="btn btn-outline">Dealer Admin Portal</a>
         </div>
       </div>
     </div>
@@ -725,9 +702,9 @@
         <div>
           <h5>Quick Links</h5>
           <p><a href="#stock">Caravans For Sale</a></p>
-          <p><a href="#blogs">Touring Blogs & Guides</a></p>
+          <p><a href="blogs.html">Touring Blogs & Guides</a></p>
           <p><a href="#part-exchange">Part-Exchange Valuation</a></p>
-          <p><a href="./admin.html">Dealer Login</a></p>
+          <p><a href="admin.html">Dealer Login</a></p>
         </div>
         <div>
           <h5>Direct Contact</h5>
@@ -820,27 +797,6 @@
     </div>
   </div>
 
-  <!-- Blog Article Reader Modal -->
-  <div class="modal-backdrop" id="blog-modal">
-    <div class="modal" style="max-width:720px;">
-      <div class="modal-top">
-        <div class="modal-top-meta">
-          <span id="bm-tag" class="modal-top-kicker"></span>
-          <h3 id="bm-title"></h3>
-        </div>
-        <button class="close-btn" id="bm-close" aria-label="Close">×</button>
-      </div>
-      <div class="modal-scroll">
-        <img id="bm-img" src="" alt="" style="width:100%; height:240px; object-fit:cover; border-radius:10px; margin-bottom:14px;" />
-        <div id="bm-body" class="modal-desc" style="font-size:14px; line-height:1.7;"></div>
-        <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); display:flex; gap:10px; flex-wrap:wrap;">
-          <a href="#stock" onclick="document.getElementById('blog-modal').classList.remove('open')" class="btn btn-emerald">Browse Matching Caravans</a>
-          <a href="tel:0851105010" class="btn btn-outline">Ask James: 085 110 5010</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
@@ -895,13 +851,11 @@
   </script>
 
   <script>
-    /* Mobile Drawer */
     document.getElementById("btn-menu-toggle").addEventListener("click", () => {
       document.getElementById("mobile-drawer").classList.toggle("open");
     });
     window.closeMobileMenu = () => document.getElementById("mobile-drawer").classList.remove("open");
 
-    /* Dynamic Hero Slideshow (Synced with stock.json) */
     const DEFAULT_SLIDES = [
       {
         image: "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1600&q=80",
@@ -967,70 +921,6 @@
       if (activeHeroSlides.length > 1) showHeroSlide(currentSlideIdx + 1);
     }, 5500);
 
-    /* Irish Touring Blogs Data */
-    const BLOG_POSTS = [
-      {
-        id: 1,
-        tag: "Irish Touring Routes",
-        date: "5 Min Read • Ireland Guide",
-        title: "Top 5 Scenic Touring Caravan Routes Across Ireland",
-        excerpt: "From the Ring of Kerry and Dingle Peninsula to the Donegal coastline and Shannon Lakelands—plan your next weekend getaway.",
-        image: "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1000&q=80",
-        body: "Ireland offers some of the finest coastal and lakeland touring roads in Europe, with full-service caravan parks within easy driving distance of Co. Offaly.\n\n1. The Ring of Kerry & Killarney Lakes: Base yourself near Killarney for wide access roads, lakeside pitches, and easy day trips around the Iveragh Peninsula.\n\n2. Connemara & Westport (Co. Mayo): Westport House and Clifden Eco Beach offer spacious hardstanding pitches with electric hook-up right along the Wild Atlantic Way.\n\n3. Copper Coast & Dungarvan (Co. Waterford): Ideal for a shorter 2-hour tow from the Midlands, featuring sheltered seaside parks and the Waterford Greenway.\n\n4. Lough Derg & Tipperary/Clare Lakelands: Peaceful inland touring just 60 minutes from our Rhode showroom—perfect for first-time towers.\n\n5. Inishowen Peninsula (Co. Donegal): Quiet beaches, dramatic headlands, and welcoming family-run touring sites."
-      },
-      {
-        id: 2,
-        tag: "Towing & Licences",
-        date: "4 Min Read • Buyer Advice",
-        title: "Irish Driving Licences & Caravan Weights (MIRO vs MTPLM) Explained",
-        excerpt: "Not sure what your car can legally tow on a standard Irish Category B licence? Here is a clear breakdown before you buy.",
-        image: "https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1000&q=80",
-        body: "Understanding caravan weights makes choosing the right tourer simple and keeps you safe on Irish roads:\n\n• MIRO (Mass in Running Order): The empty weight of the caravan as it leaves the factory.\n• MTPLM (Maximum Technically Permissible Laden Mass): The maximum loaded weight including gas bottles, leisure battery, awning, and luggage.\n\nCategory B (Standard Car Licence) in Ireland:\nYou can tow a caravan where the combined Maximum Authorised Mass (MAM) of your car and the caravan's MTPLM does not exceed 3,500 kg. Many single-axle 2-berth and 4-berth Swift, Bailey, and Elddis models sit between 1,250 kg and 1,480 kg MTPLM, making them towable by standard family SUVs and estates.\n\nDon't have a tow vehicle yet? James Delaney Caravans offers 32-county home and seasonal-pitch delivery across Ireland."
-      },
-      {
-        id: 3,
-        tag: "Buyer Checklist",
-        date: "4 Min Read • Showroom Tips",
-        title: "Island Bed vs Fixed Bunk Beds: Choosing Your Ideal Layout",
-        excerpt: "Comparing couples' island-bed tourers against 6-berth family bunk layouts—plus what we check during our pre-sale habitation test.",
-        image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80",
-        body: "Picking the right floorplan makes all the difference on wet Irish evenings:\n\n• Transverse & Rear Island Beds (4 Berth): Walk-around double bed with bedside wardrobes and a separate mid or end washroom—ideal for couples who want home-from-home comfort without making up beds every night.\n\n• Fixed Bunk Beds & Side Dinette (5–6 Berth): Dedicated rear kids' zone with fixed bunks so the front lounge stays free in the evenings.\n\nEvery caravan on our Rhode, Co. Offaly forecourt completes a multi-point habitation check covering damp readings, Truma/Alde heating, gas safety, brakes, and CRIS chassis verification before handover."
-      }
-    ];
-
-    function renderBlogs() {
-      document.getElementById("blog-grid").innerHTML = BLOG_POSTS.map((b) => `
-        <article class="blog-card">
-          <div class="blog-cover">
-            <span class="blog-tag">${b.tag}</span>
-            <img src="${b.image}" alt="${b.title}" loading="lazy" />
-          </div>
-          <div class="blog-body">
-            <span class="blog-meta">${b.date}</span>
-            <h4>${b.title}</h4>
-            <p>${b.excerpt}</p>
-            <button class="btn btn-emerald" style="width:100%;" onclick="openBlogModal(${b.id})">Read Full Guide</button>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    window.openBlogModal = (id) => {
-      const post = BLOG_POSTS.find((p) => p.id === id);
-      if (!post) return;
-      document.getElementById("bm-tag").textContent = `${post.tag} • ${post.date}`;
-      document.getElementById("bm-title").textContent = post.title;
-      document.getElementById("bm-img").src = post.image;
-      document.getElementById("bm-body").textContent = post.body;
-      document.getElementById("blog-modal").classList.add("open");
-    };
-
-    document.getElementById("bm-close").addEventListener("click", () => document.getElementById("blog-modal").classList.remove("open"));
-    document.getElementById("blog-modal").addEventListener("click", (e) => {
-      if (e.target.id === "blog-modal") document.getElementById("blog-modal").classList.remove("open");
-    });
-
-    /* Live Stock & Modals */
     const CARAVANS = [
       { id: 1, status: "Available", make: "Swift", title: "Swift Kudos 6 Berth Caravan", year: 2015, berth: 6, layout: "Bunk Beds", price: 15950, miro: "1265 kg", mtplm: "1435 kg", length: "7.48 m", accent: "#c86428", description: "Spacious 6 berth family tourer with rear fixed bunk beds, side dinette, and full habitation report.", extras: ["Motor Movers", "Fixed Bunk Beds", "Truma Heating", "Habitation Report"], image: "", images: [] },
       { id: 2, status: "Available", make: "Compass", title: "Compass Casita 554 Island Bed", year: 2018, berth: 4, layout: "Island Bed", price: 18950, miro: "1315 kg", mtplm: "1470 kg", length: "7.38 m", accent: "#16794c", description: "Popular retractable island bed layout with mid washroom, Whale heating, and solar panel.", extras: ["Retractable Island Bed", "Whale Heating", "Solar Panel", "ATC Braking"], image: "", images: [] },
@@ -1365,7 +1255,6 @@
     }
 
     buildHeroSlideshow(DEFAULT_SLIDES);
-    renderBlogs();
     renderGrid();
     syncLiveStock();
   </script>
