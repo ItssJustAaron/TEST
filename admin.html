@@ -6,61 +6,92 @@
   <title>Dealer Portal | James Delaney Caravans LTD</title>
   <style>
     :root {
-      --navy: #0f2537;
-      --accent: #d96b27;
-      --green: #16803c;
-      --bg: #f3f5f8;
+      --navy: #133126;
+      --navy-mid: #1d4a39;
+      --accent: #c86428;
+      --sandstone: #e5cfa8;
+      --green: #16794c;
+      --bg: #f5f4ef;
       --card: #ffffff;
-      --border: #dce2ea;
-      --text: #18222f;
-      --muted: #5c6b7a;
+      --border: #d8dfd9;
+      --text: #16241d;
+      --muted: #52635a;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
     .container { max-width: 1220px; margin: 0 auto; padding: 20px 16px; }
-    .topbar { background: var(--navy); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar { background: var(--navy); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.1); }
     .topbar h1 { font-size: 17px; }
+    .topbar-actions { display: flex; gap: 8px; align-items: center; }
     .btn { padding: 9px 14px; border-radius: 6px; border: none; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-navy { background: var(--navy); color: #fff; }
+    .btn-sand { background: var(--sandstone); color: #0c2119; }
     .btn-green { background: var(--green); color: #fff; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn-danger { background: #fee2e2; color: #991b1b; }
-    .login-wrap { max-width: 400px; margin: 80px auto; background: var(--card); padding: 28px; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+    .login-wrap { max-width: 400px; margin: 80px auto; background: var(--card); padding: 28px; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(19,49,38,0.08); }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     .field input, .field select, .field textarea { width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; font-family: inherit; }
     .field textarea { height: 95px; padding: 10px 12px; resize: vertical; }
     .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-    .tab { padding: 10px 16px; border-radius: 6px; background: #fff; border: 1px solid var(--border); font-weight: 700; cursor: pointer; }
-    .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .tab { padding: 10px 16px; border-radius: 6px; background: #fff; border: 1px solid var(--border); font-weight: 700; cursor: pointer; color: var(--navy); }
+    .tab.active { background: var(--navy); color: var(--sandstone); border-color: var(--navy); }
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 18px; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     th { font-size: 11px; text-transform: uppercase; color: var(--muted); }
-    .thumb { width: 64px; height: 46px; border-radius: 6px; object-fit: cover; background: #e8eef4; border: 1px solid var(--border); display: block; }
+    .thumb { width: 64px; height: 46px; border-radius: 6px; object-fit: cover; background: #e8eee9; border: 1px solid var(--border); display: block; }
     .hidden { display: none !important; }
 
+    /* Slideshow Manager Cards */
+    .slides-admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
+    .slide-admin-card { background: #f8faf8; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+    .slide-admin-preview { position: relative; height: 155px; background: #10261e; }
+    .slide-admin-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slide-num-badge { position: absolute; top: 8px; left: 8px; background: var(--navy); color: var(--sandstone); font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .slide-admin-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .slide-admin-body input { width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 12.5px; background: #fff; }
+    .slide-admin-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .slide-admin-actions button { padding: 6px 9px; font-size: 11px; }
+
     /* Edit / Add Caravan Modal */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(9,23,36,0.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(12,33,25,0.74); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; width: 100%; max-width: 720px; max-height: 92vh; overflow-y: auto; border-radius: 12px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+    .modal { background: #fff; width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto; border-radius: 12px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
     .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-    .img-preview-box { border: 2px dashed var(--border); border-radius: 8px; padding: 12px; text-align: center; background: #f9fbfc; margin-bottom: 12px; }
-    .img-preview-box img { max-height: 170px; max-width: 100%; border-radius: 6px; margin-bottom: 8px; object-fit: cover; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .img-preview-box { border: 2px dashed var(--border); border-radius: 8px; padding: 12px; background: #f8faf8; margin-bottom: 12px; }
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .photo-card { position: relative; border-radius: 6px; overflow: hidden; border: 2px solid var(--border); background: #fff; }
+    .photo-card.cover { border-color: var(--accent); }
+    .photo-card img { width: 100%; height: 78px; object-fit: cover; display: block; }
+    .photo-card-bar { display: flex; justify-content: space-between; padding: 3px 5px; background: #f1f5f2; font-size: 10px; font-weight: 700; }
+    .photo-card-bar button { background: none; border: none; cursor: pointer; font-weight: 700; font-size: 10px; }
     @media (max-width: 640px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
 <body>
 
   <div class="topbar">
-    <h1>James Delaney Caravans — Dealer Admin</h1>
-    <div id="topbar-actions" class="hidden" style="display:flex; gap:8px;">
-      <a href="./index.html" target="_blank" class="btn btn-outline">View Live Site</a>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div id="topbar-logo-slot" style="width:38px; height:38px; display:flex; align-items:center; justify-content:center; border-radius:8px; overflow:hidden;">
+        <svg viewBox="0 0 64 64" width="38" height="38" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="12" fill="#1d4a39" stroke="#e5cfa8" stroke-width="2"/>
+          <path d="M12 22 C15 14, 24 12, 46 12 C51 12, 54 15, 54 20 L54 23 L10 23 Z" fill="none" stroke="#e5cfa8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="23" x2="13" y2="23" stroke="#c86428" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="32" y="45" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="23" letter-spacing="0.5">JD</text>
+          <rect x="12" y="52" width="40" height="3.5" rx="1.75" fill="#c86428"/>
+        </svg>
+      </div>
+      <h1>James Delaney Caravans — Dealer Admin</h1>
+    </div>
+    <div id="topbar-actions" class="topbar-actions hidden">
+      <a id="btn-live-site" href="index.html" target="_blank" rel="noopener" class="btn btn-sand">View Live Site</a>
       <button id="btn-logout" class="btn btn-primary">Sign Out</button>
     </div>
   </div>
@@ -68,7 +99,7 @@
   <!-- Login Screen -->
   <div id="login-view" class="login-wrap">
     <h2 style="font-size:20px; color:var(--navy); margin-bottom:6px;">Dealer Sign In</h2>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">Manage DoneDeal synced stock, photos, descriptions & customer enquiries.</p>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">Manage DoneDeal synced stock, homepage slideshow, logo & customer enquiries.</p>
     <div class="field">
       <label>Email :</label>
       <input type="email" id="login-email" autocomplete="username" />
@@ -85,8 +116,9 @@
   <div id="app-view" class="container hidden">
     <div class="tabs">
       <button class="tab active" data-tab="inventory">Inventory Manager (<span id="count-inv">0</span>)</button>
+      <button class="tab" data-tab="slideshow">Homepage Slideshow (<span id="count-slides">3</span>)</button>
       <button class="tab" data-tab="enquiries">Customer Enquiries (<span id="count-enq">0</span>)</button>
-      <button class="tab" data-tab="settings">GitHub & DoneDeal Sync Settings</button>
+      <button class="tab" data-tab="settings">Logo, GitHub & Sync Settings</button>
     </div>
 
     <!-- Tab 1: Inventory -->
@@ -94,7 +126,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
         <div>
           <h3 style="font-size:16px; color:var(--navy);">Forecourt Caravans</h3>
-          <p id="sync-meta" style="font-size:12px; color:var(--muted);">Auto-syncs every 30 mins from DoneDeal</p>
+          <p id="sync-meta" style="font-size:12px; color:var(--muted);">Auto-syncs from DoneDeal</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button id="btn-add-manual" class="btn btn-primary">+ Add Caravan</button>
@@ -117,7 +149,33 @@
       </table>
     </div>
 
-    <!-- Tab 2: Enquiries -->
+    <!-- Tab 2: Homepage Slideshow Manager -->
+    <div id="tab-slideshow" class="panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h3 style="font-size:16px; color:var(--navy);">Homepage Top Slideshow Banners</h3>
+          <p style="font-size:12px; color:var(--muted);">Upload photos from your phone/computer or paste image URLs, edit the badge caption, reorder slides, and click <strong>Save & Publish Slideshow</strong>.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <label class="btn btn-navy" style="cursor:pointer;">
+            📷 Upload Slide Photo(s)
+            <input type="file" id="slide-upload-input" accept="image/*" multiple style="display:none;" />
+          </label>
+          <button type="button" id="btn-reset-slides" class="btn btn-outline">Reset Default Slides</button>
+          <button type="button" id="btn-publish-slides" class="btn btn-green">Save & Publish Slideshow</button>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <input type="text" id="new-slide-url" placeholder="Paste image URL (https://...) to add a new slide" style="flex:1; min-width:220px; height:38px; padding:0 12px; border:1px solid var(--border); border-radius:6px; font-size:13px;" />
+        <input type="text" id="new-slide-caption" placeholder="Optional caption badge (e.g. 40+ Caravans In Co. Offaly)" style="flex:1; min-width:220px; height:38px; padding:0 12px; border:1px solid var(--border); border-radius:6px; font-size:13px;" />
+        <button type="button" id="btn-add-slide-url" class="btn btn-primary">+ Add Slide URL</button>
+      </div>
+
+      <div class="slides-admin-grid" id="slides-admin-grid"></div>
+    </div>
+
+    <!-- Tab 3: Enquiries -->
     <div id="tab-enquiries" class="panel hidden">
       <h3 style="font-size:16px; color:var(--navy); margin-bottom:12px;">Website Enquiries & Part-Exchange Leads</h3>
       <table>
@@ -135,20 +193,39 @@
       </table>
     </div>
 
-    <!-- Tab 3: GitHub Direct Publish Settings -->
+    <!-- Tab 4: Logo & GitHub Direct Publish Settings -->
     <div id="tab-settings" class="panel hidden">
+      <h3 style="font-size:16px; color:var(--navy); margin-bottom:8px;">Showroom Logo</h3>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+        Upload a custom logo image for your website header, or reset to the default JD emblem. Click <strong>Publish Logo Now</strong> to update the live site.
+      </p>
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; background:#f8faf8; border:1px solid var(--border); border-radius:8px; padding:14px; margin-bottom:20px;">
+        <div id="logo-settings-preview" style="width:72px; height:72px; border-radius:10px; background:#133126; display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0;"></div>
+        <div style="display:flex; flex-direction:column; gap:8px; flex:1; min-width:220px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <label class="btn btn-navy" style="cursor:pointer;">
+              🖼️ Upload Logo Image
+              <input type="file" id="logo-file-input" accept="image/*" style="display:none;" />
+            </label>
+            <button type="button" id="btn-reset-logo" class="btn btn-outline">Use Default JD Logo</button>
+            <button type="button" id="btn-publish-logo" class="btn btn-green">Publish Logo Now</button>
+          </div>
+          <input type="text" id="logo-url-input" placeholder="Or paste direct logo image URL (https://...)" style="height:36px; padding:0 10px; border:1px solid var(--border); border-radius:6px; font-size:12px;" />
+        </div>
+      </div>
+
       <h3 style="font-size:16px; color:var(--navy); margin-bottom:8px;">GitHub Repository Connection</h3>
       <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
-        Enter your GitHub details once so edits, photos, and descriptions saved here commit directly to <code>stock.json</code> on GitHub Pages.
+        Enter your GitHub details once so edits, slideshow banners, photos, logos, and descriptions saved here commit directly to <code>stock.json</code>.
       </p>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px;">
         <div class="field">
           <label>GitHub Username / Org</label>
-          <input type="text" id="gh-owner" placeholder="e.g. itssjustaaron" />
+          <input type="text" id="gh-owner" placeholder="e.g. ItssJustAaron" />
         </div>
         <div class="field">
           <label>Repository Name</label>
-          <input type="text" id="gh-repo" placeholder="e.g. james-delaney-caravans" />
+          <input type="text" id="gh-repo" placeholder="e.g. TEST" />
         </div>
         <div class="field">
           <label>GitHub Personal Access Token (Contents: Read & Write)</label>
@@ -159,7 +236,7 @@
     </div>
   </div>
 
-  <!-- Add / Edit Caravan Modal (Image + Description + Specs) -->
+  <!-- Add / Edit Caravan Modal -->
   <div class="modal-backdrop" id="edit-modal">
     <div class="modal">
       <div class="modal-head">
@@ -168,20 +245,20 @@
       </div>
 
       <div class="img-preview-box">
-        <img id="ed-img-preview" src="" alt="Caravan Preview" class="hidden" />
-        <p id="ed-img-placeholder" style="font-size:12px; color:var(--muted); margin-bottom:8px;">No photo set yet — upload from your device or paste an image link below</p>
+        <div id="ed-photo-grid" class="photo-grid"></div>
+        <p id="ed-img-placeholder" style="font-size:12px; color:var(--muted); margin-bottom:8px; text-align:center;">No photos yet — upload multiple photos from your device or paste image links below</p>
         <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
           <label class="btn btn-navy" style="cursor:pointer;">
-            📷 Upload Photo from Device
-            <input type="file" id="ed-img-file" accept="image/*" style="display:none;" />
+            📷 Upload Photos (Select Multiple)
+            <input type="file" id="ed-img-file" accept="image/*" multiple style="display:none;" />
           </label>
-          <button type="button" id="ed-img-clear" class="btn btn-outline">Remove Photo</button>
+          <button type="button" id="ed-img-clear" class="btn btn-outline">Clear All Photos</button>
         </div>
       </div>
 
-      <div class="field">
-        <label>Or Paste Direct Image URL</label>
-        <input type="text" id="ed-img-url" placeholder="https://..." />
+      <div class="field" style="display:flex; gap:8px;">
+        <input type="text" id="ed-img-url" placeholder="Paste an extra photo URL (https://...) and click Add URL" />
+        <button type="button" id="btn-add-url" class="btn btn-outline" style="white-space:nowrap;">+ Add URL</button>
       </div>
 
       <div class="grid-2">
@@ -296,9 +373,45 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let stockPayload = { updatedAt: "", count: 0, caravans: [] };
+    const DEFAULT_LOGO_SVG = `
+      <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="12" fill="#1d4a39" stroke="#e5cfa8" stroke-width="2"/>
+        <path d="M12 22 C15 14, 24 12, 46 12 C51 12, 54 15, 54 20 L54 23 L10 23 Z" fill="none" stroke="#e5cfa8" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="7" y1="23" x2="13" y2="23" stroke="#c86428" stroke-width="2.4" stroke-linecap="round"/>
+        <text x="32" y="45" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="23" letter-spacing="0.5">JD</text>
+        <rect x="12" y="52" width="40" height="3.5" rx="1.75" fill="#c86428"/>
+      </svg>`;
+
+    const DEFAULT_SLIDES = [
+      {
+        image: "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1600&q=80",
+        caption: "Wild Atlantic Way & Lakeland Touring • Ready To Tow"
+      },
+      {
+        image: "https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1600&q=80",
+        caption: "40+ Quality 2, 4 & 6 Berth Caravans In Rhode, Co. Offaly"
+      },
+      {
+        image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=80",
+        caption: "Full Habitation Check, CRIS Verified & 32-County Delivery"
+      }
+    ];
+
+    let stockPayload = { updatedAt: "", logo: "", slides: [...DEFAULT_SLIDES], count: 0, caravans: [] };
     let editingIndex = null;
-    let currentImageData = "";
+    let currentPhotoList = [];
+
+    const baseDir = window.location.pathname.replace(/\/[^\/]*$/, "/");
+    document.getElementById("btn-live-site").href = `${window.location.origin}${baseDir}index.html`;
+
+    function renderLogoPreviews() {
+      const logoSrc = stockPayload.logo || "";
+      const html = logoSrc
+        ? `<img src="${logoSrc}" alt="Showroom Logo" style="width:100%; height:100%; object-fit:contain;" />`
+        : DEFAULT_LOGO_SVG;
+      document.getElementById("topbar-logo-slot").innerHTML = html;
+      document.getElementById("logo-settings-preview").innerHTML = html;
+    }
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -335,7 +448,7 @@
       t.addEventListener("click", () => {
         document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
         t.classList.add("active");
-        ["inventory", "enquiries", "settings"].forEach((name) => {
+        ["inventory", "slideshow", "enquiries", "settings"].forEach((name) => {
           document.getElementById(`tab-${name}`).classList.toggle("hidden", t.dataset.tab !== name);
         });
       });
@@ -344,26 +457,174 @@
     async function loadStock() {
       const res = await fetch(`./stock.json?t=${Date.now()}`);
       if (res.ok) {
-        stockPayload = await res.json();
+        const data = await res.json();
+        stockPayload = {
+          updatedAt: data.updatedAt || "",
+          logo: data.logo || "",
+          slides: Array.isArray(data.slides) && data.slides.length ? data.slides : [...DEFAULT_SLIDES],
+          count: data.count || 0,
+          caravans: Array.isArray(data.caravans) ? data.caravans : []
+        };
         document.getElementById("sync-meta").textContent = `Last DoneDeal Sync: ${stockPayload.updatedAt || "Just now"}`;
       }
+      renderLogoPreviews();
+      renderSlidesManager();
       renderInventory();
     }
 
+    /* Slideshow Admin Functions */
+    function renderSlidesManager() {
+      const slides = stockPayload.slides || [];
+      document.getElementById("count-slides").textContent = slides.length;
+      const grid = document.getElementById("slides-admin-grid");
+      if (!slides.length) {
+        grid.innerHTML = `<p style="font-size:13px; color:var(--muted);">No slideshow images set. Upload photos above or click <strong>Reset Default Slides</strong>.</p>`;
+        return;
+      }
+      grid.innerHTML = slides.map((s, idx) => `
+        <div class="slide-admin-card">
+          <div class="slide-admin-preview">
+            <span class="slide-num-badge">Slide ${idx + 1}</span>
+            <img src="${s.image}" alt="Slide ${idx + 1}" />
+          </div>
+          <div class="slide-admin-body">
+            <label style="font-size:11px; font-weight:700; color:var(--muted);">Caption Badge Text</label>
+            <input type="text" value="${(s.caption || "").replace(/"/g, "&quot;")}" onchange="updateSlideCaption(${idx}, this.value)" placeholder="Slide badge caption..." />
+            <div class="slide-admin-actions">
+              <button type="button" class="btn btn-outline" onclick="moveSlide(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>← Move Left</button>
+              <button type="button" class="btn btn-outline" onclick="moveSlide(${idx}, 1)" ${idx === slides.length - 1 ? "disabled" : ""}>Move Right →</button>
+              <button type="button" class="btn btn-danger" onclick="removeSlide(${idx})">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.updateSlideCaption = (idx, text) => {
+      stockPayload.slides[idx].caption = text;
+    };
+
+    window.moveSlide = (idx, delta) => {
+      const target = idx + delta;
+      if (target < 0 || target >= stockPayload.slides.length) return;
+      const [moved] = stockPayload.slides.splice(idx, 1);
+      stockPayload.slides.splice(target, 0, moved);
+      renderSlidesManager();
+    };
+
+    window.removeSlide = (idx) => {
+      if (!confirm("Remove this slideshow image?")) return;
+      stockPayload.slides.splice(idx, 1);
+      renderSlidesManager();
+    };
+
+    function compressSlideFile(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 1400;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.82));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("slide-upload-input").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        const dataUrl = await compressSlideFile(f);
+        stockPayload.slides.push({
+          image: dataUrl,
+          caption: "Quality Touring Caravans • Rhode, Co. Offaly"
+        });
+      }
+      e.target.value = "";
+      renderSlidesManager();
+    });
+
+    document.getElementById("btn-add-slide-url").addEventListener("click", () => {
+      const url = document.getElementById("new-slide-url").value.trim();
+      const caption = document.getElementById("new-slide-caption").value.trim() || "Discover Ireland Your Way";
+      if (!url) {
+        alert("Please paste an image URL first.");
+        return;
+      }
+      stockPayload.slides.push({ image: url, caption });
+      document.getElementById("new-slide-url").value = "";
+      document.getElementById("new-slide-caption").value = "";
+      renderSlidesManager();
+    });
+
+    document.getElementById("btn-reset-slides").addEventListener("click", () => {
+      if (!confirm("Reset homepage slideshow back to the 3 default scenic photos?")) return;
+      stockPayload.slides = [...DEFAULT_SLIDES];
+      renderSlidesManager();
+    });
+
+    /* Logo Upload & URL handlers */
+    document.getElementById("logo-file-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 240;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          stockPayload.logo = canvas.toDataURL("image/png");
+          document.getElementById("logo-url-input").value = "";
+          renderLogoPreviews();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("logo-url-input").addEventListener("input", (e) => {
+      stockPayload.logo = e.target.value.trim();
+      renderLogoPreviews();
+    });
+
+    document.getElementById("btn-reset-logo").addEventListener("click", () => {
+      stockPayload.logo = "";
+      document.getElementById("logo-file-input").value = "";
+      document.getElementById("logo-url-input").value = "";
+      renderLogoPreviews();
+    });
+
+    /* Inventory Functions */
     function renderInventory() {
       document.getElementById("count-inv").textContent = stockPayload.caravans.length;
       const tbody = document.getElementById("inv-tbody");
       tbody.innerHTML = stockPayload.caravans.map((c, i) => {
-        const thumbHtml = c.image
-          ? `<img src="${c.image}" class="thumb" alt="" />`
-          : `<div class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:10px;color:#64748b;font-weight:700;">NO IMG</div>`;
+        const photos = (Array.isArray(c.images) && c.images.length) ? c.images : (c.image ? [c.image] : []);
+        const cover = photos[0] || "";
+        const thumbHtml = cover
+          ? `<div style="position:relative;width:64px;">
+               <img src="${cover}" class="thumb" alt="" />
+               <span style="position:absolute;bottom:2px;right:2px;background:rgba(19,49,38,0.88);color:#fff;font-size:9px;padding:1px 4px;border-radius:3px;">${photos.length}</span>
+             </div>`
+          : `<div class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:10px;color:#52635a;font-weight:700;">0 IMG</div>`;
         const shortDesc = c.description ? `<div style="font-size:11px;color:var(--muted);max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.description}</div>` : "";
         return `
           <tr>
             <td>${thumbHtml}</td>
             <td>
               <strong>${c.title}</strong>
-              <span style="font-size:11px;background:#eef3f7;padding:2px 6px;border-radius:4px;margin-left:6px;">${c.source === "manual" ? "Manual" : "DoneDeal"}</span>
+              <span style="font-size:11px;background:#ebf2ee;padding:2px 6px;border-radius:4px;margin-left:6px;">${c.source === "manual" ? "Manual" : "DoneDeal"}</span>
               ${shortDesc}
             </td>
             <td>${c.year} • ${c.berth} Berth</td>
@@ -376,7 +637,7 @@
               </select>
             </td>
             <td style="white-space:nowrap;">
-              <button class="btn btn-navy" style="padding:6px 10px;font-size:12px;" onclick="openEditModal(${i})">Edit Photo & Desc</button>
+              <button class="btn btn-navy" style="padding:6px 10px;font-size:12px;" onclick="openEditModal(${i})">Photos & Desc</button>
               <button class="btn btn-danger" style="padding:6px 10px;font-size:12px;" onclick="removeItem(${i})">Delete</button>
             </td>
           </tr>
@@ -400,52 +661,79 @@
       renderInventory();
     };
 
-    function setPreviewImage(src) {
-      currentImageData = src || "";
-      const img = document.getElementById("ed-img-preview");
+    function renderPhotoManager() {
+      const grid = document.getElementById("ed-photo-grid");
       const ph = document.getElementById("ed-img-placeholder");
-      if (currentImageData) {
-        img.src = currentImageData;
-        img.classList.remove("hidden");
-        ph.classList.add("hidden");
-      } else {
-        img.src = "";
-        img.classList.add("hidden");
+      if (!currentPhotoList.length) {
+        grid.innerHTML = "";
         ph.classList.remove("hidden");
+        return;
       }
+      ph.classList.add("hidden");
+      grid.innerHTML = currentPhotoList.map((src, idx) => `
+        <div class="photo-card ${idx === 0 ? "cover" : ""}">
+          <img src="${src}" alt="Photo ${idx + 1}" />
+          <div class="photo-card-bar">
+            <button type="button" style="color:${idx === 0 ? "#c86428" : "#133126"};" onclick="setCoverPhoto(${idx})">${idx === 0 ? "★ Cover" : "Make Cover"}</button>
+            <button type="button" style="color:#dc2626;" onclick="deletePhoto(${idx})">✕</button>
+          </div>
+        </div>
+      `).join("");
     }
 
-    document.getElementById("ed-img-file").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxW = 960;
-          const scale = Math.min(1, maxW / img.width);
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const compressed = canvas.toDataURL("image/jpeg", 0.8);
-          document.getElementById("ed-img-url").value = "";
-          setPreviewImage(compressed);
+    window.setCoverPhoto = (idx) => {
+      if (idx === 0) return;
+      const [picked] = currentPhotoList.splice(idx, 1);
+      currentPhotoList.unshift(picked);
+      renderPhotoManager();
+    };
+
+    window.deletePhoto = (idx) => {
+      currentPhotoList.splice(idx, 1);
+      renderPhotoManager();
+    };
+
+    function compressFile(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 900;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
+          };
+          img.src = ev.target.result;
         };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("ed-img-file").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        const dataUrl = await compressFile(f);
+        currentPhotoList.push(dataUrl);
+      }
+      e.target.value = "";
+      renderPhotoManager();
     });
 
-    document.getElementById("ed-img-url").addEventListener("input", (e) => {
-      setPreviewImage(e.target.value.trim());
+    document.getElementById("btn-add-url").addEventListener("click", () => {
+      const url = document.getElementById("ed-img-url").value.trim();
+      if (!url) return;
+      currentPhotoList.push(url);
+      document.getElementById("ed-img-url").value = "";
+      renderPhotoManager();
     });
 
     document.getElementById("ed-img-clear").addEventListener("click", () => {
-      document.getElementById("ed-img-file").value = "";
-      document.getElementById("ed-img-url").value = "";
-      setPreviewImage("");
+      currentPhotoList = [];
+      renderPhotoManager();
     });
 
     window.openEditModal = (idx) => {
@@ -465,9 +753,12 @@
             status: "Available",
             description: "",
             extras: ["Habitation Report", "CRIS Checked", "32-County Delivery"],
-            image: ""
+            image: "",
+            images: []
           }
         : stockPayload.caravans[idx];
+
+      currentPhotoList = (Array.isArray(item.images) && item.images.length) ? [...item.images] : (item.image ? [item.image] : []);
 
       document.getElementById("edit-modal-title").textContent = isNew ? "Add New Caravan" : `Edit: ${item.title}`;
       document.getElementById("ed-title").value = item.title || "";
@@ -482,9 +773,8 @@
       document.getElementById("ed-status").value = item.status || "Available";
       document.getElementById("ed-desc").value = item.description || "";
       document.getElementById("ed-extras").value = (item.extras || []).join(", ");
-      document.getElementById("ed-img-file").value = "";
-      document.getElementById("ed-img-url").value = (item.image && item.image.startsWith("http")) ? item.image : "";
-      setPreviewImage(item.image || "");
+      document.getElementById("ed-img-url").value = "";
+      renderPhotoManager();
 
       document.getElementById("edit-modal").classList.add("open");
     };
@@ -515,7 +805,8 @@
         status: document.getElementById("ed-status").value,
         description: document.getElementById("ed-desc").value.trim(),
         extras: extrasRaw.length ? extrasRaw : ["Habitation Report", "CRIS Checked"],
-        image: currentImageData
+        image: currentPhotoList[0] || "",
+        images: [...currentPhotoList]
       };
 
       if (editingIndex === null) {
@@ -539,7 +830,7 @@
       alert("GitHub connection saved.");
     });
 
-    document.getElementById("btn-publish-github").addEventListener("click", async () => {
+    async function publishToGitHub() {
       const owner = localStorage.getItem("gh_owner");
       const repo = localStorage.getItem("gh_repo");
       const token = localStorage.getItem("gh_token");
@@ -561,13 +852,17 @@
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          message: "Admin panel stock & media update",
+          message: "Admin panel stock, slideshow & logo update",
           content: contentB64,
           sha: existing.sha
         })
       });
       alert(res.ok ? "Published! Live site will update in ~30 seconds." : "Publish failed—check GitHub token permissions.");
-    });
+    }
+
+    document.getElementById("btn-publish-github").addEventListener("click", publishToGitHub);
+    document.getElementById("btn-publish-slides").addEventListener("click", publishToGitHub);
+    document.getElementById("btn-publish-logo").addEventListener("click", publishToGitHub);
 
     function listenEnquiries() {
       const q = query(collection(db, "enquiries"), orderBy("createdAt", "desc"));
