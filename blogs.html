@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Touring Blogs & Buyer Guides | James Delaney Caravans LTD</title>
+  <style>
+    :root {
+      --emerald-deep: #133126;
+      --emerald-dark: #0c2119;
+      --emerald-mid: #1d4a39;
+      --emerald-bright: #16794c;
+      --sandstone: #e5cfa8;
+      --sandstone-hover: #d8be90;
+      --copper: #c86428;
+      --copper-hover: #ad531d;
+      --bg: #f5f4ef;
+      --surface: #ffffff;
+      --text: #16241d;
+      --muted: #52635a;
+      --border: #d8dfd9;
+      --radius: 10px;
+      --shadow: 0 10px 28px rgba(19, 49, 38, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    button, input, select { font-family: inherit; }
+    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 16px; }
+
+    /* Top Bar */
+    .top-bar { background: var(--emerald-dark); color: #d5e2db; font-size: 12px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .top-bar-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+
+    /* Header */
+    header {
+      background: var(--emerald-deep);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 4px 18px rgba(12, 33, 25, 0.22);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 8px; overflow: hidden; }
+    .brand-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .brand-text h1 { font-size: 16px; font-weight: 800; color: #ffffff; letter-spacing: 0.8px; text-transform: uppercase; line-height: 1.15; }
+    .brand-text p { font-size: 11px; color: var(--sandstone); letter-spacing: 1.4px; text-transform: uppercase; font-weight: 600; }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 600; color: #e6efe9; }
+    .nav-links a:hover, .nav-links a.active { color: var(--sandstone); }
+    .header-ctas { display: flex; align-items: center; gap: 8px; }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      width: 40px;
+      height: 38px;
+      border-radius: 6px;
+      font-size: 20px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-drawer {
+      display: none;
+      background: var(--emerald-dark);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 12px 16px 18px;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { color: #eef5f0; font-size: 14px; font-weight: 600; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 18px; border-radius: 6px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; transition: background 0.18s; }
+    .btn-sand { background: var(--sandstone); color: var(--emerald-dark); }
+    .btn-sand:hover { background: var(--sandstone-hover); }
+    .btn-emerald { background: var(--emerald-deep); color: #fff; }
+    .btn-emerald:hover { background: var(--emerald-mid); }
+    .btn-whatsapp { background: var(--emerald-bright); color: #fff; }
+    .btn-outline { background: #fff; color: var(--emerald-deep); border: 1px solid var(--border); }
+
+    /* Page Banner */
+    .page-hero {
+      background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald-deep) 60%, var(--emerald-mid) 100%);
+      color: #fff;
+      padding: 44px 0 48px;
+      text-align: center;
+    }
+    .page-hero span {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sandstone);
+      margin-bottom: 10px;
+    }
+    .page-hero h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; margin-bottom: 10px; }
+    .page-hero p { font-size: 14.5px; color: #d5e2db; max-width: 680px; margin: 0 auto 20px; }
+
+    /* Category Filter & Search */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin: -24px auto 28px;
+      position: relative;
+      z-index: 10;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .cat-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-chip {
+      background: #f5f4ef;
+      border: 1px solid var(--border);
+      color: var(--emerald-deep);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-chip.active, .cat-chip:hover { background: var(--emerald-deep); color: var(--sandstone); border-color: var(--emerald-deep); }
+    .search-input {
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      min-width: 230px;
+    }
+
+    /* Blog Grid */
+    .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding-bottom: 52px; }
+    .blog-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform 0.18s; }
+    .blog-card:hover { transform: translateY(-3px); }
+    .blog-cover { height: 200px; background: var(--emerald-deep); position: relative; overflow: hidden; cursor: pointer; }
+    .blog-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .blog-tag { position: absolute; top: 10px; left: 10px; background: var(--emerald-deep); color: var(--sandstone); font-size: 10.5px; font-weight: 700; text-transform: uppercase; padding: 4px 9px; border-radius: 4px; letter-spacing: 0.5px; }
+    .blog-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .blog-meta { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+    .blog-body h3 { font-size: 17px; font-weight: 800; color: var(--emerald-deep); margin-bottom: 8px; line-height: 1.3; }
+    .blog-body p { font-size: 13px; color: var(--muted); margin-bottom: 16px; flex: 1; }
+
+    /* Article Reader Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 33, 25, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .modal-top-meta { flex: 1; min-width: 0; }
+    .modal-top-kicker { font-size: 11px; font-weight: 800; color: var(--copper); text-transform: uppercase; letter-spacing: 0.6px; display: block; }
+    .modal-top h3 { font-size: 18px; font-weight: 800; color: var(--emerald-deep); }
+    .close-btn { background: #ebf2ee; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 20px; font-weight: 700; cursor: pointer; color: var(--emerald-deep); flex-shrink: 0; }
+    .modal-scroll { overflow-y: auto; padding: 18px 20px 24px; flex: 1; }
+    .article-body { font-size: 14.5px; color: var(--text); line-height: 1.75; white-space: pre-line; word-break: break-word; }
+
+    footer { background: var(--emerald-dark); color: #bfd0c6; padding: 36px 0 24px; font-size: 13px; }
+    .footer-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-bottom: 22px; }
+    footer h5 { color: var(--sandstone); font-size: 14px; margin-bottom: 10px; }
+
+    @media (max-width: 900px) { .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) {
+      .nav-links, .header-ctas { display: none; }
+      .menu-toggle { display: flex; }
+      .blog-grid, .footer-grid { grid-template-columns: minmax(0, 1fr); }
+      .search-input { width: 100%; }
+      .modal-backdrop { padding: 0; align-items: flex-end; }
+      .modal { max-height: 95vh; border-radius: 16px 16px 0 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span>Rhode, Co. Offaly (Eircode: R35 RX27) • Full Habitation & Damp Check Included</span>
+      <span>32-County All-Ireland Delivery • Mon–Sat 9am–6pm</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <div class="brand-mark" id="site-logo-slot">
+          <svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="12" fill="#1d4a39" stroke="#e5cfa8" stroke-width="2"/>
+            <path d="M12 22 C15 14, 24 12, 46 12 C51 12, 54 15, 54 20 L54 23 L10 23 Z" fill="none" stroke="#e5cfa8" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="7" y1="23" x2="13" y2="23" stroke="#c86428" stroke-width="2.4" stroke-linecap="round"/>
+            <text x="32" y="45" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="23" letter-spacing="0.5">JD</text>
+            <rect x="12" y="52" width="40" height="3.5" rx="1.75" fill="#c86428"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>James Delaney</h1>
+          <p>Caravans Ireland</p>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="./index.html#stock">Caravans For Sale</a>
+        <a href="./blogs.html" class="active">Touring Blogs</a>
+        <a href="./index.html#assurance">Our Promise</a>
+        <a href="./index.html#part-exchange">Enquiry & Trade-In</a>
+        <a href="./admin.html" style="color:var(--sandstone);">Dealer Login</a>
+      </nav>
+
+      <div class="header-ctas">
+        <a href="tel:0851105010" class="btn btn-sand" style="padding:8px 14px;">📞 085 110 5010</a>
+        <a href="https://wa.me/353851105010?text=Hi%20James%2C%20I%27m%20enquiring%20about%20caravans%20in%20stock." target="_blank" class="btn btn-whatsapp" style="padding:8px 14px;">WhatsApp</a>
+      </div>
+
+      <button class="menu-toggle" id="btn-menu-toggle" aria-label="Menu">☰</button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="./index.html#stock">Browse Caravans For Sale</a>
+      <a href="./blogs.html">Touring Blogs & Guides</a>
+      <a href="./index.html#assurance">Showroom Promise</a>
+      <a href="./index.html#part-exchange">Part-Exchange & Contact</a>
+      <a href="tel:0851105010">Call 085 110 5010</a>
+      <a href="./admin.html" style="color:var(--sandstone);">Dealer Admin Login</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span>Ireland Touring & Ownership Advice</span>
+      <h2>Touring Blogs & Buyer Guides</h2>
+      <p>Routes across the Wild Atlantic Way, Irish towing licence weights explained, seasonal maintenance tips, and layout guides from our Co. Offaly showroom.</p>
+      <a href="./index.html#stock" class="btn btn-sand">← Back to Live Caravan Stock</a>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="filter-bar">
+      <div class="cat-chips" id="cat-chips">
+        <button class="cat-chip active" data-cat="ALL">All Articles</button>
+        <button class="cat-chip" data-cat="Irish Touring Routes">Irish Touring Routes</button>
+        <button class="cat-chip" data-cat="Towing & Licences">Towing & Licences</button>
+        <button class="cat-chip" data-cat="Buyer Checklist">Buyer Checklist</button>
+        <button class="cat-chip" data-cat="Caravan Care">Caravan Care</button>
+      </div>
+      <input type="search" id="blog-search" class="search-input" placeholder="Search articles..." />
+    </div>
+
+    <div class="blog-grid" id="blog-grid"></div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h5>James Delaney Caravans LTD</h5>
+          <p>Ireland’s trusted touring caravan dealership based in Rhode, Co. Offaly (R35 RX27). Stocking over 40 quality pre-owned UK & European touring caravans with nationwide delivery.</p>
+        </div>
+        <div>
+          <h5>Quick Links</h5>
+          <p><a href="./index.html#stock">Caravans For Sale</a></p>
+          <p><a href="./blogs.html">Touring Blogs & Guides</a></p>
+          <p><a href="./index.html#part-exchange">Part-Exchange Valuation</a></p>
+          <p><a href="./admin.html">Dealer Login</a></p>
+        </div>
+        <div>
+          <h5>Direct Contact</h5>
+          <p>Phone: 085 110 5010</p>
+          <p>Eircode: R35 RX27, Rhode, Co. Offaly</p>
+          <p>32-County Delivery Available</p>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:16px; font-size:12px;">
+        © 2026 James Delaney Caravans LTD. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full Article Reader Modal -->
+  <div class="modal-backdrop" id="blog-modal">
+    <div class="modal">
+      <div class="modal-top">
+        <div class="modal-top-meta">
+          <span id="bm-tag" class="modal-top-kicker"></span>
+          <h3 id="bm-title"></h3>
+        </div>
+        <button class="close-btn" id="bm-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-scroll">
+        <img id="bm-img" src="" alt="" style="width:100%; max-height:300px; object-fit:cover; border-radius:10px; margin-bottom:16px; display:none;" />
+        <div id="bm-body" class="article-body"></div>
+        <div style="margin-top:20px; padding-top:14px; border-top:1px solid var(--border); display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="./index.html#stock" class="btn btn-emerald">Browse Caravans For Sale</a>
+          <a href="https://wa.me/353851105010?text=Hi%20James%2C%20I%20was%20reading%20your%20touring%20blog%20and%20have%20a%20question." target="_blank" class="btn btn-whatsapp">Ask James on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("btn-menu-toggle").addEventListener("click", () => {
+      document.getElementById("mobile-drawer").classList.toggle("open");
+    });
+
+    const DEFAULT_BLOGS = [
+      {
+        id: 101,
+        tag: "Irish Touring Routes",
+        date: "December 2026 • Ireland Guide",
+        title: "Top 5 Scenic Touring Caravan Routes Across Ireland",
+        excerpt: "From the Ring of Kerry and Dingle Peninsula to the Donegal coastline and Shannon Lakelands—plan your next weekend getaway.",
+        image: "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1000&q=80",
+        body: "Ireland offers some of the finest coastal and lakeland touring roads in Europe, with full-service caravan parks within easy driving distance of Co. Offaly.\n\n1. The Ring of Kerry & Killarney Lakes: Base yourself near Killarney for wide access roads, lakeside pitches, and easy day trips around the Iveragh Peninsula.\n\n2. Connemara & Westport (Co. Mayo): Westport House and Clifden Eco Beach offer spacious hardstanding pitches with electric hook-up right along the Wild Atlantic Way.\n\n3. Copper Coast & Dungarvan (Co. Waterford): Ideal for a shorter 2-hour tow from the Midlands, featuring sheltered seaside parks and the Waterford Greenway.\n\n4. Lough Derg & Tipperary/Clare Lakelands: Peaceful inland touring just 60 minutes from our Rhode showroom—perfect for first-time towers.\n\n5. Inishowen Peninsula (Co. Donegal): Quiet beaches, dramatic headlands, and welcoming family-run touring sites."
+      },
+      {
+        id: 102,
+        tag: "Towing & Licences",
+        date: "December 2026 • Buyer Advice",
+        title: "Irish Driving Licences & Caravan Weights (MIRO vs MTPLM) Explained",
+        excerpt: "Not sure what your car can legally tow on a standard Irish Category B licence? Here is a clear breakdown before you buy.",
+        image: "https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1000&q=80",
+        body: "Understanding caravan weights makes choosing the right tourer simple and keeps you safe on Irish roads:\n\n• MIRO (Mass in Running Order): The empty weight of the caravan as it leaves the factory.\n• MTPLM (Maximum Technically Permissible Laden Mass): The maximum loaded weight including gas bottles, leisure battery, awning, and luggage.\n\nCategory B (Standard Car Licence) in Ireland:\nYou can tow a caravan where the combined Maximum Authorised Mass (MAM) of your car and the caravan's MTPLM does not exceed 3,500 kg. Many single-axle 2-berth and 4-berth Swift, Bailey, and Elddis models sit between 1,250 kg and 1,480 kg MTPLM, making them towable by standard family SUVs and estates.\n\nDon't have a tow vehicle yet? James Delaney Caravans offers 32-county home and seasonal-pitch delivery across Ireland."
+      },
+      {
+        id: 103,
+        tag: "Buyer Checklist",
+        date: "December 2026 • Showroom Tips",
+        title: "Island Bed vs Fixed Bunk Beds: Choosing Your Ideal Layout",
+        excerpt: "Comparing couples' island-bed tourers against 6-berth family bunk layouts—plus what we check during our pre-sale habitation test.",
+        image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80",
+        body: "Picking the right floorplan makes all the difference on wet Irish evenings:\n\n• Transverse & Rear Island Beds (4 Berth): Walk-around double bed with bedside wardrobes and a separate mid or end washroom—ideal for couples who want home-from-home comfort without making up beds every night.\n\n• Fixed Bunk Beds & Side Dinette (5–6 Berth): Dedicated rear kids' zone with fixed bunks so the front lounge stays free in the evenings.\n\nEvery caravan on our Rhode, Co. Offaly forecourt completes a multi-point habitation check covering damp readings, Truma/Alde heating, gas safety, brakes, and CRIS chassis verification before handover."
+      }
+    ];
+
+    let allBlogs = [...DEFAULT_BLOGS];
+    let selectedCategory = "ALL";
+
+    function renderBlogs() {
+      const term = document.getElementById("blog-search").value.trim().toLowerCase();
+      const filtered = allBlogs.filter((b) => {
+        if (selectedCategory !== "ALL" && (b.tag || "").toLowerCase() !== selectedCategory.toLowerCase()) return false;
+        if (term) {
+          const hay = `${b.title} ${b.excerpt} ${b.body} ${b.tag}`.toLowerCase();
+          if (!hay.includes(term)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById("blog-grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; background:#fff; padding:32px; border-radius:10px; text-align:center; border:1px solid var(--border);">
+          <h4 style="color:var(--emerald-deep); margin-bottom:6px;">No matching articles found</h4>
+          <p style="font-size:13px; color:var(--muted);">Try selecting "All Articles" or clearing your search box.</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((b) => {
+        const coverImg = b.image || "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1000&q=80";
+        return `
+          <article class="blog-card">
+            <div class="blog-cover" onclick="openBlogModal('${b.id}')">
+              <span class="blog-tag">${b.tag || "Touring Guide"}</span>
+              <img src="${coverImg}" alt="${(b.title || "").replace(/"/g, "&quot;")}" loading="lazy" />
+            </div>
+            <div class="blog-body">
+              <span class="blog-meta">${b.date || "Showroom Guide"}</span>
+              <h3>${b.title}</h3>
+              <p>${b.excerpt || (b.body || "").slice(0, 145) + "..."}</p>
+              <button class="btn btn-emerald" style="width:100%;" onclick="openBlogModal('${b.id}')">Read Full Guide</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.openBlogModal = (id) => {
+      const post = allBlogs.find((p) => String(p.id) === String(id));
+      if (!post) return;
+      document.getElementById("bm-tag").textContent = `${post.tag || "Guide"} • ${post.date || ""}`;
+      document.getElementById("bm-title").textContent = post.title;
+      const imgEl = document.getElementById("bm-img");
+      if (post.image) {
+        imgEl.src = post.image;
+        imgEl.style.display = "block";
+      } else {
+        imgEl.style.display = "none";
+      }
+      document.getElementById("bm-body").textContent = post.body || post.excerpt || "";
+      document.getElementById("blog-modal").classList.add("open");
+    };
+
+    document.getElementById("bm-close").addEventListener("click", () => document.getElementById("blog-modal").classList.remove("open"));
+    document.getElementById("blog-modal").addEventListener("click", (e) => {
+      if (e.target.id === "blog-modal") document.getElementById("blog-modal").classList.remove("open");
+    });
+
+    document.querySelectorAll(".cat-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        selectedCategory = chip.dataset.cat;
+        document.querySelectorAll(".cat-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        renderBlogs();
+      });
+    });
+
+    document.getElementById("blog-search").addEventListener("input", renderBlogs);
+
+    async function loadLiveBlogs() {
+      try {
+        const res = await fetch(`./stock.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.logo) {
+          document.getElementById("site-logo-slot").innerHTML = `<img src="${data.logo}" alt="James Delaney Caravans" />`;
+        }
+        if (Array.isArray(data.blogs) && data.blogs.length > 0) {
+          allBlogs = data.blogs;
+          renderBlogs();
+        }
+      } catch (_) {}
+    }
+
+    renderBlogs();
+    loadLiveBlogs();
+  </script>
+</body>
+</html>
