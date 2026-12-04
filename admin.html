@@ -55,7 +55,7 @@
     <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">Manage DoneDeal synced stock, manual listings & customer enquiries.</p>
     <div class="field">
       <label>Dealer Email</label>
-      <input type="email" id="login-email" placeholder="james@jamesdelaneycaravans.ie" />
+      <input type="email" id="login-email" placeholder="itssjustaaron@gmail.com" />
     </div>
     <div class="field">
       <label>Password</label>
@@ -128,7 +128,7 @@
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px;">
         <div class="field">
           <label>GitHub Username / Org</label>
-          <input type="text" id="gh-owner" placeholder="e.g. jamesdelaneycaravans" />
+          <input type="text" id="gh-owner" placeholder="e.g. itssjustaaron" />
         </div>
         <div class="field">
           <label>Repository Name</label>
@@ -148,11 +148,14 @@
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
     import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-    // Paste your Firebase Web App config here (from Firebase Console -> Project Settings)
     const firebaseConfig = {
-      apiKey: "YOUR_FIREBASE_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID"
+      apiKey: "AIzaSyDUsq-iteFL_D8EV_To12efuo20XP1Ja4o",
+      authDomain: "james-delaney-caravans.firebaseapp.com",
+      projectId: "james-delaney-caravans",
+      storageBucket: "james-delaney-caravans.firebasestorage.app",
+      messagingSenderId: "445046813283",
+      appId: "1:445046813283:web:3586a193d41cc3327afe56",
+      measurementId: "G-TPC9KBTZG8"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -178,11 +181,16 @@
     document.getElementById("btn-login").addEventListener("click", async () => {
       const email = document.getElementById("login-email").value.trim();
       const pass = document.getElementById("login-pass").value;
+      document.getElementById("login-err").textContent = "";
       try {
         await signInWithEmailAndPassword(auth, email, pass);
       } catch (e) {
-        document.getElementById("login-err").textContent = "Invalid login credentials (or update firebaseConfig in admin.html).";
+        document.getElementById("login-err").textContent = e.message || "Invalid login credentials.";
       }
+    });
+
+    document.getElementById("login-pass").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("btn-login").click();
     });
 
     document.getElementById("btn-logout").addEventListener("click", () => signOut(auth));
