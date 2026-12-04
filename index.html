@@ -491,20 +491,18 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-    // Optional: Paste your Firebase Web App config here to save enquiries directly to admin.html
     const firebaseConfig = {
-      apiKey: "YOUR_FIREBASE_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID"
+      apiKey: "AIzaSyDUsq-iteFL_D8EV_To12efuo20XP1Ja4o",
+      authDomain: "james-delaney-caravans.firebaseapp.com",
+      projectId: "james-delaney-caravans",
+      storageBucket: "james-delaney-caravans.firebasestorage.app",
+      messagingSenderId: "445046813283",
+      appId: "1:445046813283:web:3586a193d41cc3327afe56",
+      measurementId: "G-TPC9KBTZG8"
     };
 
-    let db = null;
-    try {
-      if (firebaseConfig.apiKey !== "YOUR_FIREBASE_API_KEY") {
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-      }
-    } catch (_) {}
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
     window.saveCustomerEnquiry = async (name, phone, message) => {
       const entry = {
@@ -514,14 +512,12 @@
         status: "New",
         createdAt: new Date().toLocaleString("en-IE")
       };
-      // Local backup + Firestore sync
+
       const local = JSON.parse(localStorage.getItem("jdc_enquiries") || "[]");
       local.unshift(entry);
       localStorage.setItem("jdc_enquiries", JSON.stringify(local));
 
-      if (db) {
-        await addDoc(collection(db, "enquiries"), entry);
-      }
+      await addDoc(collection(db, "enquiries"), entry);
     };
   </script>
 
