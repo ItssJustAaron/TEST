@@ -110,12 +110,30 @@
     .stock-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform 0.18s ease, box-shadow 0.18s ease; }
     .card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(15,37,55,0.13); }
-    .card-media { position: relative; background: linear-gradient(180deg, #e8eef4 0%, #f8fafc 100%); height: 210px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); overflow: hidden; cursor: pointer; }
-    .card-media img { width: 100%; height: 100%; object-fit: cover; }
-    .badge-top-left { position: absolute; top: 10px; left: 10px; background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 4px; z-index: 2; }
+
+    /* Full uncropped 4:3 image container */
+    .card-media {
+      position: relative;
+      background: #132232;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .badge-top-left { position: absolute; top: 10px; left: 10px; background: rgba(15,37,55,0.9); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 4px; z-index: 2; }
     .badge-top-right { position: absolute; top: 10px; right: 10px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 4px; z-index: 2; }
-    .badge-photo-count { position: absolute; bottom: 10px; right: 10px; background: rgba(9,23,36,0.82); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 4px; z-index: 2; }
-    .badge-sold-overlay { position: absolute; inset: 0; background: rgba(9,23,36,0.68); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; letter-spacing: 1px; text-transform: uppercase; z-index: 3; }
+    .badge-photo-count { position: absolute; bottom: 10px; right: 10px; background: rgba(9,23,36,0.86); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 4px; z-index: 2; }
+    .badge-sold-overlay { position: absolute; inset: 0; background: rgba(9,23,36,0.72); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; letter-spacing: 1px; text-transform: uppercase; z-index: 3; }
 
     .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
     .card-make { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--accent); letter-spacing: 0.5px; }
@@ -142,21 +160,37 @@
     .panel p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
 
-    /* Modal & Photo Gallery */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(9,23,36,0.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
+    /* Modal & Full-Fit Photo Gallery */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(9,23,36,0.76); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: var(--surface); width: 100%; max-width: 840px; max-height: 92vh; overflow-y: auto; border-radius: 12px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+    .modal { background: var(--surface); width: 100%; max-width: 880px; max-height: 92vh; overflow-y: auto; border-radius: 12px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
     .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
     .close-btn { background: #eef2f6; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; font-weight: 700; cursor: pointer; color: var(--navy); }
-    .modal-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
-    .gallery-stage { position: relative; background: #091724; border-radius: 8px; height: 250px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 8px; }
-    .gallery-stage img { width: 100%; height: 100%; object-fit: cover; }
-    .gallery-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(9,23,36,0.78); color: #fff; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; cursor: pointer; z-index: 5; }
-    .gallery-nav.prev { left: 8px; }
-    .gallery-nav.next { right: 8px; }
-    .gallery-counter { position: absolute; bottom: 8px; right: 10px; background: rgba(9,23,36,0.78); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .modal-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+    .gallery-stage {
+      position: relative;
+      background: #132232;
+      border-radius: 8px;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .gallery-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .gallery-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(9,23,36,0.82); color: #fff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 18px; font-weight: 800; cursor: pointer; z-index: 5; }
+    .gallery-nav.prev { left: 10px; }
+    .gallery-nav.next { right: 10px; }
+    .gallery-counter { position: absolute; bottom: 8px; right: 10px; background: rgba(9,23,36,0.82); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
     .gallery-thumbs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
-    .gallery-thumbs img { width: 58px; height: 42px; object-fit: cover; border-radius: 5px; cursor: pointer; border: 2px solid transparent; opacity: 0.72; flex-shrink: 0; }
+    .gallery-thumbs img { width: 64px; height: 48px; object-fit: cover; background: #132232; border-radius: 5px; cursor: pointer; border: 2px solid transparent; opacity: 0.72; flex-shrink: 0; }
     .gallery-thumbs img.active { border-color: var(--accent); opacity: 1; }
     .modal-desc { font-size: 13px; color: var(--text); background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin: 10px 0; white-space: pre-line; max-height: 150px; overflow-y: auto; }
     .finance-box { background: #f4f7fa; border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-top: 12px; }
@@ -539,15 +573,12 @@
     const CARAVANS = [
       { id: 1, status: "Available", make: "Swift", title: "Swift Kudos 6 Berth Caravan", year: 2015, berth: 6, layout: "Bunk Beds", price: 15950, miro: "1265 kg", mtplm: "1435 kg", length: "7.48 m", accent: "#d96b27", description: "Spacious 6 berth family tourer with rear fixed bunk beds, side dinette, and full habitation report.", extras: ["Motor Movers", "Fixed Bunk Beds", "Truma Heating", "Habitation Report"], image: "", images: [] },
       { id: 2, status: "Available", make: "Compass", title: "Compass Casita 554 Island Bed", year: 2018, berth: 4, layout: "Island Bed", price: 18950, miro: "1315 kg", mtplm: "1470 kg", length: "7.38 m", accent: "#1d4ed8", description: "Popular retractable island bed layout with mid washroom, Whale heating, and solar panel.", extras: ["Retractable Island Bed", "Whale Heating", "Solar Panel", "ATC Braking"], image: "", images: [] },
-      { id: 3, status: "Available", make: "Elddis", title: "Elddis Magnum 4 Berth Fixed Bed", year: 2016, berth: 4, layout: "Fixed Bed", price: 13950, miro: "1240 kg", mtplm: "1395 kg", length: "7.22 m", accent: "#0f766e", description: "Well-maintained 4 berth fixed bed with full end washroom, motor movers, and CRIS history verification.", extras: ["Motor Movers", "End Washroom", "Alloy Wheels", "CRIS Checked"], image: "", images: [] },
-      { id: 4, status: "Available", make: "Adria", title: "Adria Altea 552 UP Trend 8ft Wide", year: 2019, berth: 4, layout: "Island Bed", price: 16950, miro: "1280 kg", mtplm: "1500 kg", length: "7.60 m", accent: "#b45309", description: "Modern 8ft wide continental tourer featuring panoramic sky roof and generous living space.", extras: ["8ft Wide Body", "Panoramic Sky Roof", "Island Bed", "LED Mood Lighting"], image: "", images: [] },
-      { id: 5, status: "Available", make: "Swift", title: "Swift Freestyle SE 4 Berth", year: 2018, berth: 4, layout: "Fixed Bed", price: 17950, miro: "1290 kg", mtplm: "1450 kg", length: "7.35 m", accent: "#dc2626", description: "Dealer special edition with SMART timberless construction, solar panel, and motor movers.", extras: ["Solar Panel", "Motor Movers", "SMART Construction", "External BBQ Point"], image: "", images: [] },
-      { id: 6, status: "Available", make: "Coachman", title: "Coachman Vision 462 2 Berth", year: 2015, berth: 2, layout: "End Bathroom", price: 11950, miro: "1155 kg", mtplm: "1285 kg", length: "6.32 m", accent: "#1e3a8a", description: "Lightweight 2 berth tourer with large rear washroom and motor movers—easy to tow with most family cars.", extras: ["Lightweight Tow", "Large End Washroom", "Motor Movers", "Full Oven & Grill"], image: "", images: [] }
+      { id: 3, status: "Available", make: "Elddis", title: "Elddis Magnum 4 Berth Fixed Bed", year: 2016, berth: 4, layout: "Fixed Bed", price: 13950, miro: "1240 kg", mtplm: "1395 kg", length: "7.22 m", accent: "#0f766e", description: "Well-maintained 4 berth fixed bed with full end washroom, motor movers, and CRIS history verification.", extras: ["Motor Movers", "End Washroom", "Alloy Wheels", "CRIS Checked"], image: "", images: [] }
     ];
 
     function renderCaravanGraphic(item) {
-      const twin = item.mtplm && parseInt(item.mtplm, 10) > 1650;
-      const accent = item.accent || "#d96b27";
+      const twin = item && item.mtplm && parseInt(item.mtplm, 10) > 1650;
+      const accent = (item && item.accent) || "#d96b27";
       const wheels = twin
         ? `<circle cx="235" cy="152" r="21" fill="#1e293b"/><circle cx="235" cy="152" r="10" fill="#cbd5e1"/><circle cx="285" cy="152" r="21" fill="#1e293b"/><circle cx="285" cy="152" r="10" fill="#cbd5e1"/>`
         : `<circle cx="260" cy="152" r="22" fill="#1e293b"/><circle cx="260" cy="152" r="10" fill="#cbd5e1"/>`;
@@ -569,11 +600,27 @@
       </svg>`;
     }
 
+    function isValidCaravanPhoto(url) {
+      if (!url || typeof url !== "string") return false;
+      if (url.startsWith("data:image/")) return true;
+      if (/avatar|logo|icon|badge|sprite|placeholder|favicon|profile|dealer-logo|svg/i.test(url)) return false;
+      return true;
+    }
+
     function getItemPhotos(item) {
       const list = Array.isArray(item.images) && item.images.length ? [...item.images] : [];
       if (item.image && !list.includes(item.image)) list.unshift(item.image);
-      return list.filter(Boolean);
+      return list.filter(isValidCaravanPhoto);
     }
+
+    window.handleBrokenCardImg = function(imgEl, itemId) {
+      const item = CARAVANS.find((c) => c.id === itemId);
+      const wrapper = imgEl.parentElement;
+      imgEl.remove();
+      if (wrapper) {
+        wrapper.insertAdjacentHTML("beforeend", renderCaravanGraphic(item));
+      }
+    };
 
     let selectedActiveCaravan = null;
     let activeGalleryPhotos = [];
@@ -618,7 +665,7 @@
         const photos = getItemPhotos(item);
         const cover = photos[0] || "";
         const mediaHtml = cover
-          ? `<img src="${cover}" alt="${item.title}" loading="lazy" onerror="this.outerHTML = \`${renderCaravanGraphic(item).replace(/`/g, "\`")}\`" />`
+          ? `<img src="${cover}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="handleBrokenCardImg(this, ${item.id})" />`
           : renderCaravanGraphic(item);
 
         const photoBadge = photos.length > 1 ? `<span class="badge-photo-count">📷 ${photos.length} Photos</span>` : "";
@@ -675,7 +722,7 @@
            <span class="gallery-counter">${activeGalleryIdx + 1} / ${activeGalleryPhotos.length}</span>`
         : "";
 
-      stage.innerHTML = `<img src="${currentUrl}" alt="${selectedActiveCaravan.title}" />${navBtns}`;
+      stage.innerHTML = `<img src="${currentUrl}" alt="Caravan photo" />${navBtns}`;
       thumbs.innerHTML = activeGalleryPhotos.length > 1
         ? activeGalleryPhotos.map((u, idx) => `<img src="${u}" class="${idx === activeGalleryIdx ? "active" : ""}" onclick="jumpGallery(${idx})" />`).join("")
         : "";
