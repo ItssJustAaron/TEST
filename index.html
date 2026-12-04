@@ -20,6 +20,7 @@
     .container { max-width: 1220px; margin: 0 auto; padding: 20px 16px; }
     .topbar { background: var(--navy); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .topbar h1 { font-size: 17px; }
+    .topbar-actions { display: flex; gap: 8px; align-items: center; }
     .btn { padding: 9px 14px; border-radius: 6px; border: none; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-navy { background: var(--navy); color: #fff; }
@@ -64,17 +65,19 @@
 
   <div class="topbar">
     <div style="display:flex; align-items:center; gap:10px;">
-      <svg viewBox="0 0 64 64" width="38" height="38" xmlns="http://www.w3.org/2000/svg">
-        <rect width="64" height="64" rx="12" fill="#1a3a54"/>
-        <path d="M12 22 C15 14, 24 12, 46 12 C51 12, 54 15, 54 20 L54 23 L10 23 Z" fill="none" stroke="#e5a93c" stroke-width="2.2" stroke-linecap="round"/>
-        <line x1="7" y1="23" x2="13" y2="23" stroke="#d96b27" stroke-width="2.4" stroke-linecap="round"/>
-        <text x="32" y="45" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="23" letter-spacing="0.5">JD</text>
-        <rect x="12" y="52" width="40" height="3.5" rx="1.75" fill="#d96b27"/>
-      </svg>
+      <div id="topbar-logo-slot" style="width:38px; height:38px; display:flex; align-items:center; justify-content:center; border-radius:8px; overflow:hidden;">
+        <svg viewBox="0 0 64 64" width="38" height="38" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="12" fill="#1a3a54"/>
+          <path d="M12 22 C15 14, 24 12, 46 12 C51 12, 54 15, 54 20 L54 23 L10 23 Z" fill="none" stroke="#e5a93c" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="23" x2="13" y2="23" stroke="#d96b27" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="32" y="45" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="23" letter-spacing="0.5">JD</text>
+          <rect x="12" y="52" width="40" height="3.5" rx="1.75" fill="#d96b27"/>
+        </svg>
+      </div>
       <h1>James Delaney Caravans — Dealer Admin</h1>
     </div>
-    <div id="topbar-actions" class="hidden" style="display:flex; gap:8px;">
-      <a href="./index.html" target="_blank" class="btn btn-outline">View Live Site</a>
+    <div id="topbar-actions" class="topbar-actions hidden">
+      <a id="btn-live-site" href="index.html" target="_blank" rel="noopener" class="btn btn-outline">View Live Site</a>
       <button id="btn-logout" class="btn btn-primary">Sign Out</button>
     </div>
   </div>
@@ -100,7 +103,7 @@
     <div class="tabs">
       <button class="tab active" data-tab="inventory">Inventory Manager (<span id="count-inv">0</span>)</button>
       <button class="tab" data-tab="enquiries">Customer Enquiries (<span id="count-enq">0</span>)</button>
-      <button class="tab" data-tab="settings">GitHub & DoneDeal Sync Settings</button>
+      <button class="tab" data-tab="settings">Logo, GitHub & Sync Settings</button>
     </div>
 
     <!-- Tab 1: Inventory -->
@@ -149,11 +152,30 @@
       </table>
     </div>
 
-    <!-- Tab 3: GitHub Direct Publish Settings -->
+    <!-- Tab 3: Logo & GitHub Direct Publish Settings -->
     <div id="tab-settings" class="panel hidden">
+      <h3 style="font-size:16px; color:var(--navy); margin-bottom:8px;">Showroom Logo</h3>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+        Upload a custom logo image for your website header, or reset to the default JD emblem. Remember to click <strong>Save & Publish Changes to Live Site</strong> after changing your logo.
+      </p>
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:14px; margin-bottom:20px;">
+        <div id="logo-settings-preview" style="width:72px; height:72px; border-radius:10px; background:#0f2537; display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0;"></div>
+        <div style="display:flex; flex-direction:column; gap:8px; flex:1; min-width:220px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <label class="btn btn-navy" style="cursor:pointer;">
+              🖼️ Upload Logo Image
+              <input type="file" id="logo-file-input" accept="image/*" style="display:none;" />
+            </label>
+            <button type="button" id="btn-reset-logo" class="btn btn-outline">Use Default JD Logo</button>
+            <button type="button" id="btn-publish-logo" class="btn btn-green">Publish Logo Now</button>
+          </div>
+          <input type="text" id="logo-url-input" placeholder="Or paste direct logo image URL (https://...)" style="height:36px; padding:0 10px; border:1px solid var(--border); border-radius:6px; font-size:12px;" />
+        </div>
+      </div>
+
       <h3 style="font-size:16px; color:var(--navy); margin-bottom:8px;">GitHub Repository Connection</h3>
       <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
-        Enter your GitHub details once so edits, photos, and descriptions saved here commit directly to <code>stock.json</code> on GitHub Pages.
+        Enter your GitHub details once so edits, photos, logos, and descriptions saved here commit directly to <code>stock.json</code> on GitHub Pages.
       </p>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px;">
         <div class="field">
@@ -310,9 +332,31 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let stockPayload = { updatedAt: "", count: 0, caravans: [] };
+    const DEFAULT_LOGO_SVG = `
+      <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="12" fill="#1a3a54"/>
+        <path d="M12 22 C15 14, 24 12, 46 12 C51 12, 54 15, 54 20 L54 23 L10 23 Z" fill="none" stroke="#e5a93c" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="7" y1="23" x2="13" y2="23" stroke="#d96b27" stroke-width="2.4" stroke-linecap="round"/>
+        <text x="32" y="45" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="23" letter-spacing="0.5">JD</text>
+        <rect x="12" y="52" width="40" height="3.5" rx="1.75" fill="#d96b27"/>
+      </svg>`;
+
+    let stockPayload = { updatedAt: "", logo: "", count: 0, caravans: [] };
     let editingIndex = null;
     let currentPhotoList = [];
+
+    // Resolve exact public index.html URL regardless of repo subpath
+    const baseDir = window.location.pathname.replace(/\/[^\/]*$/, "/");
+    document.getElementById("btn-live-site").href = `${window.location.origin}${baseDir}index.html`;
+
+    function renderLogoPreviews() {
+      const logoSrc = stockPayload.logo || "";
+      const html = logoSrc
+        ? `<img src="${logoSrc}" alt="Showroom Logo" style="width:100%; height:100%; object-fit:contain;" />`
+        : DEFAULT_LOGO_SVG;
+      document.getElementById("topbar-logo-slot").innerHTML = html;
+      document.getElementById("logo-settings-preview").innerHTML = html;
+    }
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -361,8 +405,45 @@
         stockPayload = await res.json();
         document.getElementById("sync-meta").textContent = `Last DoneDeal Sync: ${stockPayload.updatedAt || "Just now"}`;
       }
+      renderLogoPreviews();
       renderInventory();
     }
+
+    // Logo Upload & URL handlers
+    document.getElementById("logo-file-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 240;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          // Preserve transparency via PNG
+          stockPayload.logo = canvas.toDataURL("image/png");
+          document.getElementById("logo-url-input").value = "";
+          renderLogoPreviews();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("logo-url-input").addEventListener("input", (e) => {
+      stockPayload.logo = e.target.value.trim();
+      renderLogoPreviews();
+    });
+
+    document.getElementById("btn-reset-logo").addEventListener("click", () => {
+      stockPayload.logo = "";
+      document.getElementById("logo-file-input").value = "";
+      document.getElementById("logo-url-input").value = "";
+      renderLogoPreviews();
+    });
 
     function renderInventory() {
       document.getElementById("count-inv").textContent = stockPayload.caravans.length;
@@ -588,7 +669,7 @@
       alert("GitHub connection saved.");
     });
 
-    document.getElementById("btn-publish-github").addEventListener("click", async () => {
+    async function publishToGitHub() {
       const owner = localStorage.getItem("gh_owner");
       const repo = localStorage.getItem("gh_repo");
       const token = localStorage.getItem("gh_token");
@@ -610,13 +691,16 @@
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          message: "Admin panel stock & gallery update",
+          message: "Admin panel stock & logo update",
           content: contentB64,
           sha: existing.sha
         })
       });
       alert(res.ok ? "Published! Live site will update in ~30 seconds." : "Publish failed—check GitHub token permissions.");
-    });
+    }
+
+    document.getElementById("btn-publish-github").addEventListener("click", publishToGitHub);
+    document.getElementById("btn-publish-logo").addEventListener("click", publishToGitHub);
 
     function listenEnquiries() {
       const q = query(collection(db, "enquiries"), orderBy("createdAt", "desc"));
