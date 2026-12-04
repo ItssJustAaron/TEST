@@ -1,0 +1,270 @@
+{
+  "updatedAt": "2026-12-04 09:20:00 UTC",
+  "count": 12,
+  "caravans": [
+    {
+      "id": 1,
+      "source": "donedeal",
+      "status": "Available",
+      "make": "Swift",
+      "title": "Swift Kudos 6 Berth Caravan",
+      "year": 2015,
+      "berth": 6,
+      "layout": "Bunk Beds",
+      "price": 15950,
+      "miro": "1265 kg",
+      "mtplm": "1435 kg",
+      "length": "7.48 m",
+      "accent": "#d96b27",
+      "extras": [
+        "Motor Movers",
+        "Fixed Bunk Beds",
+        "Truma Heating",
+        "Habitation Report"
+      ],
+      "image": ""
+    },
+    {
+      "id": 2,
+      "source": "donedeal",
+      "status": "Available",
+      "make": "Compass",
+      "title": "Compass Casita 554 Island Bed",
+      "year": 2018,
+      "berth": 4,
+      "layout": "Island Bed",
+      "price": 18950,
+      "miro": "1315 kg",
+      "mtplm": "1470 kg",
+      "length": "7.38 m",
+      "accent": "#1d4ed8",
+      "extras": [
+        "Retractable Island Bed",
+        "Whale Heating",
+        "Solar Panel",
+        "ATC Braking"
+      ],
+      "image": ""
+    },
+    {
+      "id": 3,
+      "source": "donedeal",
+      "status": "Available",
+      "make": "Elddis",
+      "title": "Elddis Magnum 4 Berth Fixed Bed",
+      "year": 2016,
+      "berth": 4,
+      "layout": "Fixed Bed",
+      "price": 13950,
+      "miro": "1240 kg",
+      "mtplm": "1395 kg",
+      "length": "7.22 m",
+      "accent": "#0f766e",
+      "extras": [
+        "Motor Movers",
+        "End Washroom",
+        "Alloy Wheels",
+        "CRIS Checked"
+      ],
+      "image": ""
+    },
+    {
+      "id": 4,
+      "source": "donedeal",
+      "status": "Available",
+      "make": "Adria",
+      "title": "Adria Altea 552 UP Trend 8ft Wide",
+      "year": 2019,
+      "berth": 4,
+      "layout": "Island Bed",
+      "price": 16950,
+      "miro": "1280 kg",
+      "mtplm": "1500 kg",
+      "length": "7.60 m",
+      "accent": "#b45309",
+      "extras": [
+        "8ft Wide Body",
+        "Panoramic Sky Roof",
+        "Island Bed",
+        "LED Mood Lighting"
+      ],
+      "image": ""
+    },
+    {
+      "id": 5,
+      "source": "donedeal",
+      "status": "Available",
+      "make": "Swift",
+      "title": "Swift Freestyle SE 4 Berth",
+      "year": 2018,
+      "berth": 4,
+      "layout": "Fixed Bed",
+      "price": 17950,
+      "miro": "1290 kg",
+      "mtplm": "1450 kg",
+      "length": "7.35 m",
+      "accent": "#dc2626",
+      "extras": [
+        "Solar Panel",
+        "Motor Movers",
+        "SMART Construction",
+        "External BBQ Point"
+      ],
+      "image": ""
+    },
+    {
+      "id": 6,
+      "source": "donedeal",
+      "status": "Available",
+      "make": "Coachman",
+      "title": "Coachman Vision 462 2 Berth",
+      "year": 2015,
+      "berth": 2,
+      "layout": "End Bathroom",
+      "price": 11950,
+      "miro": "1155 kg",
+      "mtplm": "1285 kg",
+      "length": "6.32 m",
+      "accent": "#1e3a8a",
+      "extras": [
+        "Lightweight Tow",
+        "Large End Washroom",
+        "Motor Movers",
+        "Full Oven & Grill"
+      ],
+      "image": ""
+    },
+    {
+      "id": 7,
+      "source": "donedeal",
+      "status": "Available",
+      "make": "Elddis",
+      "title": "Elddis Avante 554 Osprey",
+      "year": 2021,
+      "berth": 4,
+      "layout": "Island Bed",
+      "price": 23750,
+      "miro": "1320 kg",
+      "mtplm": "1475 kg",
+      "length": "7.42 m",
+      "accent": "#047857",
+      "extras": [
+        "Transverse Island Bed",
+        "SoLiD Construction",
+        "Solar Panel",
+        "ATC Stability"
+      ],
+      "image": ""
+    },
+    {
+      "id": 8,
+      "source": "donedeal",
+      "status": "Available",
+      "make": "Bailey",
+      "title": "Bailey Pegasus GT70 Genoa 2 Berth",
+      "year": 2017,
+      "berth": 2,
+      "layout": "End Bathroom",
+      "price": 14950,
+      "miro": "1185 kg",
+      "mtplm": "1310 kg",
+      "length": "6.48 m",
+      "accent": "#7c2d12",
+      "extras": [
+        "Alu-Tech Body",
+        "Vertical Skylight",
+        "Motor Movers",
+        "Full Habitation Check"
+      ],
+      "image": ""
+    },
+    {
+      "id": 9,
+      "source": "donedeal",
+      "status": "Available",
+      "make": "Bailey",
+      "title": "Bailey Pegasus Brindisi 4 Berth",
+      "year": 2018,
+      "berth": 4,
+      "layout": "Island Bed",
+      "price": 16950,
+      "miro": "1295 kg",
+      "mtplm": "1450 kg",
+      "length": "7.37 m",
+      "accent": "#0369a1",
+      "extras": [
+        "Transverse Island Bed",
+        "Truma Combi",
+        "Alloy Wheels",
+        "Tracker Fitted"
+      ],
+      "image": ""
+    },
+    {
+      "id": 10,
+      "source": "donedeal",
+      "status": "Available",
+      "make": "Coachman",
+      "title": "Coachman VIP 575/4 Luxury",
+      "year": 2017,
+      "berth": 4,
+      "layout": "Island Bed",
+      "price": 16495,
+      "miro": "1410 kg",
+      "mtplm": "1565 kg",
+      "length": "7.45 m",
+      "accent": "#3730a3",
+      "extras": [
+        "Alde Wet Heating",
+        "Retractable Island Bed",
+        "Heavy-Duty Corner Steadies",
+        "Solar Panel"
+      ],
+      "image": ""
+    },
+    {
+      "id": 11,
+      "source": "donedeal",
+      "status": "Available",
+      "make": "Swift",
+      "title": "Swift Sprite Major 6 Berth",
+      "year": 2020,
+      "berth": 6,
+      "layout": "Bunk Beds",
+      "price": 22250,
+      "miro": "1305 kg",
+      "mtplm": "1485 kg",
+      "length": "7.54 m",
+      "accent": "#c2410c",
+      "extras": [
+        "Rear Fixed Bunks",
+        "Side Dinette",
+        "Panoramic Sunroof",
+        "SMART Timberless Frame"
+      ],
+      "image": ""
+    },
+    {
+      "id": 12,
+      "source": "donedeal",
+      "status": "Available",
+      "make": "Swift",
+      "title": "Swift Challenger 6 Berth 8ft Wide Twin Axle",
+      "year": 2022,
+      "berth": 6,
+      "layout": "Island Bed",
+      "price": 34950,
+      "miro": "1645 kg",
+      "mtplm": "1840 kg",
+      "length": "7.98 m",
+      "accent": "#0f2537",
+      "extras": [
+        "8ft Wide Twin Axle",
+        "Alde Heating",
+        "All-Wheel Motor Movers",
+        "Flagship Spec"
+      ],
+      "image": ""
+    }
+  ]
+}

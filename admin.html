@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dealer Portal | James Delaney Caravans LTD</title>
+  <style>
+    :root {
+      --navy: #0f2537;
+      --accent: #d96b27;
+      --green: #16803c;
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --border: #dce2ea;
+      --text: #18222f;
+      --muted: #5c6b7a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px 16px; }
+    .topbar { background: var(--navy); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { font-size: 17px; }
+    .btn { padding: 9px 14px; border-radius: 6px; border: none; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .login-wrap { max-width: 400px; margin: 80px auto; background: var(--card); padding: 28px; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select { width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab { padding: 10px 16px; border-radius: 6px; background: #fff; border: 1px solid var(--border); font-weight: 700; cursor: pointer; }
+    .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 18px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; text-transform: uppercase; color: var(--muted); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <h1>James Delaney Caravans — Dealer Admin</h1>
+    <div id="topbar-actions" class="hidden" style="display:flex; gap:8px;">
+      <a href="./index.html" target="_blank" class="btn btn-outline">View Live Site</a>
+      <button id="btn-logout" class="btn btn-primary">Sign Out</button>
+    </div>
+  </div>
+
+  <!-- Login Screen -->
+  <div id="login-view" class="login-wrap">
+    <h2 style="font-size:20px; color:var(--navy); margin-bottom:6px;">Dealer Sign In</h2>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">Manage DoneDeal synced stock, manual listings & customer enquiries.</p>
+    <div class="field">
+      <label>Dealer Email</label>
+      <input type="email" id="login-email" placeholder="james@jamesdelaneycaravans.ie" />
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="login-pass" placeholder="••••••••" />
+    </div>
+    <button id="btn-login" class="btn btn-navy" style="width:100%; height:42px;">Sign In to Showroom</button>
+    <p id="login-err" style="color:#dc2626; font-size:12px; margin-top:10px;"></p>
+  </div>
+
+  <!-- Authenticated Dashboard -->
+  <div id="app-view" class="container hidden">
+    <div class="tabs">
+      <button class="tab active" data-tab="inventory">Inventory Manager (<span id="count-inv">0</span>)</button>
+      <button class="tab" data-tab="enquiries">Customer Enquiries (<span id="count-enq">0</span>)</button>
+      <button class="tab" data-tab="settings">GitHub & DoneDeal Sync Settings</button>
+    </div>
+
+    <!-- Tab 1: Inventory -->
+    <div id="tab-inventory" class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h3 style="font-size:16px; color:var(--navy);">Forecourt Caravans</h3>
+          <p id="sync-meta" style="font-size:12px; color:var(--muted);">Auto-syncs every 30 mins from DoneDeal</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btn-add-manual" class="btn btn-outline">+ Add Manual Caravan</button>
+          <button id="btn-publish-github" class="btn btn-green">Save & Publish Changes to Live Site</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Caravan</th>
+            <th>Source</th>
+            <th>Year / Berth</th>
+            <th>Price (€)</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="inv-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Tab 2: Enquiries -->
+    <div id="tab-enquiries" class="panel hidden">
+      <h3 style="font-size:16px; color:var(--navy); margin-bottom:12px;">Website Enquiries & Part-Exchange Leads</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Customer</th>
+            <th>Phone</th>
+            <th>Caravan / Trade-In Details</th>
+            <th>Status</th>
+            <th>Quick Reply</th>
+          </tr>
+        </thead>
+        <tbody id="enq-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Tab 3: GitHub Direct Publish Settings -->
+    <div id="tab-settings" class="panel hidden">
+      <h3 style="font-size:16px; color:var(--navy); margin-bottom:8px;">GitHub Repository Connection</h3>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+        Enter your GitHub details once so edits made in this panel commit directly to <code>stock.json</code> on GitHub Pages.
+      </p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px;">
+        <div class="field">
+          <label>GitHub Username / Org</label>
+          <input type="text" id="gh-owner" placeholder="e.g. jamesdelaneycaravans" />
+        </div>
+        <div class="field">
+          <label>Repository Name</label>
+          <input type="text" id="gh-repo" placeholder="e.g. james-delaney-caravans" />
+        </div>
+        <div class="field">
+          <label>GitHub Personal Access Token (Contents: Read & Write)</label>
+          <input type="password" id="gh-token" placeholder="github_pat_..." />
+        </div>
+      </div>
+      <button id="btn-save-gh" class="btn btn-navy">Save Connection Settings</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // Paste your Firebase Web App config here (from Firebase Console -> Project Settings)
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let stockPayload = { updatedAt: "", count: 0, caravans: [] };
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("login-view").classList.add("hidden");
+        document.getElementById("app-view").classList.remove("hidden");
+        document.getElementById("topbar-actions").classList.remove("hidden");
+        loadStock();
+        listenEnquiries();
+      } else {
+        document.getElementById("login-view").classList.remove("hidden");
+        document.getElementById("app-view").classList.add("hidden");
+        document.getElementById("topbar-actions").classList.add("hidden");
+      }
+    });
+
+    document.getElementById("btn-login").addEventListener("click", async () => {
+      const email = document.getElementById("login-email").value.trim();
+      const pass = document.getElementById("login-pass").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        document.getElementById("login-err").textContent = "Invalid login credentials (or update firebaseConfig in admin.html).";
+      }
+    });
+
+    document.getElementById("btn-logout").addEventListener("click", () => signOut(auth));
+
+    document.querySelectorAll(".tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+        t.classList.add("active");
+        ["inventory", "enquiries", "settings"].forEach((name) => {
+          document.getElementById(`tab-${name}`).classList.toggle("hidden", t.dataset.tab !== name);
+        });
+      });
+    });
+
+    async function loadStock() {
+      const res = await fetch(`./stock.json?t=${Date.now()}`);
+      if (res.ok) {
+        stockPayload = await res.json();
+        document.getElementById("sync-meta").textContent = `Last DoneDeal Sync: ${stockPayload.updatedAt || "Just now"}`;
+      }
+      renderInventory();
+    }
+
+    function renderInventory() {
+      document.getElementById("count-inv").textContent = stockPayload.caravans.length;
+      const tbody = document.getElementById("inv-tbody");
+      tbody.innerHTML = stockPayload.caravans.map((c, i) => `
+        <tr>
+          <td><strong>${c.title}</strong></td>
+          <td>${c.source === "manual" ? "Manual" : "DoneDeal"}</td>
+          <td>${c.year} • ${c.berth} Berth</td>
+          <td><input type="number" value="${c.price}" onchange="updatePrice(${i}, this.value)" style="width:95px; padding:4px 6px; border:1px solid #ccc; border-radius:4px;" /></td>
+          <td>
+            <select onchange="updateStatus(${i}, this.value)" style="padding:4px 6px; border-radius:4px;">
+              <option ${c.status === "Available" ? "selected" : ""}>Available</option>
+              <option ${c.status === "Deposit Taken" ? "selected" : ""}>Deposit Taken</option>
+              <option ${c.status === "Sold" ? "selected" : ""}>Sold</option>
+            </select>
+          </td>
+          <td><button class="btn btn-outline" onclick="removeItem(${i})">Remove</button></td>
+        </tr>
+      `).join("");
+    }
+
+    window.updatePrice = (idx, val) => {
+      stockPayload.caravans[idx].price = parseInt(val, 10) || 0;
+      stockPayload.caravans[idx].lockedByAdmin = true;
+    };
+
+    window.updateStatus = (idx, val) => {
+      stockPayload.caravans[idx].status = val;
+      stockPayload.caravans[idx].lockedByAdmin = true;
+    };
+
+    window.removeItem = (idx) => {
+      stockPayload.caravans.splice(idx, 1);
+      renderInventory();
+    };
+
+    document.getElementById("btn-add-manual").addEventListener("click", () => {
+      const title = prompt("Caravan Title (e.g. 2019 Swift Challenger 580):");
+      if (!title) return;
+      const price = parseInt(prompt("Price in Euro (€):", "18500") || "0", 10);
+      const berth = parseInt(prompt("Berths (2, 4, or 6):", "4") || "4", 10);
+      stockPayload.caravans.unshift({
+        id: Date.now(),
+        source: "manual",
+        status: "Available",
+        make: title.split(" ")[1] || "Swift",
+        title,
+        year: 2019,
+        berth,
+        layout: "Island Bed",
+        price,
+        miro: "1300 kg",
+        mtplm: "1460 kg",
+        length: "7.40 m",
+        extras: ["Habitation Report", "CRIS Checked"],
+        image: ""
+      });
+      renderInventory();
+    });
+
+    document.getElementById("gh-owner").value = localStorage.getItem("gh_owner") || "";
+    document.getElementById("gh-repo").value = localStorage.getItem("gh_repo") || "";
+    document.getElementById("gh-token").value = localStorage.getItem("gh_token") || "";
+
+    document.getElementById("btn-save-gh").addEventListener("click", () => {
+      localStorage.setItem("gh_owner", document.getElementById("gh-owner").value.trim());
+      localStorage.setItem("gh_repo", document.getElementById("gh-repo").value.trim());
+      localStorage.setItem("gh_token", document.getElementById("gh-token").value.trim());
+      alert("GitHub connection saved.");
+    });
+
+    document.getElementById("btn-publish-github").addEventListener("click", async () => {
+      const owner = localStorage.getItem("gh_owner");
+      const repo = localStorage.getItem("gh_repo");
+      const token = localStorage.getItem("gh_token");
+      if (!owner || !repo || !token) {
+        alert("Please enter your GitHub Owner, Repo, and Token in the Settings tab first.");
+        return;
+      }
+      stockPayload.count = stockPayload.caravans.length;
+      stockPayload.updatedAt = new Date().toISOString();
+
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/stock.json`;
+      const existing = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } }).then(r => r.json());
+      const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(stockPayload, null, 2))));
+
+      const res = await fetch(apiUrl, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: "Admin panel stock update",
+          content: contentB64,
+          sha: existing.sha
+        })
+      });
+      alert(res.ok ? "Published! Live site will update in ~30 seconds." : "Publish failed—check GitHub token permissions.");
+    });
+
+    function listenEnquiries() {
+      const q = query(collection(db, "enquiries"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snap) => {
+        document.getElementById("count-enq").textContent = snap.size;
+        const tbody = document.getElementById("enq-tbody");
+        tbody.innerHTML = snap.docs.map((d) => {
+          const item = d.data();
+          const phoneClean = (item.phone || "").replace(/[^\d+]/g, "");
+          return `
+            <tr>
+              <td>${item.createdAt || "Today"}</td>
+              <td><strong>${item.name || "Customer"}</strong></td>
+              <td><a href="tel:${phoneClean}">${item.phone || "-"}</a></td>
+              <td>${item.message || ""}</td>
+              <td>
+                <select onchange="markEnquiry('${d.id}', this.value)">
+                  <option ${item.status === "New" ? "selected" : ""}>New</option>
+                  <option ${item.status === "Contacted" ? "selected" : ""}>Contacted</option>
+                  <option ${item.status === "Closed" ? "selected" : ""}>Closed</option>
+                </select>
+              </td>
+              <td>
+                <a class="btn btn-green" target="_blank" href="https://wa.me/${phoneClean.replace(/^0/, "353")}?text=${encodeURIComponent("Hi " + (item.name || "") + ", James Delaney Caravans here following up on your enquiry.")}">WhatsApp</a>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      });
+    }
+
+    window.markEnquiry = async (id, status) => {
+      await updateDoc(doc(db, "enquiries", id), { status });
+    };
+  </script>
+</body>
+</html>
