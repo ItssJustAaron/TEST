@@ -2,321 +2,642 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dealer Portal | James Delaney Caravans LTD</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>James Delaney Caravans LTD | Used Touring Caravans Ireland</title>
   <style>
     :root {
       --navy: #0f2537;
+      --navy-dark: #091724;
+      --navy-light: #1a3a54;
       --accent: #d96b27;
-      --green: #16803c;
-      --bg: #f3f5f8;
-      --card: #ffffff;
-      --border: #dce2ea;
+      --accent-hover: #bf5819;
+      --gold: #e5a93c;
+      --emerald: #16803c;
+      --bg: #f4f6f8;
+      --surface: #ffffff;
       --text: #18222f;
-      --muted: #5c6b7a;
+      --muted: #5b6978;
+      --border: #dde3ea;
+      --radius: 10px;
+      --shadow: 0 10px 28px rgba(15, 37, 55, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
-    .container { max-width: 1220px; margin: 0 auto; padding: 20px 16px; }
-    .topbar { background: var(--navy); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .topbar h1 { font-size: 17px; }
-    .topbar-actions { display: flex; gap: 8px; align-items: center; }
-    .btn { padding: 9px 14px; border-radius: 6px; border: none; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-green { background: var(--green); color: #fff; }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .btn-danger { background: #fee2e2; color: #991b1b; }
-    .login-wrap { max-width: 400px; margin: 80px auto; background: var(--card); padding: 28px; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-    .field input, .field select, .field textarea { width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; font-family: inherit; }
-    .field textarea { height: 95px; padding: 10px 12px; resize: vertical; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-    .tab { padding: 10px 16px; border-radius: 6px; background: #fff; border: 1px solid var(--border); font-weight: 700; cursor: pointer; }
-    .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 18px; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    th { font-size: 11px; text-transform: uppercase; color: var(--muted); }
-    .thumb { width: 64px; height: 46px; border-radius: 6px; object-fit: cover; background: #e8eef4; border: 1px solid var(--border); display: block; }
-    .hidden { display: none !important; }
 
-    /* Edit / Add Caravan Modal */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(9,23,36,0.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    button, select, input, textarea { font-family: inherit; }
+    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 16px; }
+
+    /* Top Utility Bar */
+    .top-bar { background: var(--navy-dark); color: #dbe4ed; font-size: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .top-bar-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .top-bar-badges { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .top-bar-badges span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; }
+
+    /* Header */
+    header { background: var(--surface); position: sticky; top: 0; z-index: 90; border-bottom: 1px solid var(--border); box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+    .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 14px 0; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 10px; overflow: hidden; }
+    .brand-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .brand-text h1 { font-size: 17px; font-weight: 800; color: var(--navy); line-height: 1.15; }
+    .brand-text p { font-size: 12px; color: var(--muted); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; font-weight: 600; color: var(--navy); }
+    .nav-links a:hover { color: var(--accent); }
+    .header-ctas { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; transition: background 0.18s, transform 0.12s; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-light); }
+    .btn-whatsapp { background: var(--emerald); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--navy); }
+
+    /* Hero */
+    .hero { background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 58%, #1f4766 100%); color: #fff; padding: 46px 0 88px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 28px; align-items: center; }
+    .hero-kicker { display: inline-block; background: rgba(217,107,39,0.2); border: 1px solid rgba(217,107,39,0.55); color: #ffd5b8; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; padding: 5px 11px; border-radius: 4px; margin-bottom: 14px; }
+    .hero h2 { font-size: clamp(26px, 4vw, 42px); font-weight: 800; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.4px; }
+    .hero p { font-size: 15px; color: #d3dfeb; max-width: 580px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius); padding: 18px; }
+    .hero-card-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .hero-stat { background: rgba(9,23,36,0.55); padding: 10px 12px; border-radius: 6px; }
+    .hero-stat strong { display: block; font-size: 18px; color: #fff; }
+    .hero-stat span { font-size: 11px; color: #b7c7d8; }
+
+    /* Overlapping Finder Box */
+    .finder-wrap { margin-top: -54px; position: relative; z-index: 20; }
+    .finder-box { background: var(--surface); border-radius: var(--radius); box-shadow: 0 14px 36px rgba(15,37,55,0.14); border: 1px solid var(--border); padding: 20px; }
+    .finder-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+    .finder-header h3 { font-size: 16px; font-weight: 800; color: var(--navy); }
+    .finder-header span { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .finder-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: end; }
+    .field label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; letter-spacing: 0.4px; }
+    .field select, .field input, .field textarea { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: #f9fbfc; color: var(--text); font-size: 13px; font-weight: 600; }
+    .field textarea { height: 78px; padding: 10px 12px; resize: vertical; }
+    .field select:focus, .field input:focus, .field textarea:focus { outline: none; border-color: var(--navy); background: #fff; }
+
+    /* Sections */
+    .section { padding: 42px 0; }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 22px; }
+    .section-head h3 { font-size: 22px; font-weight: 800; color: var(--navy); }
+    .section-head p { font-size: 13px; color: var(--muted); }
+
+    .berth-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 26px; }
+    .berth-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: all 0.16s ease; }
+    .berth-tile:hover, .berth-tile.active { border-color: var(--accent); background: #fff8f3; box-shadow: 0 6px 16px rgba(217,107,39,0.12); }
+    .berth-tile strong { display: block; font-size: 15px; color: var(--navy); }
+    .berth-tile span { font-size: 12px; color: var(--muted); }
+    .berth-pill { background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; }
+
+    .brand-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .brand-chip { background: var(--surface); border: 1px solid var(--border); color: var(--navy); padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .brand-chip.active, .brand-chip:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .stock-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(15,37,55,0.13); }
+
+    .card-media {
+      position: relative;
+      background: #132232;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .badge-top-left { position: absolute; top: 10px; left: 10px; background: rgba(15,37,55,0.9); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 4px; z-index: 2; }
+    .badge-top-right { position: absolute; top: 10px; right: 10px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 4px; z-index: 2; }
+    .badge-photo-count { position: absolute; bottom: 10px; right: 10px; background: rgba(9,23,36,0.86); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 4px; z-index: 2; }
+    .badge-sold-overlay { position: absolute; inset: 0; background: rgba(9,23,36,0.72); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; letter-spacing: 1px; text-transform: uppercase; z-index: 3; }
+
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .card-make { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--accent); letter-spacing: 0.5px; }
+    .card-title { font-size: 16px; font-weight: 800; color: var(--navy); margin: 3px 0 8px; line-height: 1.25; }
+    .card-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .spec-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: #f5f8fb; border: 1px solid var(--border); border-radius: 6px; padding: 8px; margin-bottom: 12px; text-align: center; }
+    .spec-strip div span { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; }
+    .spec-strip div strong { font-size: 12px; color: var(--navy); }
+    .extras-list { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+    .extra-tag { font-size: 11px; background: #eef3f7; color: #2f4154; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
+    .card-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .price-block span { display: block; font-size: 11px; color: var(--muted); }
+    .price-block strong { font-size: 20px; font-weight: 800; color: var(--navy); }
+
+    .pillars { background: var(--navy); color: #fff; padding: 44px 0; }
+    .pillars-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .pillar-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 18px; }
+    .pillar-card h4 { font-size: 15px; color: var(--gold); margin-bottom: 6px; }
+    .pillar-card p { font-size: 13px; color: #d6e1ec; }
+
+    .split-banner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+    .panel h4 { font-size: 18px; color: var(--navy); margin-bottom: 8px; }
+    .panel p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+
+    /* Zero-Overflow Product Modal (Desktop & Mobile) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 23, 36, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto; border-radius: 12px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .img-preview-box { border: 2px dashed var(--border); border-radius: 8px; padding: 12px; background: #f9fbfc; margin-bottom: 12px; }
-    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-bottom: 10px; }
-    .photo-card { position: relative; border-radius: 6px; overflow: hidden; border: 2px solid var(--border); background: #fff; }
-    .photo-card.cover { border-color: var(--accent); }
-    .photo-card img { width: 100%; height: 78px; object-fit: cover; display: block; }
-    .photo-card-bar { display: flex; justify-content: space-between; padding: 3px 5px; background: #f1f5f9; font-size: 10px; font-weight: 700; }
-    .photo-card-bar button { background: none; border: none; cursor: pointer; font-weight: 700; font-size: 10px; }
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 900px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+    .modal-top {
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      width: 100%;
+    }
+    .modal-top-meta { flex: 1; min-width: 0; }
+    .modal-top-kicker { font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.6px; display: block; }
+    .modal-top h3 { font-size: 17px; font-weight: 800; color: var(--navy); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .modal-top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .modal-top-price { font-size: 19px; font-weight: 800; color: var(--navy); }
+    .close-btn { background: #eef2f6; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 20px; font-weight: 700; cursor: pointer; color: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .close-btn:hover { background: #dde4ec; }
+
+    .modal-scroll {
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 16px 18px 22px;
+      flex: 1;
+      width: 100%;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 18px;
+      align-items: start;
+      width: 100%;
+    }
+    .modal-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; width: 100%; }
+
+    .gallery-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; width: 100%; overflow: hidden; }
+    .gallery-stage {
+      position: relative;
+      background: #132232;
+      border-radius: 8px;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .gallery-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .gallery-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(9,23,36,0.85); color: #fff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; font-weight: 800; cursor: pointer; z-index: 5; display: flex; align-items: center; justify-content: center; }
+    .gallery-nav.prev { left: 8px; }
+    .gallery-nav.next { right: 8px; }
+    .gallery-counter { position: absolute; bottom: 8px; right: 8px; background: rgba(9,23,36,0.85); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .gallery-thumbs { display: flex; gap: 6px; overflow-x: auto; padding-top: 8px; max-width: 100%; }
+    .gallery-thumbs img { width: 60px; height: 45px; object-fit: cover; background: #132232; border-radius: 5px; cursor: pointer; border: 2px solid transparent; opacity: 0.68; flex-shrink: 0; }
+    .gallery-thumbs img.active, .gallery-thumbs img:hover { border-color: var(--accent); opacity: 1; }
+
+    .detail-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 13px; width: 100%; }
+    .detail-card-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--navy); margin-bottom: 8px; display: block; }
+    .specs-table { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .spec-cell { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; min-width: 0; }
+    .spec-cell span { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .spec-cell strong { font-size: 12.5px; color: var(--navy); word-break: break-word; }
+
+    .modal-desc { font-size: 13px; color: var(--text); line-height: 1.55; white-space: pre-line; word-break: break-word; }
+    .finance-box { background: #f4f7fa; border: 1px solid var(--border); border-radius: 10px; padding: 13px; width: 100%; }
+    .finance-result { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+
+    .enquiry-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 13px; width: 100%; }
+    .enquiry-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+    .enquiry-inputs input { width: 100%; min-width: 0; height: 38px; padding: 0 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #f9fbfc; }
+    .cta-stack { display: grid; gap: 8px; width: 100%; }
+    .cta-stack .btn { width: 100%; }
+
+    footer { background: var(--navy-dark); color: #b8c7d8; padding: 36px 0 24px; font-size: 13px; }
+    .footer-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-bottom: 22px; }
+    footer h5 { color: #fff; font-size: 14px; margin-bottom: 10px; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .split-banner, .modal-grid { grid-template-columns: minmax(0, 1fr); }
+      .finder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .berth-tiles, .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 640px) {
-      .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+      .nav-links { display: none; }
+      .finder-grid, .stock-grid, .berth-tiles, .pillars-grid, .footer-grid, .form-row, .enquiry-inputs { grid-template-columns: minmax(0, 1fr); }
+      .hero { padding: 32px 0 74px; }
+      .modal-backdrop { padding: 0; align-items: flex-end; }
+      .modal { max-height: 95vh; border-radius: 16px 16px 0 0; }
+      .modal-top { padding: 12px 14px; }
+      .modal-top h3 { font-size: 15px; white-space: normal; line-height: 1.25; }
+      .modal-top-price { font-size: 16px; }
+      .modal-scroll { padding: 12px 14px 20px; }
     }
   </style>
 </head>
 <body>
 
-  <div class="topbar">
-    <div style="display:flex; align-items:center; gap:10px;">
-      <div id="topbar-logo-slot" style="width:38px; height:38px; display:flex; align-items:center; justify-content:center; border-radius:8px; overflow:hidden;">
-        <svg viewBox="0 0 64 64" width="38" height="38" xmlns="http://www.w3.org/2000/svg">
-          <rect width="64" height="64" rx="12" fill="#1a3a54"/>
-          <path d="M12 22 C15 14, 24 12, 46 12 C51 12, 54 15, 54 20 L54 23 L10 23 Z" fill="none" stroke="#e5a93c" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="7" y1="23" x2="13" y2="23" stroke="#d96b27" stroke-width="2.4" stroke-linecap="round"/>
-          <text x="32" y="45" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="23" letter-spacing="0.5">JD</text>
-          <rect x="12" y="52" width="40" height="3.5" rx="1.75" fill="#d96b27"/>
-        </svg>
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-badges">
+        <span><i class="dot-live"></i> <strong id="stock-count-top">40+ Caravans In Stock</strong> — Rhode, Co. Offaly (Eircode: R35 RX27)</span>
+        <span>✓ Full Habitation & Damp Check Included</span>
       </div>
-      <h1>James Delaney Caravans — Dealer Admin</h1>
-    </div>
-    <div id="topbar-actions" class="topbar-actions hidden">
-      <a id="btn-live-site" href="index.html" target="_blank" rel="noopener" class="btn btn-outline">View Live Site</a>
-      <button id="btn-logout" class="btn btn-primary">Sign Out</button>
+      <div>
+        <span>All-Ireland Delivery Across 32 Counties • Mon–Sat 9am–6pm</span>
+      </div>
     </div>
   </div>
 
-  <!-- Login Screen -->
-  <div id="login-view" class="login-wrap">
-    <h2 style="font-size:20px; color:var(--navy); margin-bottom:6px;">Dealer Sign In</h2>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">Manage DoneDeal synced stock, photos, descriptions & customer enquiries.</p>
-    <div class="field">
-      <label>Email :</label>
-      <input type="email" id="login-email" autocomplete="username" />
-    </div>
-    <div class="field">
-      <label>Password :</label>
-      <input type="password" id="login-pass" autocomplete="current-password" />
-    </div>
-    <button id="btn-login" class="btn btn-navy" style="width:100%; height:42px;">Sign In to Showroom</button>
-    <p id="login-err" style="color:#dc2626; font-size:12px; margin-top:10px;"></p>
-  </div>
-
-  <!-- Authenticated Dashboard -->
-  <div id="app-view" class="container hidden">
-    <div class="tabs">
-      <button class="tab active" data-tab="inventory">Inventory Manager (<span id="count-inv">0</span>)</button>
-      <button class="tab" data-tab="enquiries">Customer Enquiries (<span id="count-enq">0</span>)</button>
-      <button class="tab" data-tab="settings">Logo, GitHub & Sync Settings</button>
-    </div>
-
-    <!-- Tab 1: Inventory -->
-    <div id="tab-inventory" class="panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <div>
-          <h3 style="font-size:16px; color:var(--navy);">Forecourt Caravans</h3>
-          <p id="sync-meta" style="font-size:12px; color:var(--muted);">Auto-syncs every 30 mins from DoneDeal</p>
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark" id="site-logo-slot">
+          <svg viewBox="0 0 64 64" width="48" height="48" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="jdGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0f2537"/>
+                <stop offset="100%" stop-color="#1a3a54"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="12" fill="url(#jdGrad1)"/>
+            <path d="M12 22 C15 14, 24 12, 46 12 C51 12, 54 15, 54 20 L54 23 L10 23 Z" fill="none" stroke="#e5a93c" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="7" y1="23" x2="13" y2="23" stroke="#d96b27" stroke-width="2.4" stroke-linecap="round"/>
+            <text x="32" y="45" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="23" letter-spacing="0.5">JD</text>
+            <rect x="12" y="52" width="40" height="3.5" rx="1.75" fill="#d96b27"/>
+          </svg>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="btn-add-manual" class="btn btn-primary">+ Add Caravan</button>
-          <button id="btn-publish-github" class="btn btn-green">Save & Publish Changes to Live Site</button>
+        <div class="brand-text">
+          <h1>James Delaney Caravans</h1>
+          <p>Ireland’s Touring Caravan Specialists • Est. Offaly</p>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#stock">Caravans For Sale</a>
+        <a href="#assurance">Our Promise</a>
+        <a href="#part-exchange">Part Exchange & Enquiry</a>
+        <a href="#contact">Find Us</a>
+        <a href="./admin.html" style="color:var(--accent);">Dealer Login</a>
+      </nav>
+
+      <div class="header-ctas">
+        <a href="tel:0851105010" class="btn btn-navy">📞 085 110 5010</a>
+        <a href="https://wa.me/353851105010?text=Hi%20James%2C%20I%27m%20enquiring%20about%20caravans%20in%20stock." target="_blank" class="btn btn-whatsapp">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-kicker">Over 40 Quality Touring Caravans Ready To Tow</span>
+        <h2>Find Your Ideal Touring Caravan In Ireland</h2>
+        <p>Hand-picked 2, 4, 5 & 6 berth touring caravans from Swift, Bailey, Elddis, Coachman & Adria. Every caravan undergoes a full multi-point habitation inspection, CRIS history check, and comes ready for the road.</p>
+        <div class="hero-actions">
+          <a href="#stock" class="btn btn-primary">Browse All Stock</a>
+          <a href="#part-exchange" class="btn btn-outline">Send Enquiry / Part-Exchange</a>
         </div>
       </div>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Photo</th>
-            <th>Caravan & Description</th>
-            <th>Year / Berth</th>
-            <th>Price (€)</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="inv-tbody"></tbody>
-      </table>
-    </div>
-
-    <!-- Tab 2: Enquiries -->
-    <div id="tab-enquiries" class="panel hidden">
-      <h3 style="font-size:16px; color:var(--navy); margin-bottom:12px;">Website Enquiries & Part-Exchange Leads</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Customer</th>
-            <th>Phone</th>
-            <th>Caravan / Trade-In Details</th>
-            <th>Status</th>
-            <th>Quick Reply</th>
-          </tr>
-        </thead>
-        <tbody id="enq-tbody"></tbody>
-      </table>
-    </div>
-
-    <!-- Tab 3: Logo & GitHub Direct Publish Settings -->
-    <div id="tab-settings" class="panel hidden">
-      <h3 style="font-size:16px; color:var(--navy); margin-bottom:8px;">Showroom Logo</h3>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-        Upload a custom logo image for your website header, or reset to the default JD emblem. Remember to click <strong>Save & Publish Changes to Live Site</strong> after changing your logo.
-      </p>
-      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:14px; margin-bottom:20px;">
-        <div id="logo-settings-preview" style="width:72px; height:72px; border-radius:10px; background:#0f2537; display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0;"></div>
-        <div style="display:flex; flex-direction:column; gap:8px; flex:1; min-width:220px;">
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <label class="btn btn-navy" style="cursor:pointer;">
-              🖼️ Upload Logo Image
-              <input type="file" id="logo-file-input" accept="image/*" style="display:none;" />
-            </label>
-            <button type="button" id="btn-reset-logo" class="btn btn-outline">Use Default JD Logo</button>
-            <button type="button" id="btn-publish-logo" class="btn btn-green">Publish Logo Now</button>
-          </div>
-          <input type="text" id="logo-url-input" placeholder="Or paste direct logo image URL (https://...)" style="height:36px; padding:0 10px; border:1px solid var(--border); border-radius:6px; font-size:12px;" />
+      <div class="hero-card">
+        <div class="hero-card-title">Why Buy From James Delaney Caravans</div>
+        <p style="font-size:13px; margin-bottom:10px;">Visit our indoor & outdoor forecourt in Rhode, Co. Offaly—just 45 minutes from Dublin via the M4/M6.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>40+</strong><span>Caravans On Forecourt</span></div>
+          <div class="hero-stat"><strong>32 Counties</strong><span>Nationwide Delivery</span></div>
+          <div class="hero-stat"><strong>100%</strong><span>Habitation & CRIS Checked</span></div>
+          <div class="hero-stat"><strong>4.9 ★</strong><span>Verified Google Rating</span></div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <h3 style="font-size:16px; color:var(--navy); margin-bottom:8px;">GitHub Repository Connection</h3>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
-        Enter your GitHub details once so edits, photos, logos, and descriptions saved here commit directly to <code>stock.json</code> on GitHub Pages.
-      </p>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px;">
+  <div class="container finder-wrap">
+    <div class="finder-box">
+      <div class="finder-header">
+        <h3>Search Our Live Forecourt Stock</h3>
+        <span id="results-label">Showing Featured Models</span>
+      </div>
+      <div class="finder-grid">
         <div class="field">
-          <label>GitHub Username / Org</label>
-          <input type="text" id="gh-owner" placeholder="e.g. ItssJustAaron" />
-        </div>
-        <div class="field">
-          <label>Repository Name</label>
-          <input type="text" id="gh-repo" placeholder="e.g. TEST" />
-        </div>
-        <div class="field">
-          <label>GitHub Personal Access Token (Contents: Read & Write)</label>
-          <input type="password" id="gh-token" placeholder="github_pat_..." />
-        </div>
-      </div>
-      <button id="btn-save-gh" class="btn btn-navy">Save Connection Settings</button>
-    </div>
-  </div>
-
-  <!-- Add / Edit Caravan Modal -->
-  <div class="modal-backdrop" id="edit-modal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="edit-modal-title" style="font-size:18px; color:var(--navy);">Edit Caravan</h3>
-        <button id="btn-close-edit" class="btn btn-outline" style="padding:5px 11px;">×</button>
-      </div>
-
-      <div class="img-preview-box">
-        <div id="ed-photo-grid" class="photo-grid"></div>
-        <p id="ed-img-placeholder" style="font-size:12px; color:var(--muted); margin-bottom:8px; text-align:center;">No photos yet — upload multiple photos from your device or paste image links below</p>
-        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-          <label class="btn btn-navy" style="cursor:pointer;">
-            📷 Upload Photos (Select Multiple)
-            <input type="file" id="ed-img-file" accept="image/*" multiple style="display:none;" />
-          </label>
-          <button type="button" id="ed-img-clear" class="btn btn-outline">Clear All Photos</button>
-        </div>
-      </div>
-
-      <div class="field" style="display:flex; gap:8px;">
-        <input type="text" id="ed-img-url" placeholder="Paste an extra photo URL (https://...) and click Add URL" />
-        <button type="button" id="btn-add-url" class="btn btn-outline" style="white-space:nowrap;">+ Add URL</button>
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label>Caravan Title *</label>
-          <input type="text" id="ed-title" placeholder="e.g. 2019 Swift Challenger 580" />
-        </div>
-        <div class="field">
-          <label>Make / Brand</label>
-          <select id="ed-make">
-            <option>Swift</option>
-            <option>Bailey</option>
-            <option>Elddis</option>
-            <option>Coachman</option>
-            <option>Adria</option>
-            <option>Compass</option>
-            <option>Lunar</option>
-            <option>Sprite</option>
+          <label for="f-make">Make / Brand</label>
+          <select id="f-make">
+            <option value="ALL">All Manufacturers</option>
+            <option value="Swift">Swift</option>
+            <option value="Bailey">Bailey</option>
+            <option value="Elddis">Elddis</option>
+            <option value="Coachman">Coachman</option>
+            <option value="Adria">Adria</option>
+            <option value="Compass">Compass</option>
           </select>
         </div>
-      </div>
 
-      <div class="grid-3">
         <div class="field">
-          <label>Price (€) *</label>
-          <input type="number" id="ed-price" placeholder="18500" />
-        </div>
-        <div class="field">
-          <label>Year</label>
-          <input type="number" id="ed-year" placeholder="2019" />
-        </div>
-        <div class="field">
-          <label>Berths</label>
-          <select id="ed-berth">
+          <label for="f-berth">Berths</label>
+          <select id="f-berth">
+            <option value="ALL">Any Berth</option>
             <option value="2">2 Berth</option>
-            <option value="4" selected>4 Berth</option>
-            <option value="5">5 Berth</option>
+            <option value="4">4 Berth</option>
             <option value="6">6 Berth</option>
           </select>
         </div>
-      </div>
 
-      <div class="grid-3">
         <div class="field">
-          <label>Bed Layout</label>
-          <select id="ed-layout">
-            <option>Island Bed</option>
-            <option>Fixed Bed</option>
-            <option>Bunk Beds</option>
-            <option>End Bathroom</option>
-            <option>Twin Axle</option>
+          <label for="f-layout">Bed Layout</label>
+          <select id="f-layout">
+            <option value="ALL">All Layouts</option>
+            <option value="Island Bed">Island Bed</option>
+            <option value="Fixed Bed">Fixed Bed</option>
+            <option value="Bunk Beds">Bunk Beds / Family</option>
+            <option value="End Bathroom">End Washroom</option>
           </select>
         </div>
-        <div class="field">
-          <label>MIRO Weight</label>
-          <input type="text" id="ed-miro" placeholder="1300 kg" />
-        </div>
-        <div class="field">
-          <label>MTPLM Weight</label>
-          <input type="text" id="ed-mtplm" placeholder="1460 kg" />
-        </div>
-      </div>
 
-      <div class="grid-2">
         <div class="field">
-          <label>Shipping Length</label>
-          <input type="text" id="ed-length" placeholder="7.40 m" />
-        </div>
-        <div class="field">
-          <label>Status</label>
-          <select id="ed-status">
-            <option>Available</option>
-            <option>Deposit Taken</option>
-            <option>Sold</option>
+          <label for="f-price">Max Budget (€)</label>
+          <select id="f-price">
+            <option value="99999">No Max Budget</option>
+            <option value="15000">Up to €15,000</option>
+            <option value="18000">Up to €18,000</option>
+            <option value="25000">Up to €25,000</option>
+            <option value="40000">Up to €40,000</option>
           </select>
         </div>
+
+        <div class="field">
+          <button id="btn-reset" class="btn btn-navy" style="width:100%; height:42px;">Reset Filters</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="stock">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h3>Shop By Berth & Layout</h3>
+          <p>Tap any caravan card to view its full photo gallery, specs, weights, and Euro pricing</p>
+        </div>
+        <select id="f-sort" style="height:38px; padding:0 12px; border-radius:6px; border:1px solid var(--border); font-weight:600; font-size:13px;">
+          <option value="featured">Sort: Featured Stock</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="year-desc">Year: Newest First</option>
+        </select>
       </div>
 
-      <div class="field">
-        <label>Full Caravan Description (Shown in Details Modal & Card)</label>
-        <textarea id="ed-desc" placeholder="Describe condition, layout, heating system, recent habitation check, service history, and delivery availability..."></textarea>
+      <div class="berth-tiles">
+        <div class="berth-tile active" data-berth="ALL">
+          <div><strong>All Stock</strong><span>Full forecourt selection</span></div>
+          <span class="berth-pill">All</span>
+        </div>
+        <div class="berth-tile" data-berth="2">
+          <div><strong>2 Berth</strong><span>Compact & easy to tow</span></div>
+          <span class="berth-pill">Couples</span>
+        </div>
+        <div class="berth-tile" data-berth="4">
+          <div><strong>4 Berth</strong><span>Island & fixed bed layouts</span></div>
+          <span class="berth-pill">Popular</span>
+        </div>
+        <div class="berth-tile" data-berth="6">
+          <div><strong>6 Berth</strong><span>Bunk beds & 8ft wide models</span></div>
+          <span class="berth-pill">Family</span>
+        </div>
       </div>
 
-      <div class="field">
-        <label>Key Features / Extras (Comma separated)</label>
-        <input type="text" id="ed-extras" placeholder="Motor Movers, Solar Panel, Alde Heating, CRIS Checked" />
+      <div class="brand-strip" id="brand-strip">
+        <button class="brand-chip active" data-make="ALL">All Brands</button>
+        <button class="brand-chip" data-make="Swift">Swift</button>
+        <button class="brand-chip" data-make="Bailey">Bailey</button>
+        <button class="brand-chip" data-make="Elddis">Elddis</button>
+        <button class="brand-chip" data-make="Coachman">Coachman</button>
+        <button class="brand-chip" data-make="Adria">Adria</button>
+        <button class="brand-chip" data-make="Compass">Compass</button>
       </div>
 
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
-        <button id="btn-cancel-edit" class="btn btn-outline">Cancel</button>
-        <button id="btn-save-item" class="btn btn-green">Save Caravan</button>
+      <div class="stock-grid" id="stock-grid"></div>
+    </div>
+  </section>
+
+  <section class="pillars" id="assurance">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:24px;">
+        <div>
+          <h3 style="color:#fff;">The James Delaney Showroom Standard</h3>
+          <p style="color:#b8c7d8;">Prepared to dealership standards before handover</p>
+        </div>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <h4>Full Habitation & Damp Report</h4>
+          <p>Every caravan is thoroughly tested across gas, 12V/240V electrics, water systems, brakes, and damp readings.</p>
+        </div>
+        <div class="pillar-card">
+          <h4>CRIS & HPI History Verified</h4>
+          <p>Complete peace of mind with verified chassis numbers, clear finance checks, and full ownership documentation.</p>
+        </div>
+        <div class="pillar-card">
+          <h4>Starter Pack & Handover</h4>
+          <p>Full walkthrough demonstration on collection day—we show you how every appliance and mover operates.</p>
+        </div>
+        <div class="pillar-card">
+          <h4>32-County Home Delivery</h4>
+          <p>Don’t have a tow vehicle yet? We deliver directly to your driveway or seasonal pitch anywhere in Ireland.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="part-exchange">
+    <div class="container split-banner">
+      <div class="panel">
+        <h4>Send an Enquiry or Trade-In Valuation</h4>
+        <p>Submit your details directly to our showroom dashboard or message James on WhatsApp for a fast response.</p>
+        <div class="form-row">
+          <div class="field"><input type="text" id="enq-name" placeholder="Your Name *" /></div>
+          <div class="field"><input type="tel" id="enq-phone" placeholder="Phone / WhatsApp Number *" /></div>
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <textarea id="enq-msg" placeholder="Which caravan are you interested in, or details of your trade-in (Make, Model, Year)?"></textarea>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btn-submit-enq" class="btn btn-primary" style="flex:1;">Send Enquiry to Showroom</button>
+          <button id="btn-px-wa" class="btn btn-whatsapp">Send via WhatsApp</button>
+        </div>
+        <p id="enq-status" style="font-size:12px; color:var(--emerald); font-weight:700; margin-top:8px;"></p>
+      </div>
+
+      <div class="panel" id="contact">
+        <h4>Visit Our Rhode, Co. Offaly Showroom</h4>
+        <p><strong>Address:</strong> James Delaney Caravans LTD, Rhode, Co. Offaly, Ireland • <strong>Eircode:</strong> R35 RX27</p>
+        <p><strong>Opening Hours:</strong> Monday – Saturday: 9:00 AM – 6:00 PM (Evening & Sunday viewings by appointment)</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a href="tel:0851105010" class="btn btn-navy">Call 085 110 5010</a>
+          <button id="btn-copy-eircode" class="btn btn-outline">Copy Eircode: R35 RX27</button>
+          <a href="./admin.html" class="btn btn-outline">Dealer Admin Portal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h5>James Delaney Caravans LTD</h5>
+          <p>Ireland’s trusted touring caravan dealership based in Rhode, Co. Offaly (R35 RX27). Stocking over 40 quality pre-owned UK & European touring caravans with nationwide delivery.</p>
+        </div>
+        <div>
+          <h5>Quick Links</h5>
+          <p><a href="#stock">Caravans For Sale</a></p>
+          <p><a href="#assurance">Habitation & Warranty</a></p>
+          <p><a href="#part-exchange">Part-Exchange Valuation</a></p>
+          <p><a href="./admin.html">Dealer Login</a></p>
+        </div>
+        <div>
+          <h5>Direct Contact</h5>
+          <p>Phone: 085 110 5010</p>
+          <p>Eircode: R35 RX27, Rhode, Co. Offaly</p>
+          <p>32-County Delivery Available</p>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:16px; font-size:12px;">
+        © 2026 James Delaney Caravans LTD. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Zero-Overflow Caravan Modal -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <div class="modal-top">
+        <div class="modal-top-meta">
+          <span id="m-make" class="modal-top-kicker"></span>
+          <h3 id="m-title"></h3>
+        </div>
+        <div class="modal-top-right">
+          <span id="m-price" class="modal-top-price"></span>
+          <button class="close-btn" id="m-close" aria-label="Close">×</button>
+        </div>
+      </div>
+
+      <div class="modal-scroll">
+        <div class="modal-grid">
+          <div class="modal-col">
+            <div class="gallery-box">
+              <div class="gallery-stage" id="m-gallery-stage"></div>
+              <div class="gallery-thumbs" id="m-gallery-thumbs"></div>
+            </div>
+
+            <div class="detail-card">
+              <span class="detail-card-title">Specifications & Weights</span>
+              <div class="specs-table" id="m-specs"></div>
+            </div>
+
+            <div class="detail-card" id="m-desc-card">
+              <span class="detail-card-title">Showroom Description</span>
+              <div id="m-desc" class="modal-desc"></div>
+            </div>
+
+            <div class="detail-card">
+              <span class="detail-card-title">Included Features & Checks</span>
+              <div id="m-extras" class="extras-list" style="margin-bottom:0;"></div>
+            </div>
+          </div>
+
+          <div class="modal-col">
+            <div class="finance-box">
+              <strong style="font-size:14px; color:var(--navy); display:block; margin-bottom:8px;">Monthly Payment Estimator</strong>
+              <label style="font-size:12px; color:var(--muted);">Deposit / Trade-In: <strong id="m-dep-val">€3,000</strong></label>
+              <input type="range" id="m-dep" min="0" max="15000" step="500" value="3000" style="width:100%; margin:6px 0 10px;" />
+
+              <label style="font-size:12px; color:var(--muted);">Repayment Term:</label>
+              <select id="m-term" style="width:100%; height:38px; border-radius:6px; border:1px solid var(--border); margin-top:4px; padding:0 10px; background:#fff; font-weight:600;">
+                <option value="36">36 Months (3 Years)</option>
+                <option value="48" selected>48 Months (4 Years)</option>
+                <option value="60">60 Months (5 Years)</option>
+              </select>
+
+              <div class="finance-result">
+                <span style="font-size:12px; color:var(--muted);">Estimated Monthly</span>
+                <strong id="m-monthly" style="font-size:21px; color:var(--accent);">€0 / mo</strong>
+              </div>
+            </div>
+
+            <div class="enquiry-card">
+              <strong style="font-size:14px; color:var(--navy); display:block; margin-bottom:4px;">Arrange a Viewing or Callback</strong>
+              <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Leave your details and James will call you right back.</p>
+              <div class="enquiry-inputs">
+                <input type="text" id="m-enq-name" placeholder="Your Name *" />
+                <input type="tel" id="m-enq-phone" placeholder="Phone Number *" />
+              </div>
+              <button id="m-enq-submit" class="btn btn-primary" style="width:100%; height:40px;">Request Callback</button>
+              <p id="m-enq-msg" style="font-size:12px; color:var(--emerald); font-weight:700; margin-top:6px;"></p>
+            </div>
+
+            <div class="cta-stack">
+              <a id="m-wa" href="#" target="_blank" class="btn btn-whatsapp" style="height:42px;">💬 Enquire on WhatsApp</a>
+              <a href="tel:0851105010" class="btn btn-navy" style="height:42px;">📞 Call Showroom: 085 110 5010</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDUsq-iteFL_D8EV_To12efuo20XP1Ja4o",
@@ -329,412 +650,360 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const DEFAULT_LOGO_SVG = `
-      <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-        <rect width="64" height="64" rx="12" fill="#1a3a54"/>
-        <path d="M12 22 C15 14, 24 12, 46 12 C51 12, 54 15, 54 20 L54 23 L10 23 Z" fill="none" stroke="#e5a93c" stroke-width="2.2" stroke-linecap="round"/>
-        <line x1="7" y1="23" x2="13" y2="23" stroke="#d96b27" stroke-width="2.4" stroke-linecap="round"/>
-        <text x="32" y="45" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="23" letter-spacing="0.5">JD</text>
-        <rect x="12" y="52" width="40" height="3.5" rx="1.75" fill="#d96b27"/>
-      </svg>`;
-
-    let stockPayload = { updatedAt: "", logo: "", count: 0, caravans: [] };
-    let editingIndex = null;
-    let currentPhotoList = [];
-
-    // Resolve exact public index.html URL regardless of repo subpath
-    const baseDir = window.location.pathname.replace(/\/[^\/]*$/, "/");
-    document.getElementById("btn-live-site").href = `${window.location.origin}${baseDir}index.html`;
-
-    function renderLogoPreviews() {
-      const logoSrc = stockPayload.logo || "";
-      const html = logoSrc
-        ? `<img src="${logoSrc}" alt="Showroom Logo" style="width:100%; height:100%; object-fit:contain;" />`
-        : DEFAULT_LOGO_SVG;
-      document.getElementById("topbar-logo-slot").innerHTML = html;
-      document.getElementById("logo-settings-preview").innerHTML = html;
-    }
-
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        document.getElementById("login-view").classList.add("hidden");
-        document.getElementById("app-view").classList.remove("hidden");
-        document.getElementById("topbar-actions").classList.remove("hidden");
-        loadStock();
-        listenEnquiries();
-      } else {
-        document.getElementById("login-view").classList.remove("hidden");
-        document.getElementById("app-view").classList.add("hidden");
-        document.getElementById("topbar-actions").classList.add("hidden");
-      }
-    });
-
-    document.getElementById("btn-login").addEventListener("click", async () => {
-      const email = document.getElementById("login-email").value.trim();
-      const pass = document.getElementById("login-pass").value;
-      document.getElementById("login-err").textContent = "";
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-      } catch (e) {
-        document.getElementById("login-err").textContent = e.message || "Invalid login credentials.";
-      }
-    });
-
-    document.getElementById("login-pass").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") document.getElementById("btn-login").click();
-    });
-
-    document.getElementById("btn-logout").addEventListener("click", () => signOut(auth));
-
-    document.querySelectorAll(".tab").forEach((t) => {
-      t.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
-        t.classList.add("active");
-        ["inventory", "enquiries", "settings"].forEach((name) => {
-          document.getElementById(`tab-${name}`).classList.toggle("hidden", t.dataset.tab !== name);
-        });
-      });
-    });
-
-    async function loadStock() {
-      const res = await fetch(`./stock.json?t=${Date.now()}`);
-      if (res.ok) {
-        stockPayload = await res.json();
-        document.getElementById("sync-meta").textContent = `Last DoneDeal Sync: ${stockPayload.updatedAt || "Just now"}`;
-      }
-      renderLogoPreviews();
-      renderInventory();
-    }
-
-    // Logo Upload & URL handlers
-    document.getElementById("logo-file-input").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxDim = 240;
-          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          // Preserve transparency via PNG
-          stockPayload.logo = canvas.toDataURL("image/png");
-          document.getElementById("logo-url-input").value = "";
-          renderLogoPreviews();
-        };
-        img.src = ev.target.result;
+    window.saveCustomerEnquiry = async (name, phone, message) => {
+      const entry = {
+        name: name || "Website Visitor",
+        phone: phone || "Not provided",
+        message: message || "",
+        status: "New",
+        createdAt: new Date().toLocaleString("en-IE")
       };
-      reader.readAsDataURL(file);
-    });
 
-    document.getElementById("logo-url-input").addEventListener("input", (e) => {
-      stockPayload.logo = e.target.value.trim();
-      renderLogoPreviews();
-    });
+      const local = JSON.parse(localStorage.getItem("jdc_enquiries") || "[]");
+      local.unshift(entry);
+      localStorage.setItem("jdc_enquiries", JSON.stringify(local));
 
-    document.getElementById("btn-reset-logo").addEventListener("click", () => {
-      stockPayload.logo = "";
-      document.getElementById("logo-file-input").value = "";
-      document.getElementById("logo-url-input").value = "";
-      renderLogoPreviews();
-    });
+      await addDoc(collection(db, "enquiries"), entry);
+    };
+  </script>
 
-    function renderInventory() {
-      document.getElementById("count-inv").textContent = stockPayload.caravans.length;
-      const tbody = document.getElementById("inv-tbody");
-      tbody.innerHTML = stockPayload.caravans.map((c, i) => {
-        const photos = (Array.isArray(c.images) && c.images.length) ? c.images : (c.image ? [c.image] : []);
+  <script>
+    const CARAVANS = [
+      { id: 1, status: "Available", make: "Swift", title: "Swift Kudos 6 Berth Caravan", year: 2015, berth: 6, layout: "Bunk Beds", price: 15950, miro: "1265 kg", mtplm: "1435 kg", length: "7.48 m", accent: "#d96b27", description: "Spacious 6 berth family tourer with rear fixed bunk beds, side dinette, and full habitation report.", extras: ["Motor Movers", "Fixed Bunk Beds", "Truma Heating", "Habitation Report"], image: "", images: [] },
+      { id: 2, status: "Available", make: "Compass", title: "Compass Casita 554 Island Bed", year: 2018, berth: 4, layout: "Island Bed", price: 18950, miro: "1315 kg", mtplm: "1470 kg", length: "7.38 m", accent: "#1d4ed8", description: "Popular retractable island bed layout with mid washroom, Whale heating, and solar panel.", extras: ["Retractable Island Bed", "Whale Heating", "Solar Panel", "ATC Braking"], image: "", images: [] },
+      { id: 3, status: "Available", make: "Elddis", title: "Elddis Magnum 4 Berth Fixed Bed", year: 2016, berth: 4, layout: "Fixed Bed", price: 13950, miro: "1240 kg", mtplm: "1395 kg", length: "7.22 m", accent: "#0f766e", description: "Well-maintained 4 berth fixed bed with full end washroom, motor movers, and CRIS history verification.", extras: ["Motor Movers", "End Washroom", "Alloy Wheels", "CRIS Checked"], image: "", images: [] }
+    ];
+
+    function renderCaravanGraphic(item) {
+      const twin = item && item.mtplm && parseInt(item.mtplm, 10) > 1650;
+      const accent = (item && item.accent) || "#d96b27";
+      const wheels = twin
+        ? `<circle cx="235" cy="152" r="21" fill="#1e293b"/><circle cx="235" cy="152" r="10" fill="#cbd5e1"/><circle cx="285" cy="152" r="21" fill="#1e293b"/><circle cx="285" cy="152" r="10" fill="#cbd5e1"/>`
+        : `<circle cx="260" cy="152" r="22" fill="#1e293b"/><circle cx="260" cy="152" r="10" fill="#cbd5e1"/>`;
+
+      return `<svg viewBox="0 0 500 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect width="500" height="200" fill="#eef3f8"/>
+        <ellipse cx="265" cy="174" rx="190" ry="9" fill="rgba(15,37,55,0.12)"/>
+        <polygon points="48,144 105,134 105,148" fill="#64748b"/>
+        <rect x="42" y="138" width="14" height="8" rx="2" fill="#334155"/>
+        <path d="M100,148 L100,82 Q104,48 148,46 L402,46 Q432,48 436,80 L436,148 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+        <path d="M101,106 Q230,96 435,108 L435,121 Q230,109 101,119 Z" fill="${accent}"/>
+        <path d="M101,123 L435,125 L435,130 L101,128 Z" fill="#0f2537"/>
+        <path d="M112,78 Q116,56 144,54 L162,54 L152,82 L112,82 Z" fill="#1e293b"/>
+        <rect x="172" y="64" width="64" height="30" rx="5" fill="#1e293b"/>
+        <rect x="330" y="64" width="76" height="30" rx="5" fill="#1e293b"/>
+        <rect x="254" y="64" width="44" height="82" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+        <rect x="262" y="72" width="28" height="24" rx="3" fill="#1e293b"/>
+        ${wheels}
+      </svg>`;
+    }
+
+    function isValidCaravanPhoto(url) {
+      if (!url || typeof url !== "string") return false;
+      if (url.startsWith("data:image/")) return true;
+      if (/avatar|logo|icon|badge|sprite|placeholder|favicon|profile|dealer|banner|svg|1x1|pixel/i.test(url)) return false;
+      return true;
+    }
+
+    function getItemPhotos(item) {
+      const list = Array.isArray(item.images) && item.images.length ? [...item.images] : [];
+      if (item.image && !list.includes(item.image)) list.unshift(item.image);
+      return list.filter(isValidCaravanPhoto);
+    }
+
+    window.handleBrokenCardImg = function(imgEl, itemId) {
+      const item = CARAVANS.find((c) => c.id === itemId);
+      const wrapper = imgEl.parentElement;
+      imgEl.remove();
+      if (wrapper) {
+        wrapper.insertAdjacentHTML("beforeend", renderCaravanGraphic(item));
+      }
+    };
+
+    let selectedActiveCaravan = null;
+    let activeGalleryPhotos = [];
+    let activeGalleryIdx = 0;
+
+    function getFilteredStock() {
+      const make = document.getElementById("f-make").value;
+      const berth = document.getElementById("f-berth").value;
+      const layout = document.getElementById("f-layout").value;
+      const maxPrice = parseInt(document.getElementById("f-price").value, 10);
+      const sort = document.getElementById("f-sort").value;
+
+      let list = CARAVANS.filter((c) => {
+        if (make !== "ALL" && (c.make || "").toLowerCase() !== make.toLowerCase()) return false;
+        if (berth !== "ALL" && String(c.berth) !== berth) return false;
+        if (layout !== "ALL" && c.layout !== layout) return false;
+        if (c.price > maxPrice) return false;
+        return true;
+      });
+
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      if (sort === "year-desc") list.sort((a, b) => b.year - a.year);
+      return list;
+    }
+
+    function renderGrid() {
+      const list = getFilteredStock();
+      const grid = document.getElementById("stock-grid");
+      document.getElementById("results-label").textContent = `Showing ${list.length} of ${CARAVANS.length} Caravans`;
+
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; background:#fff; padding:32px; border-radius:10px; text-align:center; border:1px solid var(--border);">
+          <h4 style="color:var(--navy); margin-bottom:6px;">No exact matches for those filters</h4>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">We hold over 40 caravans on our Rhode forecourt—reset filters or WhatsApp James for incoming stock.</p>
+          <button class="btn btn-primary" onclick="resetAllFilters()">Reset All Filters</button>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((item) => {
+        const photos = getItemPhotos(item);
         const cover = photos[0] || "";
-        const thumbHtml = cover
-          ? `<div style="position:relative;width:64px;">
-               <img src="${cover}" class="thumb" alt="" />
-               <span style="position:absolute;bottom:2px;right:2px;background:rgba(15,37,55,0.85);color:#fff;font-size:9px;padding:1px 4px;border-radius:3px;">${photos.length}</span>
-             </div>`
-          : `<div class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:10px;color:#64748b;font-weight:700;">0 IMG</div>`;
-        const shortDesc = c.description ? `<div style="font-size:11px;color:var(--muted);max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.description}</div>` : "";
-        return `
-          <tr>
-            <td>${thumbHtml}</td>
-            <td>
-              <strong>${c.title}</strong>
-              <span style="font-size:11px;background:#eef3f7;padding:2px 6px;border-radius:4px;margin-left:6px;">${c.source === "manual" ? "Manual" : "DoneDeal"}</span>
-              ${shortDesc}
-            </td>
-            <td>${c.year} • ${c.berth} Berth</td>
-            <td><input type="number" value="${c.price}" onchange="updatePrice(${i}, this.value)" style="width:95px; padding:4px 6px; border:1px solid #ccc; border-radius:4px;" /></td>
-            <td>
-              <select onchange="updateStatus(${i}, this.value)" style="padding:4px 6px; border-radius:4px;">
-                <option ${c.status === "Available" ? "selected" : ""}>Available</option>
-                <option ${c.status === "Deposit Taken" ? "selected" : ""}>Deposit Taken</option>
-                <option ${c.status === "Sold" ? "selected" : ""}>Sold</option>
-              </select>
-            </td>
-            <td style="white-space:nowrap;">
-              <button class="btn btn-navy" style="padding:6px 10px;font-size:12px;" onclick="openEditModal(${i})">Photos & Desc</button>
-              <button class="btn btn-danger" style="padding:6px 10px;font-size:12px;" onclick="removeItem(${i})">Delete</button>
-            </td>
-          </tr>
-        `;
+        const mediaHtml = cover
+          ? `<img src="${cover}" alt="${item.title.replace(/"/g, "&quot;")}" loading="lazy" onerror="handleBrokenCardImg(this, ${item.id})" />`
+          : renderCaravanGraphic(item);
+
+        const photoBadge = photos.length > 1 ? `<span class="badge-photo-count">📷 ${photos.length} Photos</span>` : "";
+        const statusOverlay = item.status && item.status !== "Available"
+          ? `<div class="badge-sold-overlay">${item.status}</div>` : "";
+        const descHtml = item.description ? `<p class="card-desc">${item.description}</p>` : "";
+
+        return `<article class="card">
+          <div class="card-media" onclick="openModal(${item.id})">
+            <span class="badge-top-left">${item.year} • ${item.berth} Berth</span>
+            <span class="badge-top-right">${item.layout}</span>
+            ${photoBadge}
+            ${statusOverlay}
+            ${mediaHtml}
+          </div>
+          <div class="card-body">
+            <span class="card-make">${item.make}</span>
+            <h4 class="card-title">${item.title}</h4>
+            ${descHtml}
+            <div class="spec-strip">
+              <div><span>MIRO</span><strong>${item.miro || "On Request"}</strong></div>
+              <div><span>MTPLM</span><strong>${item.mtplm || "On Request"}</strong></div>
+              <div><span>Length</span><strong>${item.length || "On Request"}</strong></div>
+            </div>
+            <div class="extras-list">
+              ${(item.extras || []).slice(0, 3).map((ex) => `<span class="extra-tag">✓ ${ex}</span>`).join("")}
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <span>Showroom Price</span>
+                <strong>€${Number(item.price).toLocaleString()}</strong>
+              </div>
+              <button class="btn btn-navy" onclick="openModal(${item.id})">Photos & Finance</button>
+            </div>
+          </div>
+        </article>`;
       }).join("");
     }
 
-    window.updatePrice = (idx, val) => {
-      stockPayload.caravans[idx].price = parseInt(val, 10) || 0;
-      stockPayload.caravans[idx].lockedByAdmin = true;
-    };
+    function renderGalleryStage() {
+      const stage = document.getElementById("m-gallery-stage");
+      const thumbs = document.getElementById("m-gallery-thumbs");
 
-    window.updateStatus = (idx, val) => {
-      stockPayload.caravans[idx].status = val;
-      stockPayload.caravans[idx].lockedByAdmin = true;
-    };
-
-    window.removeItem = (idx) => {
-      if (!confirm("Remove this caravan from your showroom?")) return;
-      stockPayload.caravans.splice(idx, 1);
-      renderInventory();
-    };
-
-    function renderPhotoManager() {
-      const grid = document.getElementById("ed-photo-grid");
-      const ph = document.getElementById("ed-img-placeholder");
-      if (!currentPhotoList.length) {
-        grid.innerHTML = "";
-        ph.classList.remove("hidden");
+      if (!activeGalleryPhotos.length) {
+        stage.innerHTML = renderCaravanGraphic(selectedActiveCaravan);
+        thumbs.innerHTML = "";
+        thumbs.style.display = "none";
         return;
       }
-      ph.classList.add("hidden");
-      grid.innerHTML = currentPhotoList.map((src, idx) => `
-        <div class="photo-card ${idx === 0 ? "cover" : ""}">
-          <img src="${src}" alt="Photo ${idx + 1}" />
-          <div class="photo-card-bar">
-            <button type="button" style="color:${idx === 0 ? "#d96b27" : "#0f2537"};" onclick="setCoverPhoto(${idx})">${idx === 0 ? "★ Cover" : "Make Cover"}</button>
-            <button type="button" style="color:#dc2626;" onclick="deletePhoto(${idx})">✕</button>
-          </div>
-        </div>
-      `).join("");
-    }
 
-    window.setCoverPhoto = (idx) => {
-      if (idx === 0) return;
-      const [picked] = currentPhotoList.splice(idx, 1);
-      currentPhotoList.unshift(picked);
-      renderPhotoManager();
-    };
+      const currentUrl = activeGalleryPhotos[activeGalleryIdx];
+      const navBtns = activeGalleryPhotos.length > 1
+        ? `<button class="gallery-nav prev" onclick="stepGallery(-1)" aria-label="Previous photo">‹</button>
+           <button class="gallery-nav next" onclick="stepGallery(1)" aria-label="Next photo">›</button>
+           <span class="gallery-counter">${activeGalleryIdx + 1} / ${activeGalleryPhotos.length}</span>`
+        : "";
 
-    window.deletePhoto = (idx) => {
-      currentPhotoList.splice(idx, 1);
-      renderPhotoManager();
-    };
-
-    function compressFile(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const maxW = 900;
-            const scale = Math.min(1, maxW / img.width);
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", 0.78));
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    document.getElementById("ed-img-file").addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []);
-      for (const f of files) {
-        const dataUrl = await compressFile(f);
-        currentPhotoList.push(dataUrl);
-      }
-      e.target.value = "";
-      renderPhotoManager();
-    });
-
-    document.getElementById("btn-add-url").addEventListener("click", () => {
-      const url = document.getElementById("ed-img-url").value.trim();
-      if (!url) return;
-      currentPhotoList.push(url);
-      document.getElementById("ed-img-url").value = "";
-      renderPhotoManager();
-    });
-
-    document.getElementById("ed-img-clear").addEventListener("click", () => {
-      currentPhotoList = [];
-      renderPhotoManager();
-    });
-
-    window.openEditModal = (idx) => {
-      editingIndex = idx;
-      const isNew = idx === null;
-      const item = isNew
-        ? {
-            title: "",
-            make: "Swift",
-            price: 18500,
-            year: 2019,
-            berth: 4,
-            layout: "Island Bed",
-            miro: "1300 kg",
-            mtplm: "1460 kg",
-            length: "7.40 m",
-            status: "Available",
-            description: "",
-            extras: ["Habitation Report", "CRIS Checked", "32-County Delivery"],
-            image: "",
-            images: []
-          }
-        : stockPayload.caravans[idx];
-
-      currentPhotoList = (Array.isArray(item.images) && item.images.length) ? [...item.images] : (item.image ? [item.image] : []);
-
-      document.getElementById("edit-modal-title").textContent = isNew ? "Add New Caravan" : `Edit: ${item.title}`;
-      document.getElementById("ed-title").value = item.title || "";
-      document.getElementById("ed-make").value = item.make || "Swift";
-      document.getElementById("ed-price").value = item.price || 0;
-      document.getElementById("ed-year").value = item.year || 2019;
-      document.getElementById("ed-berth").value = String(item.berth || 4);
-      document.getElementById("ed-layout").value = item.layout || "Island Bed";
-      document.getElementById("ed-miro").value = item.miro || "";
-      document.getElementById("ed-mtplm").value = item.mtplm || "";
-      document.getElementById("ed-length").value = item.length || "";
-      document.getElementById("ed-status").value = item.status || "Available";
-      document.getElementById("ed-desc").value = item.description || "";
-      document.getElementById("ed-extras").value = (item.extras || []).join(", ");
-      document.getElementById("ed-img-url").value = "";
-      renderPhotoManager();
-
-      document.getElementById("edit-modal").classList.add("open");
-    };
-
-    document.getElementById("btn-add-manual").addEventListener("click", () => openEditModal(null));
-    document.getElementById("btn-close-edit").addEventListener("click", () => document.getElementById("edit-modal").classList.remove("open"));
-    document.getElementById("btn-cancel-edit").addEventListener("click", () => document.getElementById("edit-modal").classList.remove("open"));
-
-    document.getElementById("btn-save-item").addEventListener("click", () => {
-      const title = document.getElementById("ed-title").value.trim();
-      if (!title) {
-        alert("Please enter a caravan title.");
-        return;
-      }
-      const extrasRaw = document.getElementById("ed-extras").value.split(",").map(s => s.trim()).filter(Boolean);
-      const updated = {
-        ...(editingIndex !== null ? stockPayload.caravans[editingIndex] : { id: Date.now(), source: "manual" }),
-        lockedByAdmin: true,
-        title,
-        make: document.getElementById("ed-make").value,
-        price: parseInt(document.getElementById("ed-price").value, 10) || 0,
-        year: parseInt(document.getElementById("ed-year").value, 10) || 2019,
-        berth: parseInt(document.getElementById("ed-berth").value, 10) || 4,
-        layout: document.getElementById("ed-layout").value,
-        miro: document.getElementById("ed-miro").value.trim() || "On Request",
-        mtplm: document.getElementById("ed-mtplm").value.trim() || "On Request",
-        length: document.getElementById("ed-length").value.trim() || "On Request",
-        status: document.getElementById("ed-status").value,
-        description: document.getElementById("ed-desc").value.trim(),
-        extras: extrasRaw.length ? extrasRaw : ["Habitation Report", "CRIS Checked"],
-        image: currentPhotoList[0] || "",
-        images: [...currentPhotoList]
-      };
-
-      if (editingIndex === null) {
-        stockPayload.caravans.unshift(updated);
+      stage.innerHTML = `<img src="${currentUrl}" alt="Caravan photo" />${navBtns}`;
+      if (activeGalleryPhotos.length > 1) {
+        thumbs.style.display = "flex";
+        thumbs.innerHTML = activeGalleryPhotos.map((u, idx) => `<img src="${u}" class="${idx === activeGalleryIdx ? "active" : ""}" onclick="jumpGallery(${idx})" />`).join("");
       } else {
-        stockPayload.caravans[editingIndex] = updated;
+        thumbs.innerHTML = "";
+        thumbs.style.display = "none";
+      }
+    }
+
+    window.stepGallery = (delta) => {
+      if (!activeGalleryPhotos.length) return;
+      activeGalleryIdx = (activeGalleryIdx + delta + activeGalleryPhotos.length) % activeGalleryPhotos.length;
+      renderGalleryStage();
+    };
+
+    window.jumpGallery = (idx) => {
+      activeGalleryIdx = idx;
+      renderGalleryStage();
+    };
+
+    function openModal(id) {
+      const item = CARAVANS.find((c) => c.id === id);
+      if (!item) return;
+      selectedActiveCaravan = item;
+      activeGalleryPhotos = getItemPhotos(item);
+      activeGalleryIdx = 0;
+
+      document.getElementById("m-make").textContent = `${item.make} • ${item.year} • ${item.berth} Berth`;
+      document.getElementById("m-title").textContent = item.title;
+      document.getElementById("m-price").textContent = `€${Number(item.price).toLocaleString()}`;
+      renderGalleryStage();
+
+      document.getElementById("m-specs").innerHTML = `
+        <div class="spec-cell"><span>Berth</span><strong>${item.berth} Berth</strong></div>
+        <div class="spec-cell"><span>Bed Layout</span><strong>${item.layout || "Standard"}</strong></div>
+        <div class="spec-cell"><span>MIRO / MTPLM</span><strong>${item.miro || "On Request"} / ${item.mtplm || "On Request"}</strong></div>
+        <div class="spec-cell"><span>Shipping Length</span><strong>${item.length || "On Request"}</strong></div>`;
+
+      const descCard = document.getElementById("m-desc-card");
+      const descEl = document.getElementById("m-desc");
+      if (item.description) {
+        descEl.textContent = item.description;
+        descCard.style.display = "block";
+      } else {
+        descEl.textContent = "";
+        descCard.style.display = "none";
       }
 
-      document.getElementById("edit-modal").classList.remove("open");
-      renderInventory();
+      document.getElementById("m-extras").innerHTML = (item.extras || [])
+        .map((e) => `<span class="extra-tag">✓ ${e}</span>`).join("");
+
+      const depSlider = document.getElementById("m-dep");
+      depSlider.max = Math.max(2000, Math.floor(item.price * 0.6));
+      depSlider.value = Math.min(3000, parseInt(depSlider.max, 10));
+      updateFinance();
+
+      const msg = encodeURIComponent(`Hi James, I'm interested in the ${item.year} ${item.title} (€${Number(item.price).toLocaleString()}). Is it still available to view?`);
+      document.getElementById("m-wa").href = `https://wa.me/353851105010?text=${msg}`;
+      document.getElementById("m-enq-msg").textContent = "";
+      document.querySelector(".modal-scroll").scrollTop = 0;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function updateFinance() {
+      if (!selectedActiveCaravan) return;
+      const dep = parseInt(document.getElementById("m-dep").value, 10);
+      const months = parseInt(document.getElementById("m-term").value, 10);
+      document.getElementById("m-dep-val").textContent = `€${dep.toLocaleString()}`;
+      const principal = Math.max(0, selectedActiveCaravan.price - dep);
+      const apr = 0.079 / 12;
+      const monthly = principal === 0 ? 0 : Math.round((principal * apr) / (1 - Math.pow(1 + apr, -months)));
+      document.getElementById("m-monthly").textContent = `€${monthly.toLocaleString()} / mo`;
+    }
+
+    function resetAllFilters() {
+      document.getElementById("f-make").value = "ALL";
+      document.getElementById("f-berth").value = "ALL";
+      document.getElementById("f-layout").value = "ALL";
+      document.getElementById("f-price").value = "99999";
+      document.getElementById("f-sort").value = "featured";
+      document.querySelectorAll(".berth-tile").forEach((t) => t.classList.toggle("active", t.dataset.berth === "ALL"));
+      document.querySelectorAll(".brand-chip").forEach((c) => c.classList.toggle("active", c.dataset.make === "ALL"));
+      renderGrid();
+    }
+
+    ["f-make", "f-berth", "f-layout", "f-price", "f-sort"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", () => {
+        if (id === "f-berth") {
+          const val = document.getElementById("f-berth").value;
+          document.querySelectorAll(".berth-tile").forEach((t) => t.classList.toggle("active", t.dataset.berth === val));
+        }
+        if (id === "f-make") {
+          const val = document.getElementById("f-make").value;
+          document.querySelectorAll(".brand-chip").forEach((c) => c.classList.toggle("active", c.dataset.make === val));
+        }
+        renderGrid();
+      });
     });
 
-    document.getElementById("gh-owner").value = localStorage.getItem("gh_owner") || "";
-    document.getElementById("gh-repo").value = localStorage.getItem("gh_repo") || "";
-    document.getElementById("gh-token").value = localStorage.getItem("gh_token") || "";
-
-    document.getElementById("btn-save-gh").addEventListener("click", () => {
-      localStorage.setItem("gh_owner", document.getElementById("gh-owner").value.trim());
-      localStorage.setItem("gh_repo", document.getElementById("gh-repo").value.trim());
-      localStorage.setItem("gh_token", document.getElementById("gh-token").value.trim());
-      alert("GitHub connection saved.");
+    document.querySelectorAll(".berth-tile").forEach((tile) => {
+      tile.addEventListener("click", () => {
+        document.getElementById("f-berth").value = tile.dataset.berth;
+        document.querySelectorAll(".berth-tile").forEach((t) => t.classList.remove("active"));
+        tile.classList.add("active");
+        renderGrid();
+      });
     });
 
-    async function publishToGitHub() {
-      const owner = localStorage.getItem("gh_owner");
-      const repo = localStorage.getItem("gh_repo");
-      const token = localStorage.getItem("gh_token");
-      if (!owner || !repo || !token) {
-        alert("Please enter your GitHub Owner, Repo, and Token in the Settings tab first.");
+    document.querySelectorAll(".brand-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.getElementById("f-make").value = chip.dataset.make;
+        document.querySelectorAll(".brand-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        renderGrid();
+      });
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", resetAllFilters);
+    document.getElementById("m-close").addEventListener("click", () => document.getElementById("modal").classList.remove("open"));
+    document.getElementById("modal").addEventListener("click", (e) => { if (e.target.id === "modal") document.getElementById("modal").classList.remove("open"); });
+    document.getElementById("m-dep").addEventListener("input", updateFinance);
+    document.getElementById("m-term").addEventListener("change", updateFinance);
+
+    document.getElementById("btn-submit-enq").addEventListener("click", async () => {
+      const name = document.getElementById("enq-name").value.trim();
+      const phone = document.getElementById("enq-phone").value.trim();
+      const msg = document.getElementById("enq-msg").value.trim();
+      if (!name || !phone) {
+        document.getElementById("enq-status").textContent = "Please enter your name and phone number.";
         return;
       }
-      stockPayload.count = stockPayload.caravans.length;
-      stockPayload.updatedAt = new Date().toISOString();
+      if (window.saveCustomerEnquiry) await window.saveCustomerEnquiry(name, phone, msg);
+      document.getElementById("enq-status").textContent = "Thank you! Your enquiry has been sent to James Delaney Caravans.";
+      document.getElementById("enq-name").value = "";
+      document.getElementById("enq-phone").value = "";
+      document.getElementById("enq-msg").value = "";
+    });
 
-      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/stock.json`;
-      const existing = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } }).then(r => r.json());
-      const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(stockPayload, null, 2))));
+    document.getElementById("btn-px-wa").addEventListener("click", () => {
+      const name = document.getElementById("enq-name").value.trim();
+      const msg = document.getElementById("enq-msg").value.trim() || "I'd like to enquire about stock / part-exchange.";
+      window.open(`https://wa.me/353851105010?text=${encodeURIComponent(`Hi James, ${name ? "my name is " + name + ". " : ""}${msg}`)}`, "_blank");
+    });
 
-      const res = await fetch(apiUrl, {
-        method: "PUT",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          message: "Admin panel stock & logo update",
-          content: contentB64,
-          sha: existing.sha
-        })
-      });
-      alert(res.ok ? "Published! Live site will update in ~30 seconds." : "Publish failed—check GitHub token permissions.");
+    document.getElementById("m-enq-submit").addEventListener("click", async () => {
+      const name = document.getElementById("m-enq-name").value.trim();
+      const phone = document.getElementById("m-enq-phone").value.trim();
+      if (!name || !phone) {
+        document.getElementById("m-enq-msg").textContent = "Enter name & phone number.";
+        return;
+      }
+      const note = selectedActiveCaravan ? `Enquiry about ${selectedActiveCaravan.title} (€${selectedActiveCaravan.price})` : "General Enquiry";
+      if (window.saveCustomerEnquiry) await window.saveCustomerEnquiry(name, phone, note);
+      document.getElementById("m-enq-msg").textContent = "Sent! James will be in touch shortly.";
+    });
+
+    document.getElementById("btn-copy-eircode").addEventListener("click", (e) => {
+      navigator.clipboard?.writeText("R35 RX27");
+      e.target.textContent = "Copied: R35 RX27 ✓";
+      setTimeout(() => (e.target.textContent = "Copy Eircode: R35 RX27"), 2200);
+    });
+
+    async function syncLiveStock() {
+      try {
+        const res = await fetch(`./stock.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.logo) {
+          document.getElementById("site-logo-slot").innerHTML = `<img src="${data.logo}" alt="James Delaney Caravans" />`;
+        }
+        if (Array.isArray(data.caravans) && data.caravans.length > 0) {
+          CARAVANS.splice(0, CARAVANS.length, ...data.caravans);
+          document.getElementById("stock-count-top").textContent = `${data.count} Caravans In Stock`;
+          renderGrid();
+        }
+      } catch (_) {}
     }
 
-    document.getElementById("btn-publish-github").addEventListener("click", publishToGitHub);
-    document.getElementById("btn-publish-logo").addEventListener("click", publishToGitHub);
-
-    function listenEnquiries() {
-      const q = query(collection(db, "enquiries"), orderBy("createdAt", "desc"));
-      onSnapshot(q, (snap) => {
-        document.getElementById("count-enq").textContent = snap.size;
-        const tbody = document.getElementById("enq-tbody");
-        tbody.innerHTML = snap.docs.map((d) => {
-          const item = d.data();
-          const phoneClean = (item.phone || "").replace(/[^\d+]/g, "");
-          return `
-            <tr>
-              <td>${item.createdAt || "Today"}</td>
-              <td><strong>${item.name || "Customer"}</strong></td>
-              <td><a href="tel:${phoneClean}">${item.phone || "-"}</a></td>
-              <td>${item.message || ""}</td>
-              <td>
-                <select onchange="markEnquiry('${d.id}', this.value)">
-                  <option ${item.status === "New" ? "selected" : ""}>New</option>
-                  <option ${item.status === "Contacted" ? "selected" : ""}>Contacted</option>
-                  <option ${item.status === "Closed" ? "selected" : ""}>Closed</option>
-                </select>
-              </td>
-              <td>
-                <a class="btn btn-green" target="_blank" href="https://wa.me/${phoneClean.replace(/^0/, "353")}?text=${encodeURIComponent("Hi " + (item.name || "") + ", James Delaney Caravans here following up on your enquiry.")}">WhatsApp</a>
-              </td>
-            </tr>
-          `;
-        }).join("");
-      });
-    }
-
-    window.markEnquiry = async (id, status) => {
-      await updateDoc(doc(db, "enquiries", id), { status });
-    };
+    renderGrid();
+    syncLiveStock();
   </script>
 </body>
 </html>
