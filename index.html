@@ -110,10 +110,11 @@
     .stock-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform 0.18s ease, box-shadow 0.18s ease; }
     .card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(15,37,55,0.13); }
-    .card-media { position: relative; background: linear-gradient(180deg, #e8eef4 0%, #f8fafc 100%); height: 200px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); overflow: hidden; }
+    .card-media { position: relative; background: linear-gradient(180deg, #e8eef4 0%, #f8fafc 100%); height: 210px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); overflow: hidden; cursor: pointer; }
     .card-media img { width: 100%; height: 100%; object-fit: cover; }
     .badge-top-left { position: absolute; top: 10px; left: 10px; background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 4px; z-index: 2; }
     .badge-top-right { position: absolute; top: 10px; right: 10px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 4px; z-index: 2; }
+    .badge-photo-count { position: absolute; bottom: 10px; right: 10px; background: rgba(9,23,36,0.82); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 4px; z-index: 2; }
     .badge-sold-overlay { position: absolute; inset: 0; background: rgba(9,23,36,0.68); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; letter-spacing: 1px; text-transform: uppercase; z-index: 3; }
 
     .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
@@ -141,14 +142,23 @@
     .panel p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
 
-    /* Modal */
+    /* Modal & Photo Gallery */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(9,23,36,0.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: var(--surface); width: 100%; max-width: 780px; max-height: 92vh; overflow-y: auto; border-radius: 12px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+    .modal { background: var(--surface); width: 100%; max-width: 840px; max-height: 92vh; overflow-y: auto; border-radius: 12px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
     .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
     .close-btn { background: #eef2f6; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; font-weight: 700; cursor: pointer; color: var(--navy); }
-    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .modal-desc { font-size: 13px; color: var(--text); background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin: 10px 0; white-space: pre-line; }
+    .modal-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+    .gallery-stage { position: relative; background: #091724; border-radius: 8px; height: 250px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 8px; }
+    .gallery-stage img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(9,23,36,0.78); color: #fff; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; cursor: pointer; z-index: 5; }
+    .gallery-nav.prev { left: 8px; }
+    .gallery-nav.next { right: 8px; }
+    .gallery-counter { position: absolute; bottom: 8px; right: 10px; background: rgba(9,23,36,0.78); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .gallery-thumbs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .gallery-thumbs img { width: 58px; height: 42px; object-fit: cover; border-radius: 5px; cursor: pointer; border: 2px solid transparent; opacity: 0.72; flex-shrink: 0; }
+    .gallery-thumbs img.active { border-color: var(--accent); opacity: 1; }
+    .modal-desc { font-size: 13px; color: var(--text); background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin: 10px 0; white-space: pre-line; max-height: 150px; overflow-y: auto; }
     .finance-box { background: #f4f7fa; border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-top: 12px; }
     .finance-result { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
 
@@ -297,7 +307,7 @@
       <div class="section-head">
         <div>
           <h3>Shop By Berth & Layout</h3>
-          <p>Tap a category below or filter by manufacturer to view specs, weights, and Euro pricing</p>
+          <p>Tap any caravan card to view its full photo gallery, specs, weights, and Euro pricing</p>
         </div>
         <select id="f-sort" style="height:38px; padding:0 12px; border-radius:6px; border:1px solid var(--border); font-weight:600; font-size:13px;">
           <option value="featured">Sort: Featured Stock</option>
@@ -441,7 +451,8 @@
 
       <div class="modal-grid">
         <div>
-          <div id="m-media" style="background:#eef3f7; border-radius:8px; height:210px; display:flex; align-items:center; justify-content:center; overflow:hidden; margin-bottom:12px;"></div>
+          <div class="gallery-stage" id="m-gallery-stage"></div>
+          <div class="gallery-thumbs" id="m-gallery-thumbs"></div>
           <div class="spec-strip" id="m-specs"></div>
           <div id="m-desc" class="modal-desc hidden"></div>
           <div id="m-extras" class="extras-list"></div>
@@ -526,18 +537,12 @@
 
   <script>
     const CARAVANS = [
-      { id: 1, status: "Available", make: "Swift", title: "Swift Kudos 6 Berth Caravan", year: 2015, berth: 6, layout: "Bunk Beds", price: 15950, miro: "1265 kg", mtplm: "1435 kg", length: "7.48 m", accent: "#d96b27", description: "Spacious 6 berth family tourer with rear fixed bunk beds, side dinette, and full habitation report.", extras: ["Motor Movers", "Fixed Bunk Beds", "Truma Heating", "Habitation Report"], image: "" },
-      { id: 2, status: "Available", make: "Compass", title: "Compass Casita 554 Island Bed", year: 2018, berth: 4, layout: "Island Bed", price: 18950, miro: "1315 kg", mtplm: "1470 kg", length: "7.38 m", accent: "#1d4ed8", description: "Popular retractable island bed layout with mid washroom, Whale heating, and solar panel.", extras: ["Retractable Island Bed", "Whale Heating", "Solar Panel", "ATC Braking"], image: "" },
-      { id: 3, status: "Available", make: "Elddis", title: "Elddis Magnum 4 Berth Fixed Bed", year: 2016, berth: 4, layout: "Fixed Bed", price: 13950, miro: "1240 kg", mtplm: "1395 kg", length: "7.22 m", accent: "#0f766e", description: "Well-maintained 4 berth fixed bed with full end washroom, motor movers, and CRIS history verification.", extras: ["Motor Movers", "End Washroom", "Alloy Wheels", "CRIS Checked"], image: "" },
-      { id: 4, status: "Available", make: "Adria", title: "Adria Altea 552 UP Trend 8ft Wide", year: 2019, berth: 4, layout: "Island Bed", price: 16950, miro: "1280 kg", mtplm: "1500 kg", length: "7.60 m", accent: "#b45309", description: "Modern 8ft wide continental tourer featuring panoramic sky roof and generous living space.", extras: ["8ft Wide Body", "Panoramic Sky Roof", "Island Bed", "LED Mood Lighting"], image: "" },
-      { id: 5, status: "Available", make: "Swift", title: "Swift Freestyle SE 4 Berth", year: 2018, berth: 4, layout: "Fixed Bed", price: 17950, miro: "1290 kg", mtplm: "1450 kg", length: "7.35 m", accent: "#dc2626", description: "Dealer special edition with SMART timberless construction, solar panel, and motor movers.", extras: ["Solar Panel", "Motor Movers", "SMART Construction", "External BBQ Point"], image: "" },
-      { id: 6, status: "Available", make: "Coachman", title: "Coachman Vision 462 2 Berth", year: 2015, berth: 2, layout: "End Bathroom", price: 11950, miro: "1155 kg", mtplm: "1285 kg", length: "6.32 m", accent: "#1e3a8a", description: "Lightweight 2 berth tourer with large rear washroom and motor movers—easy to tow with most family cars.", extras: ["Lightweight Tow", "Large End Washroom", "Motor Movers", "Full Oven & Grill"], image: "" },
-      { id: 7, status: "Available", make: "Elddis", title: "Elddis Avante 554 Osprey", year: 2021, berth: 4, layout: "Island Bed", price: 23750, miro: "1320 kg", mtplm: "1475 kg", length: "7.42 m", accent: "#047857", description: "Late-model transverse island bed caravan with SoLiD construction and ATC trailer stability.", extras: ["Transverse Island Bed", "SoLiD Construction", "Solar Panel", "ATC Stability"], image: "" },
-      { id: 8, status: "Available", make: "Bailey", title: "Bailey Pegasus GT70 Genoa 2 Berth", year: 2017, berth: 2, layout: "End Bathroom", price: 14950, miro: "1185 kg", mtplm: "1310 kg", length: "6.48 m", accent: "#7c2d12", description: "Alu-Tech bodyshell 2 berth with signature front vertical skylight and full habitation check.", extras: ["Alu-Tech Body", "Vertical Skylight", "Motor Movers", "Full Habitation Check"], image: "" },
-      { id: 9, status: "Available", make: "Bailey", title: "Bailey Pegasus Brindisi 4 Berth", year: 2018, berth: 4, layout: "Island Bed", price: 16950, miro: "1295 kg", mtplm: "1450 kg", length: "7.37 m", accent: "#0369a1", description: "Transverse island bed 4 berth with rear washroom and Truma Combi heating.", extras: ["Transverse Island Bed", "Truma Combi", "Alloy Wheels", "Tracker Fitted"], image: "" },
-      { id: 10, status: "Available", make: "Coachman", title: "Coachman VIP 575/4 Luxury", year: 2017, berth: 4, layout: "Island Bed", price: 16495, miro: "1410 kg", mtplm: "1565 kg", length: "7.45 m", accent: "#3730a3", description: "Flagship Coachman VIP specification featuring Alde wet central heating and luxury soft furnishings.", extras: ["Alde Wet Heating", "Retractable Island Bed", "Heavy-Duty Corner Steadies", "Solar Panel"], image: "" },
-      { id: 11, status: "Available", make: "Swift", title: "Swift Sprite Major 6 Berth", year: 2020, berth: 6, layout: "Bunk Beds", price: 22250, miro: "1305 kg", mtplm: "1485 kg", length: "7.54 m", accent: "#c2410c", description: "2020 6 berth family favourite with rear fixed bunks, side dinette, and panoramic front sunroof.", extras: ["Rear Fixed Bunks", "Side Dinette", "Panoramic Sunroof", "SMART Timberless Frame"], image: "" },
-      { id: 12, status: "Available", make: "Swift", title: "Swift Challenger 6 Berth 8ft Wide Twin Axle", year: 2022, berth: 6, layout: "Island Bed", price: 34950, miro: "1645 kg", mtplm: "1840 kg", length: "7.98 m", accent: "#0f2537", description: "Flagship 8ft wide twin-axle tourer with Alde heating and all-wheel motor movers.", extras: ["8ft Wide Twin Axle", "Alde Heating", "All-Wheel Motor Movers", "Flagship Spec"], image: "" }
+      { id: 1, status: "Available", make: "Swift", title: "Swift Kudos 6 Berth Caravan", year: 2015, berth: 6, layout: "Bunk Beds", price: 15950, miro: "1265 kg", mtplm: "1435 kg", length: "7.48 m", accent: "#d96b27", description: "Spacious 6 berth family tourer with rear fixed bunk beds, side dinette, and full habitation report.", extras: ["Motor Movers", "Fixed Bunk Beds", "Truma Heating", "Habitation Report"], image: "", images: [] },
+      { id: 2, status: "Available", make: "Compass", title: "Compass Casita 554 Island Bed", year: 2018, berth: 4, layout: "Island Bed", price: 18950, miro: "1315 kg", mtplm: "1470 kg", length: "7.38 m", accent: "#1d4ed8", description: "Popular retractable island bed layout with mid washroom, Whale heating, and solar panel.", extras: ["Retractable Island Bed", "Whale Heating", "Solar Panel", "ATC Braking"], image: "", images: [] },
+      { id: 3, status: "Available", make: "Elddis", title: "Elddis Magnum 4 Berth Fixed Bed", year: 2016, berth: 4, layout: "Fixed Bed", price: 13950, miro: "1240 kg", mtplm: "1395 kg", length: "7.22 m", accent: "#0f766e", description: "Well-maintained 4 berth fixed bed with full end washroom, motor movers, and CRIS history verification.", extras: ["Motor Movers", "End Washroom", "Alloy Wheels", "CRIS Checked"], image: "", images: [] },
+      { id: 4, status: "Available", make: "Adria", title: "Adria Altea 552 UP Trend 8ft Wide", year: 2019, berth: 4, layout: "Island Bed", price: 16950, miro: "1280 kg", mtplm: "1500 kg", length: "7.60 m", accent: "#b45309", description: "Modern 8ft wide continental tourer featuring panoramic sky roof and generous living space.", extras: ["8ft Wide Body", "Panoramic Sky Roof", "Island Bed", "LED Mood Lighting"], image: "", images: [] },
+      { id: 5, status: "Available", make: "Swift", title: "Swift Freestyle SE 4 Berth", year: 2018, berth: 4, layout: "Fixed Bed", price: 17950, miro: "1290 kg", mtplm: "1450 kg", length: "7.35 m", accent: "#dc2626", description: "Dealer special edition with SMART timberless construction, solar panel, and motor movers.", extras: ["Solar Panel", "Motor Movers", "SMART Construction", "External BBQ Point"], image: "", images: [] },
+      { id: 6, status: "Available", make: "Coachman", title: "Coachman Vision 462 2 Berth", year: 2015, berth: 2, layout: "End Bathroom", price: 11950, miro: "1155 kg", mtplm: "1285 kg", length: "6.32 m", accent: "#1e3a8a", description: "Lightweight 2 berth tourer with large rear washroom and motor movers—easy to tow with most family cars.", extras: ["Lightweight Tow", "Large End Washroom", "Motor Movers", "Full Oven & Grill"], image: "", images: [] }
     ];
 
     function renderCaravanGraphic(item) {
@@ -564,7 +569,15 @@
       </svg>`;
     }
 
+    function getItemPhotos(item) {
+      const list = Array.isArray(item.images) && item.images.length ? [...item.images] : [];
+      if (item.image && !list.includes(item.image)) list.unshift(item.image);
+      return list.filter(Boolean);
+    }
+
     let selectedActiveCaravan = null;
+    let activeGalleryPhotos = [];
+    let activeGalleryIdx = 0;
 
     function getFilteredStock() {
       const make = document.getElementById("f-make").value;
@@ -602,19 +615,22 @@
       }
 
       grid.innerHTML = list.map((item) => {
-        const mediaHtml = item.image
-          ? `<img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.outerHTML = \`${renderCaravanGraphic(item).replace(/`/g, "\`")}\`" />`
+        const photos = getItemPhotos(item);
+        const cover = photos[0] || "";
+        const mediaHtml = cover
+          ? `<img src="${cover}" alt="${item.title}" loading="lazy" onerror="this.outerHTML = \`${renderCaravanGraphic(item).replace(/`/g, "\`")}\`" />`
           : renderCaravanGraphic(item);
 
+        const photoBadge = photos.length > 1 ? `<span class="badge-photo-count">📷 ${photos.length} Photos</span>` : "";
         const statusOverlay = item.status && item.status !== "Available"
           ? `<div class="badge-sold-overlay">${item.status}</div>` : "";
-
         const descHtml = item.description ? `<p class="card-desc">${item.description}</p>` : "";
 
         return `<article class="card">
-          <div class="card-media">
+          <div class="card-media" onclick="openModal(${item.id})">
             <span class="badge-top-left">${item.year} • ${item.berth} Berth</span>
             <span class="badge-top-right">${item.layout}</span>
+            ${photoBadge}
             ${statusOverlay}
             ${mediaHtml}
           </div>
@@ -635,24 +651,58 @@
                 <span>Showroom Price</span>
                 <strong>€${Number(item.price).toLocaleString()}</strong>
               </div>
-              <button class="btn btn-navy" onclick="openModal(${item.id})">Details & Finance</button>
+              <button class="btn btn-navy" onclick="openModal(${item.id})">Photos & Finance</button>
             </div>
           </div>
         </article>`;
       }).join("");
     }
 
+    function renderGalleryStage() {
+      const stage = document.getElementById("m-gallery-stage");
+      const thumbs = document.getElementById("m-gallery-thumbs");
+
+      if (!activeGalleryPhotos.length) {
+        stage.innerHTML = renderCaravanGraphic(selectedActiveCaravan);
+        thumbs.innerHTML = "";
+        return;
+      }
+
+      const currentUrl = activeGalleryPhotos[activeGalleryIdx];
+      const navBtns = activeGalleryPhotos.length > 1
+        ? `<button class="gallery-nav prev" onclick="stepGallery(-1)">‹</button>
+           <button class="gallery-nav next" onclick="stepGallery(1)">›</button>
+           <span class="gallery-counter">${activeGalleryIdx + 1} / ${activeGalleryPhotos.length}</span>`
+        : "";
+
+      stage.innerHTML = `<img src="${currentUrl}" alt="${selectedActiveCaravan.title}" />${navBtns}`;
+      thumbs.innerHTML = activeGalleryPhotos.length > 1
+        ? activeGalleryPhotos.map((u, idx) => `<img src="${u}" class="${idx === activeGalleryIdx ? "active" : ""}" onclick="jumpGallery(${idx})" />`).join("")
+        : "";
+    }
+
+    window.stepGallery = (delta) => {
+      if (!activeGalleryPhotos.length) return;
+      activeGalleryIdx = (activeGalleryIdx + delta + activeGalleryPhotos.length) % activeGalleryPhotos.length;
+      renderGalleryStage();
+    };
+
+    window.jumpGallery = (idx) => {
+      activeGalleryIdx = idx;
+      renderGalleryStage();
+    };
+
     function openModal(id) {
       const item = CARAVANS.find((c) => c.id === id);
       if (!item) return;
       selectedActiveCaravan = item;
+      activeGalleryPhotos = getItemPhotos(item);
+      activeGalleryIdx = 0;
 
       document.getElementById("m-make").textContent = `${item.make} • ${item.year} Model`;
       document.getElementById("m-title").textContent = item.title;
       document.getElementById("m-price").textContent = `€${Number(item.price).toLocaleString()}`;
-      document.getElementById("m-media").innerHTML = item.image
-        ? `<img src="${item.image}" style="width:100%; height:100%; object-fit:cover;" />`
-        : renderCaravanGraphic(item);
+      renderGalleryStage();
 
       document.getElementById("m-specs").innerHTML = `
         <div><span>Berth</span><strong>${item.berth} Berth</strong></div>
