@@ -227,7 +227,7 @@
 
   <header>
     <div class="container header-inner">
-      <a href="./index.html" class="brand">
+      <a href="index.html" class="brand">
         <div class="brand-mark" id="site-logo-slot">
           <svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
             <rect width="64" height="64" rx="12" fill="#1d4a39" stroke="#e5cfa8" stroke-width="2"/>
@@ -244,11 +244,11 @@
       </a>
 
       <nav class="nav-links">
-        <a href="./index.html#stock">Caravans For Sale</a>
-        <a href="./blogs.html" class="active">Touring Blogs</a>
-        <a href="./index.html#assurance">Our Promise</a>
-        <a href="./index.html#part-exchange">Enquiry & Trade-In</a>
-        <a href="./admin.html" style="color:var(--sandstone);">Dealer Login</a>
+        <a href="index.html#stock">Caravans For Sale</a>
+        <a href="blogs.html" class="active">Touring Blogs</a>
+        <a href="index.html#assurance">Our Promise</a>
+        <a href="index.html#part-exchange">Enquiry & Trade-In</a>
+        <a href="admin.html" style="color:var(--sandstone);">Dealer Login</a>
       </nav>
 
       <div class="header-ctas">
@@ -260,12 +260,12 @@
     </div>
 
     <div class="mobile-drawer" id="mobile-drawer">
-      <a href="./index.html#stock">Browse Caravans For Sale</a>
-      <a href="./blogs.html">Touring Blogs & Guides</a>
-      <a href="./index.html#assurance">Showroom Promise</a>
-      <a href="./index.html#part-exchange">Part-Exchange & Contact</a>
+      <a href="index.html#stock">Browse Caravans For Sale</a>
+      <a href="blogs.html">Touring Blogs & Guides</a>
+      <a href="index.html#assurance">Showroom Promise</a>
+      <a href="index.html#part-exchange">Part-Exchange & Contact</a>
       <a href="tel:0851105010">Call 085 110 5010</a>
-      <a href="./admin.html" style="color:var(--sandstone);">Dealer Admin Login</a>
+      <a href="admin.html" style="color:var(--sandstone);">Dealer Admin Login</a>
     </div>
   </header>
 
@@ -274,19 +274,13 @@
       <span>Ireland Touring & Ownership Advice</span>
       <h2>Touring Blogs & Buyer Guides</h2>
       <p>Routes across the Wild Atlantic Way, Irish towing licence weights explained, seasonal maintenance tips, and layout guides from our Co. Offaly showroom.</p>
-      <a href="./index.html#stock" class="btn btn-sand">← Back to Live Caravan Stock</a>
+      <a href="index.html#stock" class="btn btn-sand">← Back to Live Caravan Stock</a>
     </div>
   </section>
 
   <div class="container">
     <div class="filter-bar">
-      <div class="cat-chips" id="cat-chips">
-        <button class="cat-chip active" data-cat="ALL">All Articles</button>
-        <button class="cat-chip" data-cat="Irish Touring Routes">Irish Touring Routes</button>
-        <button class="cat-chip" data-cat="Towing & Licences">Towing & Licences</button>
-        <button class="cat-chip" data-cat="Buyer Checklist">Buyer Checklist</button>
-        <button class="cat-chip" data-cat="Caravan Care">Caravan Care</button>
-      </div>
+      <div class="cat-chips" id="cat-chips"></div>
       <input type="search" id="blog-search" class="search-input" placeholder="Search articles..." />
     </div>
 
@@ -302,10 +296,10 @@
         </div>
         <div>
           <h5>Quick Links</h5>
-          <p><a href="./index.html#stock">Caravans For Sale</a></p>
-          <p><a href="./blogs.html">Touring Blogs & Guides</a></p>
-          <p><a href="./index.html#part-exchange">Part-Exchange Valuation</a></p>
-          <p><a href="./admin.html">Dealer Login</a></p>
+          <p><a href="index.html#stock">Caravans For Sale</a></p>
+          <p><a href="blogs.html">Touring Blogs & Guides</a></p>
+          <p><a href="index.html#part-exchange">Part-Exchange Valuation</a></p>
+          <p><a href="admin.html">Dealer Login</a></p>
         </div>
         <div>
           <h5>Direct Contact</h5>
@@ -334,7 +328,7 @@
         <img id="bm-img" src="" alt="" style="width:100%; max-height:300px; object-fit:cover; border-radius:10px; margin-bottom:16px; display:none;" />
         <div id="bm-body" class="article-body"></div>
         <div style="margin-top:20px; padding-top:14px; border-top:1px solid var(--border); display:flex; gap:10px; flex-wrap:wrap;">
-          <a href="./index.html#stock" class="btn btn-emerald">Browse Caravans For Sale</a>
+          <a href="index.html#stock" class="btn btn-emerald">Browse Caravans For Sale</a>
           <a href="https://wa.me/353851105010?text=Hi%20James%2C%20I%20was%20reading%20your%20touring%20blog%20and%20have%20a%20question." target="_blank" class="btn btn-whatsapp">Ask James on WhatsApp</a>
         </div>
       </div>
@@ -345,6 +339,13 @@
     document.getElementById("btn-menu-toggle").addEventListener("click", () => {
       document.getElementById("mobile-drawer").classList.toggle("open");
     });
+
+    const DEFAULT_BLOG_CATEGORIES = [
+      "Irish Touring Routes",
+      "Towing & Licences",
+      "Buyer Checklist",
+      "Caravan Care"
+    ];
 
     const DEFAULT_BLOGS = [
       {
@@ -377,7 +378,28 @@
     ];
 
     let allBlogs = [...DEFAULT_BLOGS];
+    let blogCategories = [...DEFAULT_BLOG_CATEGORIES];
     let selectedCategory = "ALL";
+
+    function renderCategoryChips() {
+      const merged = Array.from(new Set([
+        ...blogCategories,
+        ...allBlogs.map((b) => b.tag).filter(Boolean)
+      ]));
+      const wrap = document.getElementById("cat-chips");
+      wrap.innerHTML = [
+        `<button class="cat-chip ${selectedCategory === "ALL" ? "active" : ""}" data-cat="ALL">All Articles</button>`,
+        ...merged.map((cat) => `<button class="cat-chip ${selectedCategory === cat ? "active" : ""}" data-cat="${cat.replace(/"/g, "&quot;")}">${cat}</button>`)
+      ].join("");
+
+      wrap.querySelectorAll(".cat-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          selectedCategory = chip.dataset.cat;
+          renderCategoryChips();
+          renderBlogs();
+        });
+      });
+    }
 
     function renderBlogs() {
       const term = document.getElementById("blog-search").value.trim().toLowerCase();
@@ -439,15 +461,6 @@
       if (e.target.id === "blog-modal") document.getElementById("blog-modal").classList.remove("open");
     });
 
-    document.querySelectorAll(".cat-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        selectedCategory = chip.dataset.cat;
-        document.querySelectorAll(".cat-chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        renderBlogs();
-      });
-    });
-
     document.getElementById("blog-search").addEventListener("input", renderBlogs);
 
     async function loadLiveBlogs() {
@@ -458,13 +471,18 @@
         if (data.logo) {
           document.getElementById("site-logo-slot").innerHTML = `<img src="${data.logo}" alt="James Delaney Caravans" />`;
         }
+        if (Array.isArray(data.blogCategories) && data.blogCategories.length > 0) {
+          blogCategories = data.blogCategories;
+        }
         if (Array.isArray(data.blogs) && data.blogs.length > 0) {
           allBlogs = data.blogs;
-          renderBlogs();
         }
+        renderCategoryChips();
+        renderBlogs();
       } catch (_) {}
     }
 
+    renderCategoryChips();
     renderBlogs();
     loadLiveBlogs();
   </script>
