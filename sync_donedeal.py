@@ -58,11 +58,17 @@ def clean_price(raw: str) -> int:
 
 
 def extract_gallery_images(page) -> list[str]:
-    """Collects all high-resolution DoneDeal gallery images for the open advert."""
+    """Collects only real full-size caravan gallery photos (skipping dealer logos & icons)."""
     urls = page.evaluate("""() => {
         const found = new Set();
-        // 1. Check all img tags and srcsets
+        const isJunk = (u) => /avatar|logo|icon|badge|sprite|placeholder|profile|dealer|banner|svg|1x1|pixel/i.test(u);
+
         document.querySelectorAll('img').forEach(img => {
+            // Skip tiny UI icons and dealer logos
+            const w = img.naturalWidth || img.width || 0;
+            const h = img.naturalHeight || img.height || 0;
+            if ((w > 0 && w < 220) || (h > 0 && h < 150)) return;
+
             const candidates = [img.currentSrc, img.src, img.getAttribute('data-src')];
             const srcset = img.getAttribute('srcset');
             if (srcset) {
@@ -72,25 +78,22 @@ def extract_gallery_images(page) -> list[str]:
                 });
             }
             candidates.forEach(u => {
-                if (!u || !u.startsWith('http')) return;
+                if (!u || !u.startsWith('http') || isJunk(u)) return;
                 if (u.includes('donedeal') || u.includes('dd-cdn') || u.includes('cloudfront') || u.includes('s3')) {
-                    if (!/avatar|logo|icon|badge|sprite|placeholder/i.test(u)) {
-                        // Upgrade thumbnail sizes to full resolution if present
-                        const hiRes = u.replace(/\/(thumb|small|medium|card)\//gi, '/large/')
-                                       .replace(/(_thumb|_small|_medium)(\.[a-z]+)$/i, '$2');
-                        found.add(hiRes);
-                    }
+                    const hiRes = u.replace(/\/(thumb|small|medium|card)\//gi, '/large/')
+                                   .replace(/(_thumb|_small|_medium)(\.[a-z]+)$/i, '$2');
+                    found.add(hiRes);
                 }
             });
         });
 
-        // 2. Check embedded JSON / Next.js state for full photo arrays
+        // Parse embedded photo URLs from page JSON, excluding dealer/profile paths
         document.querySelectorAll('script').forEach(s => {
             const txt = s.textContent || '';
-            const matches = txt.match(/https?:\\/\\/[^"'\\s<>]+\\.(?:jpg|jpeg|png|webp)(?:\\?[^"'\\s<>]*)?/gi);
+            const matches = txt.match(/https?:\\/\\/[^"'\\s<>]+\\.(?:jpg|jpeg|webp)(?:\\?[^"'\\s<>]*)?/gi);
             if (matches) {
                 matches.forEach(m => {
-                    if (!/avatar|logo|icon|badge|sprite|placeholder/i.test(m)) {
+                    if (!isJunk(m) && (m.includes('donedeal') || m.includes('dd-cdn') || m.includes('cloudfront'))) {
                         found.add(m);
                     }
                 });
@@ -99,7 +102,6 @@ def extract_gallery_images(page) -> list[str]:
         return Array.from(found);
     }""")
 
-    # Deduplicate while preserving order
     unique = []
     seen_base = set()
     for u in urls:
@@ -128,7 +130,6 @@ def scrape_donedeal():
         page.goto(DEALER_URL, wait_until="networkidle", timeout=60000)
         time.sleep(3)
 
-        # Accept cookie banner if present
         for btn_text in ["Accept All", "Accept", "Agree"]:
             try:
                 page.get_by_role("button", name=re.compile(btn_text, re.I)).first.click(timeout=2000)
@@ -136,12 +137,10 @@ def scrape_donedeal():
             except Exception:
                 pass
 
-        # Scroll down to load all dealer listings
         for _ in range(6):
             page.mouse.wheel(0, 1800)
             time.sleep(0.8)
 
-        # Collect all advert links from dealer storefront
         ad_links = page.evaluate("""() => {
             const links = new Set();
             document.querySelectorAll('a[href]').forEach(a => {
@@ -159,7 +158,6 @@ def scrape_donedeal():
             ad_id_match = re.search(r"/(\d+)$", ad_url)
             ad_id = int(ad_id_match.group(1)) if ad_id_match else (100000 + idx)
 
-            # Respect admin-locked items if already saved
             if ad_url in locked_by_url:
                 synced_items.append(locked_by_url[ad_url])
                 continue
@@ -172,10 +170,9 @@ def scrape_donedeal():
                 detail_page.goto(ad_url, wait_until="domcontentloaded", timeout=45000)
                 time.sleep(2.2)
 
-                # Click gallery / next photo button a few times to trigger lazy-loaded images
                 try:
                     next_btn = detail_page.locator("button[aria-label*='Next'], button[class*='next']").first
-                    for _ in range(6):
+                    for _ in range(8):
                         if next_btn.is_visible(timeout=500):
                             next_btn.click(timeout=500)
                             time.sleep(0.3)
@@ -185,11 +182,9 @@ def scrape_donedeal():
                 title = (detail_page.locator("h1").first.inner_text(timeout=3000) or "").strip()
                 body_text = detail_page.locator("body").inner_text(timeout=3000) or ""
 
-                # Extract price
                 price_match = re.search(r"€\s*([\d,]+)", body_text)
                 price = clean_price(price_match.group(1)) if price_match else 0
 
-                # Extract description block
                 desc = ""
                 for sel in ["[data-testid='description']", "[class*='Description']", "section p"]:
                     try:
@@ -203,7 +198,6 @@ def scrape_donedeal():
                 images = extract_gallery_images(detail_page)
                 cover_image = images[0] if images else ""
 
-                # Extract weights / length if mentioned in description
                 miro_m = re.search(r"miro[:\s]*(\d{3,4}\s*kg)", body_text, re.I)
                 mtplm_m = re.search(r"mtplm[:\s]*(\d{3,4}\s*kg)", body_text, re.I)
                 len_m = re.search(r"(\d\.\d{1,2}\s*m)\b", body_text, re.I)
@@ -235,7 +229,6 @@ def scrape_donedeal():
 
         browser.close()
 
-    # Keep existing fallback/synced stock if DoneDeal blocked headless request
     if not synced_items and existing:
         print("No new DoneDeal ads fetched; retaining existing stock.json.")
         return
